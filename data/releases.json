@@ -1,17 +1,88 @@
 {
   "items": [
     {
+      "name": "v6.0.0-beta.4",
+      "tag_name": "v6.0.0-beta.4",
+      "html_url": "https://github.com/SZXC-WG/LocalGen-new/releases/tag/v6.0.0-beta.4",
+      "body": "## What's changed\n\n### New features\n\n- **Game Modifiers**: Added 9 playable modifiers with a selector in the Local Game dialog and automatic chat announcements at game start (`Defection` is planned for a future release):\n  - **Watchtower**: Cities and generals provide vision within a 4-step diamond-shaped area.\n  - **Misty Veil**: Owned tiles no longer reveal neighboring tiles.\n  - **Crystal Clear**: Reveals the entire map to all players (mutually exclusive with *Watchtower*, *Misty Veil*, and *Fading Smog*).\n  - **Fading Smog**: Vision connected to your territory expands every 25 half-turns (12.5 turns); enemy territory and vision block the spread.\n  - **Leapfrog**: Capturing an enemy general relocates your general there and turns your previous general into a city.\n  - **City State**: Every player starts with a free city adjacent to their general (randomly generated maps only).\n  - **Defenseless**: Any amount of troops is enough to capture an opponent's general.\n  - **Slippery**: Defensive and normal moves take priority over chasing moves, making it easier to escape.\n  - **Silent War**: Hides army and land totals in the leaderboard and disables analysis charts.\n- **Analysis chart UI**: Replaced toggle buttons with compact mini-sliders for switching between Army/Land and Linear/Log views.\n- **Desert visibility**: Desert tile types are now always visible, even under fog of war.\n\n### Bots\n\n- New but disabled bot: `ZlyBot v3-alpha.1`.\n- Improved `GcBot` performance on large maps.\n- Refactored `SmartRandomBot` for better performance and readability, and simplified `ZlyBot v2.1`.\n\n### Bug fixes\n\n- Fixed Lookout vision calculation (cross-shaped vision for adjacent players, expanding to 5×5 for an uncontested army leader).\n- Fixed Observatory vision range (7 tiles beyond the observatory, including the observatory tile itself).\n- Fixed Turn 0 starting order and turn label synchronization.\n- Fixed an ARM64 `char` signedness bug when loading legacy v5 maps.\n- Fixed header ODR violations and macOS CI build issues.\n\n### Core & Architectural Refactor\n\n- Upgraded the project standard to **C++20**.\n- Decoupled `Board` into `BasicBoard`, `Vision` (`src/core/vision.hpp`), `BasicGame`, and `generateMap` (`src/core/mapgen.hpp`), and introduced `Modifiers` (`src/core/modifiers.hpp`).\n- Unified the vision cache and removed unused team support from the core game API.\n- Performance improvements across vision updates, map generation, and zero-copy paths.\n\n### Other improvements\n\n- **Bot Simulator**: Switched aggregate ratings from TrueSkill to **OpenSkill** (with 95% confidence intervals) and changed the default step limit to `1000`.\n- Added a Simplified Chinese README ([`README.zh-cn.md`](https://github.com/SZXC-WG/LocalGen-new/blob/v6.0.0-beta.4/README.zh-cn.md)) and GitHub bug report issue templates.\n- Reorganized `CMakeLists.txt`, eliminated dead code, and performed general code cleanup.\n\n---\n\nIf the provided Linux AppImage fails to run, try `sudo apt install libopengl0`.\n\n**Full Changelog**: https://github.com/SZXC-WG/LocalGen-new/compare/v6.0.0-beta.3...v6.0.0-beta.4\n",
+      "summary": "## What's changed\n\n### New features\n\n- **Game Modifiers**: Added 9 playable modifiers with a selector in the Local Game dialog and automatic chat announcements at game start (`Defection` is planned for a future release):\n  - **Watchtower**: Cities and generals provide vision within a 4-step diamond-shaped area.\n  - **Misty Veil**: Owned tiles no longer reveal neighboring tiles.\n  - **Crystal Clear**: Reveals the entire map to all players (mutually exclusive with *Watchtower*, *Misty Veil*, and *Fading Smog*).\n  - **Fading Smog**: Vision connected to your territory expands every 25 half-turns (12.5 turns); enemy territory and vision block the spread.\n  - **Leapfrog**: Capturing an enemy general relocates your general there and turns your previous general into a city.\n  - **City State**: Every player starts with a free city adjacent to their general (randomly generated maps only).\n  - **Defenseless**: Any amount of troops is enough to capture an opponent's general.\n  - **Slippery**: Defensive and normal moves take priority over chasing moves, making it easier to escape.\n  - **Silent War**: Hides army and land totals in the leaderboard and disables analysis charts.\n- **Analysis chart UI**: Replaced toggle buttons with compact mini-sliders for switching between Army/Land and Linear/Log views.\n- **Desert visibility**: Desert tile types are now always visible, even under fog of war.\n\n### Bots\n\n- New but disabled bot: `ZlyBot v3-alpha.1`.\n- Improved `GcBot` performance on large maps.\n- Refactored `SmartRandomBot` for better performance and readability, and simplified `ZlyBot v2.1`.\n\n### Bug fixes\n\n- Fixed Lookout vision calculation (cross-shaped vision for adjacent players, expanding to 5×5 for an uncontested army leader).\n- Fixed Observatory vision range (7 tiles beyond the observatory, including the observatory tile itself).\n- Fixed Turn 0 starting order and turn label synchronization.\n- Fixed an ARM64 `char` signedness bug when loading legacy v5 maps.\n- Fixed header ODR violations and macOS CI build issues.\n\n### Core & Architectural Refactor\n\n- Upgraded the project standard to **C++20**.\n- Decoupled `Board` into `BasicBoard`, `Vision` (`src/core/vision.hpp`), `BasicGame`, and `generateMap` (`src/core/mapgen.hpp`), and introduced `Modifiers` (`src/core/modifiers.hpp`).\n- Unified the vision cache and removed unused team support from the core game API.\n- Performance improvements across vision updates, map generation, and zero-copy paths.\n\n### Other improvements\n\n- **Bot Simulator**: Switched aggregate ratings from TrueSkill to **OpenSkill** (with 95% confidence intervals) and changed the default step limit to `1000`.\n- Added a Simplified Chinese README ([`README.zh-cn.md`](https://github.com/SZXC-WG/LocalGen-new/blob/v6.0.0-beta.4/README.zh-cn.md)) and GitHub bug report issue templates.\n- Reorganized `CMakeLists.txt`, eliminated dead code, and performed general code cleanup.\n\n---\n\nIf the provided Linux AppImage fails to run, try `sudo apt install libopengl0`.\n\n**Full Changelog**: https://github.com/SZXC-WG/LocalGen-new/compare/v6.0.0-beta.3...v6.0.0-beta.4",
+      "draft": false,
+      "prerelease": false,
+      "published_at": "2026-12-03T04:21:17Z",
+      "created_at": "2026-12-03T03:20:21Z",
+      "author": "GoodCoder666",
+      "is_latest": true,
+      "zipball_url": "https://api.github.com/repos/SZXC-WG/LocalGen-new/zipball/v6.0.0-beta.4",
+      "tarball_url": "https://api.github.com/repos/SZXC-WG/LocalGen-new/tarball/v6.0.0-beta.4",
+      "assets": [
+        {
+          "name": "LocalGen-v6.0.0-beta.4-linux-arm64.AppImage",
+          "size": 31857160,
+          "size_human": "30.4 MB",
+          "download_count": 1,
+          "content_type": "application/octet-stream",
+          "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.4/LocalGen-v6.0.0-beta.4-linux-arm64.AppImage",
+          "updated_at": "2026-12-03T04:21:07Z"
+        },
+        {
+          "name": "LocalGen-v6.0.0-beta.4-linux-x86_64.AppImage",
+          "size": 33036792,
+          "size_human": "31.5 MB",
+          "download_count": 2,
+          "content_type": "application/octet-stream",
+          "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.4/LocalGen-v6.0.0-beta.4-linux-x86_64.AppImage",
+          "updated_at": "2026-12-03T04:21:03Z"
+        },
+        {
+          "name": "LocalGen-v6.0.0-beta.4-macos-arm64.dmg",
+          "size": 27534947,
+          "size_human": "26.3 MB",
+          "download_count": 2,
+          "content_type": "application/octet-stream",
+          "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.4/LocalGen-v6.0.0-beta.4-macos-arm64.dmg",
+          "updated_at": "2026-12-03T04:20:56Z"
+        },
+        {
+          "name": "LocalGen-v6.0.0-beta.4-macos-x86_64.dmg",
+          "size": 27897516,
+          "size_human": "26.6 MB",
+          "download_count": 1,
+          "content_type": "application/octet-stream",
+          "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.4/LocalGen-v6.0.0-beta.4-macos-x86_64.dmg",
+          "updated_at": "2026-12-03T04:20:52Z"
+        },
+        {
+          "name": "LocalGen-v6.0.0-beta.4-windows-arm64.zip",
+          "size": 36693343,
+          "size_human": "35.0 MB",
+          "download_count": 1,
+          "content_type": "application/x-zip-compressed",
+          "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.4/LocalGen-v6.0.0-beta.4-windows-arm64.zip",
+          "updated_at": "2026-12-03T04:20:46Z"
+        },
+        {
+          "name": "LocalGen-v6.0.0-beta.4-windows-x86_64.zip",
+          "size": 15173796,
+          "size_human": "14.5 MB",
+          "download_count": 1,
+          "content_type": "application/x-zip-compressed",
+          "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.4/LocalGen-v6.0.0-beta.4-windows-x86_64.zip",
+          "updated_at": "2026-12-03T04:20:34Z"
+        }
+      ]
+    },
+    {
       "name": "v6.0.0-beta.3",
       "tag_name": "v6.0.0-beta.3",
       "html_url": "https://github.com/SZXC-WG/LocalGen-new/releases/tag/v6.0.0-beta.3",
       "body": "**No new features are added in this version.**\r\n\r\n- Frontend bug fixes.\r\n- Dead code & resources cleanup.\r\n- Enabled Link-Time Optimization (LTO) for all builds.\r\n- Binaries for multiple OS platforms and CPU architectures are released. Newly includes:\r\n  - Linux AppImage (x86_64 and ARM64);\r\n  - Windows ARM64 portable package;\r\n  - MacOS x86_64 DMG image.\r\n\r\nIf the provided Linux AppImage fails to run, try `sudo apt install libopengl0`.",
       "summary": "**No new features are added in this version.**\r\n\r\n- Frontend bug fixes.\r\n- Dead code & resources cleanup.\r\n- Enabled Link-Time Optimization (LTO) for all builds.\r\n- Binaries for multiple OS platforms and CPU architectures are released. Newly includes:\r\n  - Linux AppImage (x86_64 and ARM64);\r\n  - Windows ARM64 portable package;\r\n  - MacOS x86_64 DMG image.\r\n\r\nIf the provided Linux AppImage fails to run, try `sudo apt install libopengl0`.",
       "draft": false,
-      "prerelease": false,
+      "prerelease": true,
       "published_at": "2026-07-12T08:42:37Z",
       "created_at": "2026-07-12T08:15:05Z",
       "author": "GoodCoder666",
-      "is_latest": true,
+      "is_latest": false,
       "zipball_url": "https://api.github.com/repos/SZXC-WG/LocalGen-new/zipball/v6.0.0-beta.3",
       "tarball_url": "https://api.github.com/repos/SZXC-WG/LocalGen-new/tarball/v6.0.0-beta.3",
       "assets": [
@@ -19,7 +90,7 @@
           "name": "LocalGen-v6.0.0-beta.3-linux-arm64.AppImage",
           "size": 31857160,
           "size_human": "30.4 MB",
-          "download_count": 9,
+          "download_count": 10,
           "content_type": "application/octet-stream",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.3/LocalGen-v6.0.0-beta.3-linux-arm64.AppImage",
           "updated_at": "2026-07-12T08:36:58Z"
@@ -28,7 +99,7 @@
           "name": "LocalGen-v6.0.0-beta.3-linux-x86_64.AppImage",
           "size": 33032696,
           "size_human": "31.5 MB",
-          "download_count": 25,
+          "download_count": 27,
           "content_type": "application/octet-stream",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.3/LocalGen-v6.0.0-beta.3-linux-x86_64.AppImage",
           "updated_at": "2026-07-12T08:36:13Z"
@@ -37,7 +108,7 @@
           "name": "LocalGen-v6.0.0-beta.3-macos-arm64.dmg",
           "size": 27544501,
           "size_human": "26.3 MB",
-          "download_count": 9,
+          "download_count": 10,
           "content_type": "application/octet-stream",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.3/LocalGen-v6.0.0-beta.3-macos-arm64.dmg",
           "updated_at": "2026-07-12T08:35:22Z"
@@ -46,7 +117,7 @@
           "name": "LocalGen-v6.0.0-beta.3-macos-x86_64.dmg",
           "size": 27928362,
           "size_human": "26.6 MB",
-          "download_count": 3,
+          "download_count": 4,
           "content_type": "application/octet-stream",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.3/LocalGen-v6.0.0-beta.3-macos-x86_64.dmg",
           "updated_at": "2026-07-12T08:34:28Z"
@@ -55,7 +126,7 @@
           "name": "LocalGen-v6.0.0-beta.3-windows-arm64.zip",
           "size": 36464843,
           "size_human": "34.8 MB",
-          "download_count": 6,
+          "download_count": 8,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.3/LocalGen-v6.0.0-beta.3-windows-arm64.zip",
           "updated_at": "2026-07-12T08:33:37Z"
@@ -64,7 +135,7 @@
           "name": "LocalGen-v6.0.0-beta.3-windows-x86_64.zip",
           "size": 15190902,
           "size_human": "14.5 MB",
-          "download_count": 51,
+          "download_count": 54,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.3/LocalGen-v6.0.0-beta.3-windows-x86_64.zip",
           "updated_at": "2026-07-12T08:32:09Z"
@@ -90,7 +161,7 @@
           "name": "LocalGen-v6.0.0-beta.2-macos-arm64.dmg",
           "size": 27495909,
           "size_human": "26.2 MB",
-          "download_count": 5,
+          "download_count": 6,
           "content_type": "application/octet-stream",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.2/LocalGen-v6.0.0-beta.2-macos-arm64.dmg",
           "updated_at": "2026-07-07T04:21:28Z"
@@ -99,7 +170,7 @@
           "name": "LocalGen-v6.0.0-beta.2-windows-x86_64.zip",
           "size": 15198304,
           "size_human": "14.5 MB",
-          "download_count": 17,
+          "download_count": 18,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.2/LocalGen-v6.0.0-beta.2-windows-x86_64.zip",
           "updated_at": "2026-07-07T14:18:38Z"
@@ -125,7 +196,7 @@
           "name": "LGen_v4.3.3D_win64.7z",
           "size": 1821074,
           "size_human": "1.7 MB",
-          "download_count": 3,
+          "download_count": 4,
           "content_type": "application/x-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.3.3D/LGen_v4.3.3D_win64.7z",
           "updated_at": "2026-06-30T14:25:31Z"
@@ -134,7 +205,7 @@
           "name": "LGen_v4.3.3D_win64.zip",
           "size": 2186370,
           "size_human": "2.1 MB",
-          "download_count": 3,
+          "download_count": 4,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.3.3D/LGen_v4.3.3D_win64.zip",
           "updated_at": "2026-06-30T14:25:25Z"
@@ -160,7 +231,7 @@
           "name": "LocalGen-v6.0.0-beta.1-macos-arm64.dmg",
           "size": 27307379,
           "size_human": "26.0 MB",
-          "download_count": 9,
+          "download_count": 10,
           "content_type": "application/octet-stream",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.1/LocalGen-v6.0.0-beta.1-macos-arm64.dmg",
           "updated_at": "2026-07-07T04:23:09Z"
@@ -169,7 +240,7 @@
           "name": "LocalGen-v6.0.0-beta.1-windows-x86_64.zip",
           "size": 15011701,
           "size_human": "14.3 MB",
-          "download_count": 18,
+          "download_count": 19,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v6.0.0-beta.1/LocalGen-v6.0.0-beta.1-windows-x86_64.zip",
           "updated_at": "2026-07-07T14:22:29Z"
@@ -195,7 +266,7 @@
           "name": "LGen_win64_v4.3.2D.7z",
           "size": 1810995,
           "size_human": "1.7 MB",
-          "download_count": 13,
+          "download_count": 14,
           "content_type": "application/x-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.3.2D/LGen_win64_v4.3.2D.7z",
           "updated_at": "2025-06-29T13:06:33Z"
@@ -204,7 +275,7 @@
           "name": "LGen_win64_v4.3.2D.zip",
           "size": 2171141,
           "size_human": "2.1 MB",
-          "download_count": 21,
+          "download_count": 22,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.3.2D/LGen_win64_v4.3.2D.zip",
           "updated_at": "2025-06-29T13:06:40Z"
@@ -230,7 +301,7 @@
           "name": "LGen_v4.3.1D_win64.7z",
           "size": 1263665,
           "size_human": "1.2 MB",
-          "download_count": 8,
+          "download_count": 9,
           "content_type": "application/x-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.3.1D/LGen_v4.3.1D_win64.7z",
           "updated_at": "2025-05-13T15:31:43Z"
@@ -239,7 +310,7 @@
           "name": "LGen_v4.3.1D_win64.zip",
           "size": 1698577,
           "size_human": "1.6 MB",
-          "download_count": 8,
+          "download_count": 9,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.3.1D/LGen_v4.3.1D_win64.zip",
           "updated_at": "2025-05-13T15:31:47Z"
@@ -265,7 +336,7 @@
           "name": "LGen_v4.3.0D_win64.7z",
           "size": 1259740,
           "size_human": "1.2 MB",
-          "download_count": 4,
+          "download_count": 5,
           "content_type": "application/x-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.3.0D/LGen_v4.3.0D_win64.7z",
           "updated_at": "2025-05-13T15:10:42Z"
@@ -274,7 +345,7 @@
           "name": "LGen_v4.3.0D_win64.zip",
           "size": 1698554,
           "size_human": "1.6 MB",
-          "download_count": 7,
+          "download_count": 8,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.3.0D/LGen_v4.3.0D_win64.zip",
           "updated_at": "2025-05-13T15:10:43Z"
@@ -300,7 +371,7 @@
           "name": "LGen_v4.2.5D_win64.7z",
           "size": 1132265,
           "size_human": "1.1 MB",
-          "download_count": 9,
+          "download_count": 10,
           "content_type": "application/x-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.2.5D/LGen_v4.2.5D_win64.7z",
           "updated_at": "2024-08-31T03:45:25Z"
@@ -309,7 +380,7 @@
           "name": "LGen_v4.2.5D_win64.zip",
           "size": 1489511,
           "size_human": "1.4 MB",
-          "download_count": 20,
+          "download_count": 21,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.2.5D/LGen_v4.2.5D_win64.zip",
           "updated_at": "2024-08-31T03:45:26Z"
@@ -335,7 +406,7 @@
           "name": "LGen_v4.2.4D_win64.7z",
           "size": 1880897,
           "size_human": "1.8 MB",
-          "download_count": 18,
+          "download_count": 19,
           "content_type": "application/x-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.2.4D/LGen_v4.2.4D_win64.7z",
           "updated_at": "2026-07-11T01:55:16Z"
@@ -344,7 +415,7 @@
           "name": "LGen_v4.2.4D_win64.zip",
           "size": 2221013,
           "size_human": "2.1 MB",
-          "download_count": 22,
+          "download_count": 23,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.2.4D/LGen_v4.2.4D_win64.zip",
           "updated_at": "2026-07-11T01:55:16Z"
@@ -370,7 +441,7 @@
           "name": "LocalGen_v4.2.3D_win64.7z",
           "size": 1844365,
           "size_human": "1.8 MB",
-          "download_count": 9,
+          "download_count": 11,
           "content_type": "application/x-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.2.3D/LocalGen_v4.2.3D_win64.7z",
           "updated_at": "2023-10-15T11:50:52Z"
@@ -379,7 +450,7 @@
           "name": "LocalGen_v4.2.3D_win64.zip",
           "size": 2177957,
           "size_human": "2.1 MB",
-          "download_count": 11,
+          "download_count": 13,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.2.3D/LocalGen_v4.2.3D_win64.zip",
           "updated_at": "2023-10-15T11:50:55Z"
@@ -405,7 +476,7 @@
           "name": "LocalGen_v4.2.2_win64.7z",
           "size": 1841718,
           "size_human": "1.8 MB",
-          "download_count": 9,
+          "download_count": 10,
           "content_type": "application/octet-stream",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.2.2D/LocalGen_v4.2.2_win64.7z",
           "updated_at": "2023-10-05T02:54:50Z"
@@ -414,7 +485,7 @@
           "name": "LocalGen_v4.2.2_win64.zip",
           "size": 2174513,
           "size_human": "2.1 MB",
-          "download_count": 11,
+          "download_count": 12,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.2.2D/LocalGen_v4.2.2_win64.zip",
           "updated_at": "2023-10-05T02:54:51Z"
@@ -440,7 +511,7 @@
           "name": "LocalGen_v4.2.1_win64.7z",
           "size": 1834724,
           "size_human": "1.7 MB",
-          "download_count": 5,
+          "download_count": 6,
           "content_type": "application/octet-stream",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.2.1/LocalGen_v4.2.1_win64.7z",
           "updated_at": "2023-09-30T07:38:55Z"
@@ -449,7 +520,7 @@
           "name": "LocalGen_v4.2.1_win64.zip",
           "size": 2166010,
           "size_human": "2.1 MB",
-          "download_count": 5,
+          "download_count": 6,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.2.1/LocalGen_v4.2.1_win64.zip",
           "updated_at": "2023-09-30T07:38:57Z"
@@ -475,7 +546,7 @@
           "name": "LocalGen_v4.2.0_win64.7z",
           "size": 1831880,
           "size_human": "1.7 MB",
-          "download_count": 10,
+          "download_count": 11,
           "content_type": "application/octet-stream",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.2.0/LocalGen_v4.2.0_win64.7z",
           "updated_at": "2023-09-02T05:12:21Z"
@@ -484,7 +555,7 @@
           "name": "LocalGen_v4.2.0_win64.zip",
           "size": 2184134,
           "size_human": "2.1 MB",
-          "download_count": 13,
+          "download_count": 14,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.2.0/LocalGen_v4.2.0_win64.zip",
           "updated_at": "2023-09-02T05:12:22Z"
@@ -510,7 +581,7 @@
           "name": "LocalGen_v4.1.0_win64.7z",
           "size": 1845223,
           "size_human": "1.8 MB",
-          "download_count": 23,
+          "download_count": 24,
           "content_type": "application/octet-stream",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.1.0/LocalGen_v4.1.0_win64.7z",
           "updated_at": "2023-08-10T13:56:04Z"
@@ -519,7 +590,7 @@
           "name": "LocalGen_v4.1.0_win64.zip",
           "size": 2202807,
           "size_human": "2.1 MB",
-          "download_count": 36,
+          "download_count": 37,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.1.0/LocalGen_v4.1.0_win64.zip",
           "updated_at": "2023-08-10T13:56:05Z"
@@ -545,7 +616,7 @@
           "name": "LocalGen_v4.0.1_win64.7z",
           "size": 1842801,
           "size_human": "1.8 MB",
-          "download_count": 10,
+          "download_count": 11,
           "content_type": "application/octet-stream",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.0.1/LocalGen_v4.0.1_win64.7z",
           "updated_at": "2023-08-02T05:04:44Z"
@@ -554,7 +625,7 @@
           "name": "LocalGen_v4.0.1_win64.zip",
           "size": 2201107,
           "size_human": "2.1 MB",
-          "download_count": 9,
+          "download_count": 10,
           "content_type": "application/zip",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.0.1/LocalGen_v4.0.1_win64.zip",
           "updated_at": "2023-08-02T05:04:46Z"
@@ -580,7 +651,7 @@
           "name": "LocalGen_v4.0.0_win.7z",
           "size": 1841765,
           "size_human": "1.8 MB",
-          "download_count": 12,
+          "download_count": 13,
           "content_type": "application/octet-stream",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.0.0/LocalGen_v4.0.0_win.7z",
           "updated_at": "2023-07-19T14:01:52Z"
@@ -589,7 +660,7 @@
           "name": "LocalGen_v4.0.0_win.zip",
           "size": 2200361,
           "size_human": "2.1 MB",
-          "download_count": 26,
+          "download_count": 27,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v4.0.0/LocalGen_v4.0.0_win.zip",
           "updated_at": "2023-07-19T14:01:55Z"
@@ -615,7 +686,7 @@
           "name": "LocalGen_v3.1.0_build.zip",
           "size": 2177972,
           "size_human": "2.1 MB",
-          "download_count": 24,
+          "download_count": 25,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v3.1.0/LocalGen_v3.1.0_build.zip",
           "updated_at": "2023-05-03T12:53:24Z"
@@ -641,7 +712,7 @@
           "name": "LocalGen_v3.0.2_build.zip",
           "size": 2167133,
           "size_human": "2.1 MB",
-          "download_count": 29,
+          "download_count": 30,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v3.0.2/LocalGen_v3.0.2_build.zip",
           "updated_at": "2023-04-05T14:49:29Z"
@@ -667,7 +738,7 @@
           "name": "LocalGen_v3.0.1_prebuild.zip",
           "size": 2136264,
           "size_human": "2.0 MB",
-          "download_count": 12,
+          "download_count": 13,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v3.0.1/LocalGen_v3.0.1_prebuild.zip",
           "updated_at": "2023-03-15T08:46:08Z"
@@ -693,7 +764,7 @@
           "name": "LocalGen_v3.0.0_prebuild.zip",
           "size": 2136206,
           "size_human": "2.0 MB",
-          "download_count": 14,
+          "download_count": 15,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v3.0.0/LocalGen_v3.0.0_prebuild.zip",
           "updated_at": "2023-03-15T08:46:22Z"
@@ -719,7 +790,7 @@
           "name": "LocalGen_v2.1.0_build.zip",
           "size": 920108,
           "size_human": "898.5 KB",
-          "download_count": 21,
+          "download_count": 22,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v2.1.0/LocalGen_v2.1.0_build.zip",
           "updated_at": "2023-02-18T15:10:59Z"
@@ -745,7 +816,7 @@
           "name": "LocalGen_v2.0.2_build.zip",
           "size": 1269765,
           "size_human": "1.2 MB",
-          "download_count": 15,
+          "download_count": 16,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v2.0.2/LocalGen_v2.0.2_build.zip",
           "updated_at": "2023-02-18T07:29:28Z"
@@ -771,7 +842,7 @@
           "name": "LocalGen_v2.0.1_build.zip",
           "size": 1237704,
           "size_human": "1.2 MB",
-          "download_count": 11,
+          "download_count": 12,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v2.0.1/LocalGen_v2.0.1_build.zip",
           "updated_at": "2023-02-13T13:31:27Z"
@@ -797,7 +868,7 @@
           "name": "LocalGen_v2.0.0_build.zip",
           "size": 1216275,
           "size_human": "1.2 MB",
-          "download_count": 20,
+          "download_count": 21,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v2.0.0/LocalGen_v2.0.0_build.zip",
           "updated_at": "2023-02-04T01:05:29Z"
@@ -823,7 +894,7 @@
           "name": "LocalGen_v1.0.2_build.zip",
           "size": 816325,
           "size_human": "797.2 KB",
-          "download_count": 19,
+          "download_count": 20,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v1.0.2/LocalGen_v1.0.2_build.zip",
           "updated_at": "2023-01-27T15:20:52Z"
@@ -832,7 +903,7 @@
           "name": "LocalGen_v1.0.2_build_no_dll.zip",
           "size": 441285,
           "size_human": "430.9 KB",
-          "download_count": 12,
+          "download_count": 13,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v1.0.2/LocalGen_v1.0.2_build_no_dll.zip",
           "updated_at": "2023-01-27T15:20:55Z"
@@ -858,7 +929,7 @@
           "name": "LocalGen_v1.0.1_build.zip",
           "size": 834848,
           "size_human": "815.3 KB",
-          "download_count": 19,
+          "download_count": 20,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v1.0.1/LocalGen_v1.0.1_build.zip",
           "updated_at": "2023-01-22T11:21:07Z"
@@ -867,7 +938,7 @@
           "name": "LocalGen_v1.0.1_build_no_dll.zip",
           "size": 459864,
           "size_human": "449.1 KB",
-          "download_count": 13,
+          "download_count": 14,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v1.0.1/LocalGen_v1.0.1_build_no_dll.zip",
           "updated_at": "2023-01-22T11:21:37Z"
@@ -893,7 +964,7 @@
           "name": "LocalGen_v1.0.0_build.zip",
           "size": 869262,
           "size_human": "848.9 KB",
-          "download_count": 20,
+          "download_count": 21,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v1.0.0/LocalGen_v1.0.0_build.zip",
           "updated_at": "2023-01-21T13:05:36Z"
@@ -902,7 +973,7 @@
           "name": "LocalGen_v1.0.0_build_no_dll.zip",
           "size": 494278,
           "size_human": "482.7 KB",
-          "download_count": 12,
+          "download_count": 13,
           "content_type": "application/x-zip-compressed",
           "browser_download_url": "https://github.com/SZXC-WG/LocalGen-new/releases/download/v1.0.0/LocalGen_v1.0.0_build_no_dll.zip",
           "updated_at": "2023-01-21T13:05:46Z"
@@ -910,5 +981,5 @@
       ]
     }
   ],
-  "synced_at": "2026-11-30T12:49:22.246841+00:00"
+  "synced_at": "2026-12-07T12:32:04.161180+00:00"
 }
