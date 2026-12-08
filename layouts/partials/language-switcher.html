@@ -1,1 +1,0 @@
-{{ range .Translations }}<a class="language-link" href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}" aria-label="{{ i18n "switch_language" }}">{{ if eq .Language.Lang "zh" }}中文{{ else }}EN{{ end }}</a>{{ end }}

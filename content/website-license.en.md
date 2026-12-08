@@ -1,24 +1,23 @@
 ---
-title: "Website license"
-description: "Find the licensing notices for this website, the app, and bundled resources."
-draft: false
-weight: 110
+title: "Website License"
+description: "Licensing notices for this documentation website, the LocalGen application, and bundled fonts and assets."
+eyebrow: "Licensing"
 ---
 
-This website and the LocalGen application have separate repositories. The application's open-source license does not automatically cover all of this site's code, writing, or images.
+This documentation website (`SZXC-WG/szxc-wg.github.io`) and the LocalGen desktop application (`SZXC-WG/LocalGen-new`) are maintained in separate repositories. The application's open-source license does not automatically extend to all website layouts, prose, or visual assets.
 
-## Materials and their notices
+## Materials and notices {#materials}
 
-| Material | License or source |
+| Material | License or Source |
 | --- | --- |
-| LocalGen application source | GPL-3.0-or-later; see the [application repository](https://github.com/SZXC-WG/LocalGen-new) and file notices |
-| Bundled Quicksand fonts | SIL Open Font License 1.1; license text is included with the fonts |
-| Website layouts, styles, scripts, and documentation | No repository-wide license is currently declared for the website |
-| Release and contributor information | From the LocalGen project on GitHub, with links to the corresponding sources |
-| `generals.io` name, logo, and related assets | Property of their respective owners |
+| **LocalGen application source** | **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`); see [`SZXC-WG/LocalGen-new`](https://github.com/SZXC-WG/LocalGen-new/blob/master/LICENSE). |
+| **Bundled Quicksand fonts** | **SIL Open Font License 1.1** (`OFL-1.1`); full license text is included alongside the font files in `static/fonts/OFL.txt` and is not covered by GPL-3.0-or-later. |
+| **Website theme, layouts, scripts, and guides** | No repository-wide license is currently declared for [`SZXC-WG/szxc-wg.github.io`](https://github.com/SZXC-WG/szxc-wg.github.io). |
+| **Release & contributor metadata** | Synced from GitHub for `SZXC-WG/LocalGen-new`, linking back to upstream sources. |
+| **`generals.io` name, branding, and assets** | Exclusive property of their respective owners. |
 
-## Reusing site material
+## Reusing website materials {#reuse}
 
-Check the [website repository](https://github.com/SZXC-WG/szxc-wg.github.io) and the specific file for a licensing notice. Where no license is provided, contact the repository maintainers about permission for that material instead of applying the application's GPL license to it.
+Before reusing layouts, CSS, scripts, or documentation prose from this website repository, check the file headers in [`SZXC-WG/szxc-wg.github.io`](https://github.com/SZXC-WG/szxc-wg.github.io). Where no license is declared, contact the maintainers for permission rather than assuming the application's GPL-3.0-or-later license applies.
 
-Fonts, third-party assets, and imported content retain their own notices and terms. See the [disclaimer]({{< relref "disclaimer" >}}) for the project's relationship to generals.io.
+Third-party fonts and external resources remain governed by their respective licenses. See the [Disclaimer]({{< relref "disclaimer" >}}) for the project's relationship to `generals.io`.

@@ -1,17 +1,22 @@
 {
-  "name": "LocalGen",
+  "name": "LocalGen — Local Generals.io",
   "short_name": "LocalGen",
-  "description": "Offline strategy, map making, and bot experiments.",
+  "description": "Offline strategy, 9 game modifiers, custom map creator, and C++20 bot benchmarking.",
   "icons": [
     {
       "src": "favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "favicon.png",
+      "sizes": "256x256",
+      "type": "image/png"
     }
   ],
-  "theme_color": "#3d5fe3",
-  "background_color": "#ffffff",
+  "theme_color": "#007a78",
+  "background_color": "#0f1414",
   "display": "browser",
   "start_url": "./"
 }

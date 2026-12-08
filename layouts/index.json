@@ -1,0 +1,18 @@
+{{- $items := slice -}}
+{{- range .Site.RegularPages -}}
+  {{- $sectionLabel := .Section | default "page" -}}
+  {{- if eq .Section "docs" -}}
+    {{- $grp := .Params.doc_group | default "start" -}}
+    {{- $sectionLabel = i18n (printf "docs_group_%s" $grp) -}}
+  {{- else -}}
+    {{- $sectionLabel = .Title -}}
+  {{- end -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "description" (.Description | default "")
+    "section" $sectionLabel
+    "url" .RelPermalink
+    "content" (.Plain | replaceRE `\s+` " " | strings.TrimSpace)
+  ) -}}
+{{- end -}}
+{{- $items | jsonify -}}

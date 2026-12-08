@@ -1,61 +1,67 @@
 ---
-title: "Make a map"
-description: "Draw terrain, arrange starting positions, and bring your own map into a local match."
-weight: 30
-doc_group: play
+title: "Map Creator"
+nav_title: "Map Creator"
+description: "Author, edit, import, and install custom LocalGen v6 maps (.lgmp, .lg, and generals.io .json) with team spawns and Lit Tiles."
+doc_group: "play"
+weight: 40
 ---
 
-Choose **Create Map** from the main menu to start with a blank 10×10 board. Draw terrain, add spawn points, and save a `.lgmp` file to use in local matches and bot evaluations.
+Select **Create Map** from the main menu to open LocalGen v6's built-in **Map Creator** — an interactive tile editor supporting boards up to `100×100`, all special terrains, team-labeled spawns, Lit Tiles, and direct online map importing.
 
-## Draw the board
+## Workspace overview {#workspace}
 
-The width and height sliders each support 1–100. Resizing preserves the area shared by the old and new dimensions.
+### Top toolbar {#top-toolbar}
 
-Click to paint one tile, or right-drag to paint continuously. Left-drag pans the board, the mouse wheel zooms, and `C` fits the board to the window. Up and Down select the previous or next tool.
+- **Open** — Load `.lgmp` (LocalGen v6), `.lg` (legacy v5, no `.ini` companion required), or official `generals.io` `.json` map files.
+- **Save** — Export to **`.lgmp`** (recommended; stores full metadata and compressed binary tiles) or legacy `.lg` (no metadata).
+- **Import** — Fetch a public map directly from `generals.io` by entering its exact map title (requires internet access).
+- **W / H sliders** — Resize the map dynamically between `1` and `100` tiles per dimension (new canvases start at `10×10`).
 
-## Choose terrain and markers
+### Left painting palette {#palette}
 
-| Tool | Effect in the game |
+Press <kbd>Up</kbd> / <kbd>Down</kbd> (or click an icon) to cycle through tools. The bottom bar updates automatically with contextual hints, army strength spinners, or spawn team selectors:
+
+| Tool | Behavior & Parameters |
 | --- | --- |
-| Mountain | Impassable |
-| Lookout | Impassable; the owner of the strongest adjacent positive army receives a 5×5 view centered on the tower |
-| Observatory | Impassable; adjacent territory projects a line of sight up to eight tiles beyond the observatory |
-| Desert | Occupied desert receives no global army growth at the 25-turn interval |
-| Swamp | Usually loses one army per turn while occupied; ownership is lost when the army reaches zero |
-| Spawn | A general's starting point; leave its label blank for flexible allocation, or assign a team label from `A`–`Z` |
-| City | Set initial strength from -9999 to 9999; default 40 |
-| Neutral | Set neutral strength from -9999 to 9999; zero restores a blank tile |
-| Light | Toggle whether a tile is visible to every player |
-| Erase | Restore a blank, unlit tile |
+| **Mountain** | Impassable barrier tile. |
+| **Lookout** | Impassable vision tower (`+` cross or `5×5` when dominant). |
+| **Observatory** | Impassable ray-projecting tower (7-tile ray + Observatory = 8 tiles). |
+| **Desert** | Passable tile excluded from the 25-turn `+1` army bonus. |
+| **Swamp** | Passable tile draining `-1` army per full turn. |
+| **Spawn** | Marks candidate General starting positions; optionally assign a team group label (`A`–`Z`). |
+| **City** | Neutral city with configurable strength from `-9999` to `9999`. |
+| **Neutral Army** | Plain tile pre-filled with neutral troops (`-9999` to `9999`; setting `0` erases to blank plain). |
+| **Light Tile** | Toggles the **Lit** flag onto any existing tile, making it permanently visible to every player. |
+| **Erase** | Resets the tile back to an unlit blank plain tile. |
 
-Placing one spawn for every intended player makes your layout easier to understand. When there are too few explicit spawns, the game tries to fill the remaining positions from zero-army blank plains.
+### Canvas controls & metadata sidebar {#canvas-controls}
 
-Lettered spawn labels affect spawn-group assignment. Current Local Game matches are still free-for-all; the labels do not create allied teams in the setup UI.
+- **Paint tiles:** Left-click a tile, or right-click / right-drag across multiple tiles.
+- **Pan & zoom:** Left-drag to pan; use the mouse wheel or trackpad pinch/scroll to zoom; press <kbd>C</kbd> to fit and center the entire canvas.
+- **Metadata sidebar (right, collapsible):** Edit **Title**, **Author**, **Created** timestamp, and **Description**. These fields are embedded in `.lgmp` files and displayed in the **Local Game** map selector.
 
-## Name your map
+> [!NOTE]
+> When importing an official `.json` map containing unrecognized tile codes, the Map Creator flags those cells as red `ERR` tiles and displays a warning dialog so you can repair them before saving as `.lgmp`.
 
-Use the collapsible sidebar to enter a title, author, creation date and time, and plain-text description. Saving as `.lgmp` keeps this information with the map.
+## Custom map spawn selection priority {#spawn-priority}
 
-Local Game displays the map title with surrounding whitespace removed. It uses the filename when the title is empty, and adds filenames to distinguish duplicate titles.
+When a match starts on a custom `.lgmp` map, the engine assigns one General per player in the following strict priority order (randomly shuffling within each tier) and converts any remaining unused spawn tiles into blank plain tiles:
 
-## Open an existing map
+1. **One random spawn from each labeled team group (`A`–`Z`)**
+2. **Unlabeled spawn tiles**
+3. **Remaining spawns from labeled team groups (`A`–`Z`)**
+4. **Empty plain tiles (`0` army)**
 
-The editor opens three formats:
+> [!TIP]
+> To guarantee balanced symmetric starts for 2–4 players, assign distinct team group letters (`A`, `B`, `C`, `D`) to each corner's spawn candidates.
 
-| Format | How to use it |
-| --- | --- |
-| `.lgmp` | Native v6 map; reads and writes terrain and metadata |
-| `.lg` | Legacy v5 map; reads and writes terrain without v6 metadata |
-| Official `.json` | generals.io map; import it and save as `.lgmp` |
+## Installing custom maps into Local Game {#installing-maps}
 
-The **Import** button can also fetch a public generals.io map by its exact title. This requires an internet connection. Save a local `.lgmp` copy afterward to use it offline.
+Save your finished map as a **`.lgmp`** file inside the `maps/` directory located next to the `LocalGen-new` executable:
 
-The JSON importer checks dimensions, tile count, title, and an ISO-8601 `created_at` value. Unknown terrain codes are marked as error tiles so you can correct them before saving.
+- **Windows / Linux:** `<LocalGen folder>/maps/`
+- **macOS:** `LocalGen-new.app/Contents/MacOS/maps/`
 
-## Save and play
+The **Local Game** dialog rescans `maps/` every time it opens (ignoring symlinks; empty titles fall back to filenames, and duplicate titles append `(<filename>)`), so your map appears immediately with no restart required.
 
-You can save `.lgmp` or `.lg`, but cannot export official JSON. Use `.lgmp` for new maps. When saving `.lg`, the editor warns that the title, author, date, and description will be discarded.
-
-Place your finished `.lgmp` in the `maps/` directory beside the `LocalGen-new` executable, then reopen **Local Game**. On macOS, the directory is inside the application bundle at `LocalGen-new.app/Contents/MacOS/maps/`.
-
-See [maps and other files]({{< relref "docs/associated-files" >}}) for conversion and format details. To test a map over repeated matches, try the [simulator]({{< relref "docs/simulator-guide" >}}).
+For binary format details and `.json` tile codes, see [Map Formats & Associated Files]({{< relref "docs/associated-files" >}}).

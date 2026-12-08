@@ -1,90 +1,75 @@
-# LocalGen project website
+# LocalGen Project Website
 
-The project overview, downloads, and English/Chinese documentation for **LocalGen**, built with **Hugo** and deployed to [GitHub Pages](https://szxc-wg.github.io/) through **GitHub Actions**.
+The official documentation, downloads hub, interactive vision-modifier sandbox, built-in bot directory, and simulator CLI builder for **Local Generals.io (LocalGen v6)** — built from scratch with **Hugo** and deployed to [GitHub Pages](https://szxc-wg.github.io/) via **GitHub Actions**.
 
-The guides cover [LocalGen v6](https://github.com/SZXC-WG/LocalGen-new) and were checked against source commit `34b2a5c`. Feature descriptions follow the implementation; check each release's notes for differences in packaged builds.
+All English and Simplified Chinese guides are verified against [`SZXC-WG/LocalGen-new`](https://github.com/SZXC-WG/LocalGen-new) commit `d0af643` (`6.0.0-dev`, C++20 & Qt 6.7+).
 
-## Local preview
+## Local Preview
 
-Install **Hugo Extended 0.165.0**. GitHub Actions is pinned to the same version as the current local installation.
+Install **Hugo Extended 0.165.0** (matching `.github/workflows/hugo.yaml`):
 
 ```sh
 hugo server
 ```
 
-Open the address printed in your terminal. The English homepage is at `/`, and the Chinese homepage is at `/zh/`. The language switch opens the translation of the current page.
+Open the printed local URL. The English site is served at `/` and the Simplified Chinese site at `/zh/`.
 
-## Build and validate
+## Build & Validation
 
 ```sh
 hugo build --gc --minify --panicOnWarning --printI18nWarnings --printPathWarnings
 python scripts/check_site.py public
 ```
 
-Generated files go into `public/` and should not be committed. The checker uses only the Python standard library and runs without network access. It checks internal links, anchors, local assets, duplicate IDs, and reciprocal English/Chinese translations. Visual layout and interactions still need browser review.
+`public/` is build output and should not be committed. `scripts/check_site.py` uses only the Python standard library and verifies local links, HTML anchors, local assets (including CSS font URLs and manifest icons), duplicate IDs, document language, and reciprocal English/Chinese alternate links.
 
-## Project structure
+## Project Structure
 
 | Location | Purpose |
 | --- | --- |
-| `content/` | Homepage, downloads, bots, simulator, about, and community pages |
-| `content/docs/` | User and developer guides, with matching `.en.md` and `.zh.md` files |
-| `layouts/` | Hugo page templates and shared components |
-| `assets/css/main.css` | Themes, responsive layouts, article typography, and print styles |
-| `assets/js/site.js` | Theme switching, mobile navigation, the docs menu, and code copying |
-| `i18n/` | English and Chinese interface text |
-| `data/` | Project, release, contributor, and bot snapshots |
-| `static/` | Icons and local fonts, including the font license |
+| `config/_default/` | Hugo config (`hugo.toml`) and EN/ZH navigation menus (`menus.en.toml`, `menus.zh.toml`) |
+| `content/` | Bilingual landing and hub pages (`downloads`, `releases`, `bots`, `simulator`, `about`, `contribute`, `contributors`, `faq`, `disclaimer`, `website-license`) |
+| `content/docs/` | 12 bilingual LocalGen v6 guides (`.en.md` and `.zh.md` pairs) across `start`, `play`, `bots`, and `develop` groups |
+| `layouts/` | Custom Hugo templates, partials, Goldmark render hooks (GitHub alerts, heading anchors, code copy blocks, scrollable tables), and per-language `index.json` search indices |
+| `assets/css/main.css` | Light/dark LocalGen teal theme, Chroma syntax highlighting, responsive 3-column docs layout, and interactive component styles |
+| `assets/js/site.js` | Theme toggle, `Ctrl+K` instant search modal, homepage vision-modifier sandbox, bot roster filter, simulator CLI command builder, scrollspy TOC, and code copy |
+| `i18n/` | English (`en.toml`) and Simplified Chinese (`zh.toml`) interface strings |
+| `data/` | `project.json`, `releases.json`, `contributors.json`, `bots.json`, and `modifiers.json` snapshots |
+| `static/` | Teal crown SVG/PNG icons, webmanifest, `.nojekyll`, and bundled Quicksand fonts (`SIL OFL 1.1`) |
 
-## Writing documentation
+## Writing Documentation
 
-Organize guides around what readers want to do. Add both language versions under the same base filename, with front matter such as:
+Create matching `.en.md` and `.zh.md` files under `content/docs/` with front matter:
 
 ```yaml
 ---
-title: "Your guide title"
-description: "Explain what this guide helps the reader accomplish."
+title: "Your Guide Title"
+nav_title: "Short Sidebar Label"
+description: "Concise summary of what this guide covers."
 doc_group: play
 weight: 35
 ---
 ```
 
-Use one of these `doc_group` values:
+Valid `doc_group` values:
 
-- `start`: getting started.
-- `play`: playing and exploring the tools.
-- `develop`: contributing to the project.
+- `start` — Getting Started
+- `play` — Gameplay & Maps
+- `bots` — Bots & Simulator
+- `develop` — Contributing & Style
 
-The `weight` sets the order within each group and the previous/next navigation. Keep weights increasing across the three groups.
+Keep `weight` increasing across groups so sidebar order and previous/next pagination stay consistent. Use Hugo `relref` for internal links and explicit `{#anchor}` IDs on headings that are linked from other pages. GitHub-style alerts (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`) render automatically as styled callouts.
 
-Use Hugo's `relref` for internal links so the build can catch missing targets. Give frequently linked headings an explicit ID, such as `## Prepare a build environment {#build}`, to keep their anchors stable when titles change.
+## Refreshing GitHub Metadata
 
-Write clear, friendly instructions. Start with the steps readers need, then explain parameters, behavior, and limitations. Describe unfinished features as unfinished.
-
-## Refreshing project data
-
-Normal builds use committed snapshots and do not call the GitHub API. To refresh them:
+Normal builds use committed JSON snapshots and make no network calls. To refresh GitHub releases and contributors:
 
 ```sh
 python scripts/sync_localgen.py
 ```
 
-The script updates GitHub release and contributor metadata while preserving manually checked facts about the project version, toolchain, maps, and bots. It changes files and timestamps only when the underlying data changes.
-
-For authenticated requests, set `GITHUB_TOKEN` or `GH_TOKEN` in your terminal's environment. The script does not load `.env` automatically. Keep tokens out of the repository.
-
-The downloads page selects the release GitHub marks as latest and creates platform and architecture links from its actual assets. Preview labels check both GitHub's prerelease flag and version markers such as alpha, beta, rc, preview, and dev.
-
-## Deployment with GitHub Actions
-
-In the repository settings, select **Settings → Pages → Source → GitHub Actions**.
-
-- `hugo.yaml` builds and validates pull requests targeting `main`. Pushes to `main` and manual runs on `main` also deploy the validated site to GitHub Pages.
-- `sync-localgen-data.yaml` refreshes metadata every Monday at 03:00 UTC, or on demand. When data changes, it commits to `main` and explicitly triggers deployment. Unchanged data produces no commit.
-- The sync workflow uses the repository's `GITHUB_TOKEN` with `contents: write` and `actions: write`. If branch protection prevents direct bot pushes, adapt the update process to the repository's policy.
-
-The site uses `https://szxc-wg.github.io/`. If the domain or deployment subpath changes, update `baseURL` in `config/_default/hugo.toml` and pass the same URL to the checker through `--base-url`.
+Set `GITHUB_TOKEN` or `GH_TOKEN` for authenticated GitHub API requests. `.github/workflows/sync-localgen-data.yaml` runs weekly on Mondays at 03:00 UTC and deploys automatically when metadata changes.
 
 ## Licensing
 
-This website repository does not currently declare a repository-wide license. The LocalGen application source uses GPL-3.0-or-later, and the bundled Quicksand fonts use SIL OFL 1.1. These licenses do not automatically cover all website content. See the website's license page and individual resource notices.
+This website repository does not currently declare a repository-wide license. The LocalGen application source is licensed under **GPL-3.0-or-later**, and the bundled **Quicksand** fonts are licensed separately under **SIL Open Font License 1.1** (`static/fonts/OFL.txt`).

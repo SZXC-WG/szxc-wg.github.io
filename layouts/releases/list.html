@@ -1,39 +1,72 @@
-{{ define "main" }}{{ $releases := hugo.Data.releases.items | default (slice) }}
+{{ define "main" }}
+{{- $releases := hugo.Data.releases.items | default (slice) -}}
+
 <section class="page-hero">
-<div class="container">
-<p class="eyebrow">{{ i18n "release_archive" }}</p>
-<h1>{{ .Title }}</h1>
-<p class="lead">{{ .Description }}</p>
-<div class="hero-actions">
-<a class="button button-primary" href="{{ "downloads/" | relLangURL }}">{{ i18n "download_now" }} {{ partial "icon.html" "download" }}</a>
-<a class="button button-text" href="{{ .Site.Params.releasesUrl }}">GitHub Releases ↗</a>
-</div>
-</div>
+  <div class="container">
+    <p class="eyebrow">{{ i18n "releases_eyebrow" }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="lead">{{ . }}</p>
+    {{- end }}
+    <div class="page-hero-meta">
+      <a class="btn btn-primary btn-sm" href="{{ "downloads/" | relLangURL }}">
+        {{ partial "icon.html" "download" }}
+        {{ i18n "hero_cta_download" }}
+      </a>
+      <a class="btn btn-secondary btn-sm" href="{{ .Site.Params.releasesUrl }}" target="_blank" rel="noopener noreferrer">
+        GitHub Releases {{ partial "icon.html" "external" }}
+      </a>
+    </div>
+  </div>
 </section>
-<section class="page-section">
-<div class="container">
-<div class="prose release-intro">{{ .Content }}</div>
-<div class="release-list">{{ range $releases }}
-<article class="release-row">
-<div class="release-date">
-<time datetime="{{ .published_at }}">{{ time.Format "2006.01.02" (time.AsTime .published_at) }}</time>{{ if .is_latest }}<span class="badge">{{ i18n "release_latest" }}</span>{{ end }}</div>
-<div class="release-main">
-<div class="release-title">
-<h2>
-<a href="{{ .html_url }}">{{ .name }}</a>
-</h2>{{ if partial "is-preview.html" . }}<span class="badge badge-preview">{{ i18n "release_prerelease" }}</span>{{ end }}</div>
-<p>{{ .body | default .summary | markdownify | plainify | htmlUnescape | truncate 280 }}</p>
-<a class="text-link" href="{{ .html_url }}">{{ i18n "release_notes" }} ↗</a>{{ with .assets }}
-<details class="release-assets">
-<summary>{{ i18n "download_more" }} <span>({{ len . }})</span>
-</summary>
-<ul>{{ range . }}
-<li>
-<a href="{{ .browser_download_url }}">{{ .name }}</a>
-<span>{{ .size_human }}</span>
-</li>{{ end }}</ul>
-</details>{{ end }}</div>
-</article>{{ else }}
-<p>{{ i18n "release_empty" }}</p>{{ end }}</div>
-</div>
-</section>{{ end }}
+
+<section class="container page-body">
+  {{- with .Content }}
+  <article class="prose" style="margin-bottom: 32px;">{{ . }}</article>
+  {{- end }}
+
+  <div class="release-timeline">
+    {{- range $releases }}
+    <article class="release-item">
+      <div class="release-aside">
+        {{- with .published_at }}
+        <time datetime="{{ . }}">{{ time.Format "2006-01-02" (time.AsTime .) }}</time>
+        {{- end }}
+        {{- if .is_latest }}
+        <span class="badge">{{ i18n "downloads_latest_badge" }}</span>
+        {{- end }}
+        {{- if partial "is-preview.html" . }}
+        <span class="badge badge-preview">{{ i18n "downloads_preview_badge" }}</span>
+        {{- end }}
+      </div>
+
+      <div>
+        <div class="release-header-row">
+          <h2><a href="{{ .html_url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a></h2>
+          <span class="badge badge-muted">{{ .tag_name }}</span>
+        </div>
+        <p class="release-summary">{{ .body | default .summary | replaceRE `(?m)^#{1,6}\s+.*$` "" | markdownify | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 300 }}</p>
+        <a class="text-link" href="{{ .html_url }}" target="_blank" rel="noopener noreferrer">
+          {{ i18n "release_band_notes" }} {{ partial "icon.html" "external" }}
+        </a>
+        {{- with .assets }}
+        <details class="release-assets">
+          <summary>{{ i18n "releases_assets_toggle" }} ({{ len . }})</summary>
+          <ul>
+            {{- range . }}
+            <li>
+              <a href="{{ .browser_download_url }}">{{ .name }}</a>
+              <span>{{ .size_human }}</span>
+            </li>
+            {{- end }}
+          </ul>
+        </details>
+        {{- end }}
+      </div>
+    </article>
+    {{- else }}
+    <p>{{ i18n "releases_empty" }}</p>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

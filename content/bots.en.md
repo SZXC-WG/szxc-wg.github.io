@@ -1,41 +1,17 @@
 ---
-title: "Meet the bots"
-description: "Choose an opponent, explore different strategies, or write your first bot."
-draft: false
-weight: 60
+title: "Built-in Bots"
+description: "Explore all 14 built-in C++20 bots in LocalGen v6 — 10 compiled and ready to play, plus 4 reference or experimental modules."
+layout: "bots"
 ---
 
-Bots are computer-controlled opponents. LocalGen includes them with the app: choose a name to add an opponent to your match, without installing models or setting up a service.
+## Understanding the roster {#roster-notes}
 
-For your first game, keep P1 set to `Human` in **Local Game** and choose bots for the other slots. To watch their strategies unfold, set P1 to a bot too and let the whole match play itself.
+All bots live as single-file C++20 modules under `src/bots/` in `LocalGen-new`. Enabled bots are listed in `LOCALGEN_BOT_SOURCES` inside `CMakeLists.txt` and compiled directly into both `LocalGen-new` and `LocalGen-bot-simulator`.
 
-## Different opponents, different ideas
+- **Time complexities** are rough per-half-turn strict worst-case estimates, where `n` is the number of map tiles and `k` is the number of candidate source stacks evaluated by a multi-source planner. In practice, advanced bots run much faster on typical maps.
+- **Quoting names in the CLI:** Registered names containing spaces (such as `"ZlyBot v2"` or `"ZlyBot v2.1"`) must be quoted when passed to `LocalGen-bot-simulator --bots`.
+- **Disabled / experimental bots:** `DummyBot`, `XrzBot`, `LyBot`, and the in-progress `ZlyBot v3-alpha.1` remain in `src/bots/` for reference or active research and can be enabled locally by adding their source files to `LOCALGEN_BOT_SOURCES`.
 
-The current development branch compiles these 10 bots. The descriptions summarize their approaches to help you choose an opponent or explore the source. Results depend on the map, opponents, and player count.
+## Write your own C++20 bot {#write-your-own}
 
-| Bot name | Approach | Author |
-| --- | --- | --- |
-| SmartRandomBot | Prefer moves from the largest army stack | AppOfficer / GoodCoder666 |
-| KtqBot | Make local greedy choices around one focus | ktq1124298818 / GoodCoder666 |
-| ZlyBot | Combine breadth-first search with heuristics | AppOfficer |
-| ZlyBot v2 | Use memory in a weighted search | AppOfficer |
-| ZlyBot v2.1 | Balance a dual-focus search with defense | AppOfficer |
-| SzlyBot | Account for terrain weights during search | GoodCoder666 |
-| GcBot | Adapt heuristic search to the current position | GoodCoder666 |
-| XiaruizeBot | Plan moves from multiple army sources | xiaruize0911 |
-| KutuBot | Evaluate and select strategic objectives together | pinkHC |
-| oimbot | Combine memory, threat assessment, and objective planning | oimasterkafuu |
-
-DummyBot, XrzBot, and LyBot also have source files, but are not included in the current build list. Your downloaded version may have a different roster; check the choices in the app.
-
-## Find a strategy that suits your map
-
-The [simulator]({{< relref "simulator" >}}) runs batches of matches and reports win rates, average rankings, kills, and optional decision timings. Trying several maps and opponent groups reveals more about a strategy than a single win or loss.
-
-Use the exact bot names from the table in simulator commands. Quote names containing spaces, such as `"ZlyBot v2.1"`; `oimbot` is all lowercase.
-
-## Turn an idea into a bot
-
-Current bots use **C++20** and compile directly into the desktop app and simulator. An implementation usually lives in one `src/bots/*.cpp` file, inherits from `BasicBot`, implements `init(...)` and `requestMove(...)`, registers with `BotRegistrar`, and joins `LOCALGEN_BOT_SOURCES` in `CMakeLists.txt`.
-
-There is no external bot process or Python client interface yet. Read the [built-in bot reference]({{< relref "docs/built-in-bots" >}}) to get started. When you are ready to share your work, the [bot contribution guide]({{< relref "docs/bot-contributions" >}}) explains how to present your algorithm and evaluation results.
+Ready to build a stronger planner or add modifier awareness? Start with the [Bot Development & C++20 API Reference]({{< relref "docs/bot-development" >}}), review the [Built-in Bots Guide]({{< relref "docs/built-in-bots" >}}), and benchmark your bot in the [Bot Simulator]({{< relref "simulator" >}}).

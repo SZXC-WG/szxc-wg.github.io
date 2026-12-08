@@ -1,15 +1,26 @@
 {{ define "main" }}
 <section class="page-hero">
-<div class="container">
-<p class="eyebrow">LocalGen</p>
-<h1>{{ .Title }}</h1>{{ with .Description }}
-<p class="lead">{{ . }}</p>{{ end }}</div>
+  <div class="container">
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="lead">{{ . }}</p>
+    {{- end }}
+  </div>
 </section>
-<section class="page-section">
-<div class="container">
-<div class="prose prose-panel">{{ .Content }}</div>{{ with .RegularPages }}
-<div class="docs-card-grid">{{ range .ByWeight }}<a class="docs-card" href="{{ .RelPermalink }}">
-<h2>{{ .Title }}</h2>
-<p>{{ .Description }}</p>
-</a>{{ end }}</div>{{ end }}</div>
-</section>{{ end }}
+
+<div class="container page-body">
+  {{- with .Content }}
+  <article class="prose">{{ . }}</article>
+  {{- end }}
+  {{- if gt (len .Pages) 0 }}
+  <div class="docs-hub-list" style="margin-top: 24px;">
+    {{- range .Pages }}
+    <a class="docs-hub-item" href="{{ .RelPermalink }}">
+      <strong>{{ .Title }}</strong>
+      {{- with .Description }}<span>{{ . }}</span>{{- end }}
+    </a>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+{{ end }}

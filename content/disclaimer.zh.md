@@ -1,24 +1,25 @@
 ---
 title: "免责声明"
-description: "LocalGen 的项目独立性、使用范围与支持渠道。"
-draft: false
-weight: 100
+description: "关于 LocalGen 的项目独立性、离线定位、商标权属与问题反馈渠道说明。"
+eyebrow: "法律声明"
 ---
 
-**Local Generals.io（LocalGen）** 是由 SZXC-WG 社区开发的独立、粉丝自制开源项目。它不隶属于 generals.io 或其原始开发者，也未获得其认可、赞助或官方合作。
+**Local Generals.io（LocalGen）** 是由 **SZXC-WG** 社区维护的独立、非官方开源项目，与 `generals.io` 及其原始开发者之间不存在任何隶属、背书、赞助或官方合作关系。
 
-`generals.io` 的名称、标志及相关资产归各自权利人所有。本站对它们的提及用于介绍项目背景，不表示官方关系或背书。
+## 商标与权利归属 {#trademarks}
 
-## 项目的使用范围
+`generals.io` 的名称、品牌标识及原在线游戏相关资产均为其各自所有者的专有商标与财产，一切权利均归原作者保留。本网站提及 `generals.io` 仅用于说明项目背景与格式兼容性，不构成任何官方关联或背书。
 
-LocalGen 面向本地游玩、离线实验、教学和 Bot 开发。使用 LocalGen 不会获得官方 generals.io 平台上的访问权限、特权或身份。
+## 项目定位与离线范围 {#scope}
 
-本地对局与 Bot 模拟器不依赖官方游戏后端。地图编辑器提供可选的公开地图导入功能，会请求 generals.io 地图 API；该功能不代表游戏服务器集成或官方合作。使用官方平台及其公开服务时，请遵守相应的适用条款。
+LocalGen 是一款面向离线游玩、自定义地图创作、学习研究与 AI/Bot 开发的桌面端社区项目，不连接 `generals.io` 官方对局服务器，也不试图复制其专有后端服务。
 
-## 问题反馈
+LocalGen v6 中唯一可选的网络请求，为 **地图编辑器（Map Creator）** 中由用户主动触发的 `generals.io` 公开地图导入功能。用户访问官方平台或导入公开地图时，须自行遵守 `generals.io` 的服务条款。
 
-LocalGen 的 Bug 和功能建议请提交到 [LocalGen Issues](https://github.com/SZXC-WG/LocalGen-new/issues)，由项目社区处理。generals.io 官方支持不负责 LocalGen 的使用问题。
+## 问题反馈 {#support}
 
-## 许可说明
+所有与 LocalGen 相关的缺陷反馈、使用问题或功能建议，请仅提交至 [LocalGen-new Issue Tracker](https://github.com/SZXC-WG/LocalGen-new/issues)，切勿联系 `generals.io` 官方支持团队。
 
-LocalGen 按随源码提供的许可证条款发布，不附带担保。应用源码、字体和第三方素材各自适用对应许可；本站材料的说明见[网站许可证]({{< relref "website-license" >}})。
+## 合规与责任说明 {#warranty}
+
+使用 LocalGen 不会赋予用户在 `generals.io` 官方平台上的任何权利或特权。依据 **GPL-3.0-or-later** 协议，本软件按 **“现状”（AS IS）** 提供，不附带任何形式的担保，项目维护者不对用户使用本软件产生的后果承担责任。本文档站相关材料的许可说明请参阅 [网站许可说明]({{< relref "website-license" >}})。

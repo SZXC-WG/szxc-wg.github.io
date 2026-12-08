@@ -1,32 +1,50 @@
 {{ define "main" }}
-<div class="container docs-layout docs-index-layout">{{ partial "docs-sidebar.html" . }}
-<div class="docs-index">
-<header class="article-header">
-<p class="eyebrow">{{ i18n "project_docs" }}</p>
-<h1>{{ .Title }}</h1>
-<p class="lead">{{ .Description }}</p>
-</header>
-<a class="docs-start" href="{{ "docs/getting-started/" | relLangURL }}">
-<span class="docs-start-icon">{{ partial "icon.html" "flag" }}</span>
-<div>
-<h2>{{ i18n "docs_start_title" }}</h2>
-<p>{{ i18n "docs_start_summary" }}</p>
-<span class="text-link">{{ i18n "docs_start_link" }} →</span>
+{{- $pages := .RegularPages.ByWeight -}}
+{{- $groups := slice
+  (dict "key" "start" "label" (i18n "docs_group_start"))
+  (dict "key" "play" "label" (i18n "docs_group_play"))
+  (dict "key" "bots" "label" (i18n "docs_group_bots"))
+  (dict "key" "develop" "label" (i18n "docs_group_develop"))
+-}}
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">{{ i18n "docs_eyebrow" }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="lead">{{ . }}</p>
+    {{- end }}
+    <div class="page-hero-meta">
+      <span class="badge">{{ i18n "docs_verified_against" }} ({{ hugo.Data.project.source_commit | default .Site.Params.sourceCommit }})</span>
+    </div>
+  </div>
+</section>
+
+<div class="container page-body">
+  {{- with .Content }}
+  <article class="prose">{{ . }}</article>
+  {{- end }}
+
+  <div class="docs-hub-grid">
+    {{- range $groups }}
+      {{- $groupPages := where $pages "Params.doc_group" .key -}}
+      {{- if gt (len $groupPages) 0 }}
+      <section class="docs-hub-group">
+        <div class="docs-hub-group-head">
+          <h2>{{ .label }}</h2>
+          <span class="badge badge-muted">{{ len $groupPages }} {{ i18n "docs_count_guides" }}</span>
+        </div>
+        <div class="docs-hub-list">
+          {{- range $groupPages }}
+          <a class="docs-hub-item" href="{{ .RelPermalink }}">
+            <strong>{{ .Title }}</strong>
+            {{- with .Description }}<span>{{ . }}</span>{{- end }}
+          </a>
+          {{- end }}
+        </div>
+      </section>
+      {{- end }}
+    {{- end }}
+  </div>
 </div>
-</a>
-{{ $pages := .RegularPages.ByWeight }}{{ range slice "start" "play" "develop" }}{{ $group := . }}
-<section class="docs-group">
-<header>
-<h2>{{ i18n (printf "docs_group_%s" $group) }}</h2>
-<p>{{ i18n (printf "docs_group_%s_summary" $group) }}</p>
-</header>
-<div class="docs-card-grid">{{ range where $pages "Params.doc_group" $group }}<a class="docs-card" href="{{ .RelPermalink }}">
-<h3>{{ .Title }}<span aria-hidden="true">↗</span>
-</h3>
-<p>{{ .Description }}</p>
-</a>{{ end }}</div>
-</section>{{ end }}
-{{ with .Content }}
-<div class="docs-index-note prose">{{ . }}</div>{{ end }}
-</div>
-</div>{{ end }}
+{{ end }}

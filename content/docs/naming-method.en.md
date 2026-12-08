@@ -1,29 +1,46 @@
 ---
-title: "Naming conventions"
-description: "Choose consistent, meaningful names for types, functions, and variables."
-weight: 90
-doc_group: develop
+title: "C++ Naming & Style Conventions"
+nav_title: "C++ Naming & Style"
+description: "Formatting settings (.clang-format), C++20 naming rules, SPDX headers, and header-only ODR hygiene in LocalGen v6."
+doc_group: "develop"
+weight: 100
 ---
 
-When adding a bot, UI behavior, or core logic, following the project's naming conventions helps other contributors read your code.
+All C++ code in **LocalGen v6** targets **C++20** and is formatted with `clang-format` using the repository's `.clang-format` configuration.
 
-## Common rules
+## Formatting (`.clang-format`) {#formatting}
 
-| Item | Convention | Example |
+Run `clang-format` on every modified C++ file before committing (VS Code formats automatically on save via `.vscode/settings.json`). Key style parameters:
+
+- **Base style:** Google
+- **Standard:** C++20
+- **Indentation:** 4 spaces (`UseTab: Never`)
+- **Column limit:** 80 characters
+- **Short `case` statements:** Aligned consecutively and allowed on a single line
+
+## Naming rules {#naming-rules}
+
+| Entity | Convention | Examples |
 | --- | --- | --- |
-| Namespace | Lowercase with underscores | `local_generals` |
-| Class, struct, and most types | PascalCase | `GameConstantsPack` |
-| Simple type alias | A word with the `_t` suffix is allowed | `index_t` |
-| Enum type | Lowercase with underscores and an `_e` suffix | `tile_type_e` |
-| Enum value | Uppercase with underscores | `TILE_CITY` |
-| Function and variable | camelCase | `requestMove`, `playerId` |
-| Constant | Uppercase with underscores | `MAX_VALUE` |
-| Global macro | Uppercase with underscores | `GLOBAL_MACRO` |
+| **Namespaces** | `snake_case` | `namespace detail`, `namespace local_generals` |
+| **Classes & Structs** | `PascalCase` | `BasicBoard`, `BasicGame`, `GameConstantsPack`, `TileView` |
+| **Core Type Aliases** | `snake_case` with `_t` suffix | `index_t`, `army_t`, `pos_t`, `turn_t`, `speed_t`, `mask_t` |
+| **Unscoped Enums** | `snake_case` with `_e` suffix | `enum tile_type_e` |
+| **Scoped Enums (`enum class`)** | `PascalCase` | `enum class MoveType` |
+| **Enum Values** | `UPPER_SNAKE_CASE` | `TILE_CITY`, `TILE_OBSTACLE`, `MoveType::MOVE_ARMY` |
+| **Functions & Methods** | `camelCase` | `isMoveAvailable()`, `updateHardVision()`, `forEachTile()` |
+| **Variables & Parameters** | `camelCase` (private members may use trailing `_`) | `playerCount`, `halfTurnPhase`, `width_`, `tiles_` |
+| **Constants** | `UPPER_SNAKE_CASE` (public/header) or `kPascalCase` (local/internal `constexpr`) | `TILE_TYPE_COUNT`, `MAGIC_6`, `kDirs`, `kConfidenceZ95` |
+| **Global Macros** | `UPPER_SNAKE_CASE` (prefer `constexpr` when possible) | `APP_VERSION_STRING` |
 
-## Express the meaning
+## Additional C++20 guidelines {#additional-guidelines}
 
-Prefer local variable names that describe their role, such as `playerId` or `targetTile`. The project allows more flexibility in very small scopes, but still recommends avoiding single-letter names that carry little meaning.
-
-Naming is also more flexible for local macros that are removed with `#undef` shortly after use. Keep them meaningful. When editing existing code, look at nearby names so your additions fit their context.
-
-These conventions apply to Qt-based v6. See the original [naming guide](https://github.com/SZXC-WG/LocalGen-new/blob/master/docs/naming-method.md) for the source guidance.
+- **Header guards:** Use `#pragma once` in all headers.
+- **SPDX license header:** Include the license notice at the top of new source and header files:
+  ```cpp
+  // Copyright (C) 2026 YourName
+  // SPDX-License-Identifier: GPL-3.0-or-later
+  ```
+- **Descriptive locals:** Prefer clear names over cryptic single letters, except for conventional tight-scope indices and coordinates (`r`/`c`, `x`/`y`, `i`/`j`).
+- **Header-only core & ODR hygiene:** Mark free functions in `src/core/*.hpp` as `inline` or `constexpr` (and keep internal helpers inside `namespace detail`) so multiple translation units never trigger One Definition Rule violations.
+- **Bot translation unit isolation:** Place helper classes, structs, and functions inside your bot class or an anonymous `namespace` so bots under `src/bots/` never collide at link time.

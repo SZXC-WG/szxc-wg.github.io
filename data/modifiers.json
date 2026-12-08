@@ -1,0 +1,95 @@
+{
+  "source_commit": "d0af643",
+  "items": [
+    {
+      "key": "watchtower",
+      "category": "vision",
+      "active": true,
+      "name": "Watchtower",
+      "name_zh": "瞭望塔视野（Watchtower）",
+      "summary": "Owned cities, generals, and captured generals grant vision in a 4-step Manhattan diamond.",
+      "summary_zh": "己方城市、王城与被占王城提供曼哈顿距离 4 格的菱形视野。"
+    },
+    {
+      "key": "mistyVeil",
+      "category": "vision",
+      "active": true,
+      "name": "Misty Veil",
+      "name_zh": "迷雾面纱（Misty Veil）",
+      "summary": "Owned tiles no longer reveal their 8 neighbors; only directly occupied tiles and special vision sources remain visible.",
+      "summary_zh": "己方领地不再揭示周围 8 格，仅能看见自己占据的格子及特殊视野来源。"
+    },
+    {
+      "key": "crystalClear",
+      "category": "vision",
+      "active": true,
+      "name": "Crystal Clear",
+      "name_zh": "全景视野（Crystal Clear）",
+      "summary": "Removes fog of war completely across the entire board. Mutually exclusive with Watchtower, Misty Veil, and Fading Smog.",
+      "summary_zh": "完全移除战争迷雾，全局实时可见。与 Watchtower、Misty Veil、Fading Smog 互斥。"
+    },
+    {
+      "key": "fadingSmog",
+      "category": "vision",
+      "active": true,
+      "name": "Fading Smog",
+      "name_zh": "渐散烟雾（Fading Smog）",
+      "summary": "Retains soft vision connected to your territory and expands it by 1 orthogonal step every 25 half-turns.",
+      "summary_zh": "保留与己方领地四连通的柔视野，且每 25 个半回合向外扩散 1 格（敌方领地与视野可阻断）。"
+    },
+    {
+      "key": "leapfrog",
+      "category": "behavioral",
+      "active": true,
+      "name": "Leapfrog",
+      "name_zh": "蛙跳移城（Leapfrog）",
+      "summary": "Capturing an enemy general relocates your general to that tile and turns your former general into a city-like captured general.",
+      "summary_zh": "攻占敌方王城后将己方王城迁移至目标格，原王城变为产兵的被占王城。"
+    },
+    {
+      "key": "cityState",
+      "category": "behavioral",
+      "active": true,
+      "name": "City State",
+      "name_zh": "城邦开局（City State）",
+      "summary": "Places a free neutral city (-1 army) adjacent to every player's general on Standard random maps.",
+      "summary_zh": "在 Standard 随机地图中为每位玩家的王城旁生成一座免费中立城市（初始兵力 -1）。"
+    },
+    {
+      "key": "defenseless",
+      "category": "behavioral",
+      "active": true,
+      "name": "Defenseless",
+      "name_zh": "无防王城（Defenseless）",
+      "summary": "Attacking an enemy general with any troop count (>= 1) captures it immediately.",
+      "summary_zh": "任意数量（≥ 1）的兵力攻击敌方王城均可直接将其攻陷。"
+    },
+    {
+      "key": "slippery",
+      "category": "behavioral",
+      "active": true,
+      "name": "Slippery",
+      "name_zh": "滑步优先（Slippery）",
+      "summary": "Reorders move priority to Defensive > Normal > Chase > General Capture, making escapes resolve before chases.",
+      "summary_zh": "将移动优先级改为 防守 > 普通 > 追击 > 斩首，使撤退和防守优先于追击生效。"
+    },
+    {
+      "key": "silentWar",
+      "category": "display",
+      "active": true,
+      "name": "Silent War",
+      "name_zh": "静默战争（Silent War）",
+      "summary": "Hides army and land totals in the leaderboard and disables the live Analysis trend chart.",
+      "summary_zh": "在排行榜中隐藏兵力与领地统计，并禁用实时局势分析图表。"
+    },
+    {
+      "key": "defection",
+      "category": "behavioral",
+      "active": false,
+      "name": "Defection",
+      "name_zh": "叛变（Defection）",
+      "summary": "Planned modifier reserved in the engine configuration and UI; not yet enabled in v6.",
+      "summary_zh": "已在引擎与界面中预留的规划变体，v6 尚未正式启用。"
+    }
+  ]
+}

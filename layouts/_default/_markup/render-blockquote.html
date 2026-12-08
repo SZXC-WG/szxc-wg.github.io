@@ -1,0 +1,16 @@
+{{- if eq .Type "alert" -}}
+  {{- $kind := .AlertType | lower -}}
+  <div class="callout callout-{{ $kind }}">
+    <div class="callout-title">
+      {{- partial "icon.html" (printf "alert-%s" $kind) -}}
+      <span>{{- with .AlertTitle }}{{ . }}{{ else }}{{ i18n (printf "alert_%s" $kind) }}{{ end -}}</span>
+    </div>
+    <div class="callout-body">
+      {{ .Text }}
+    </div>
+  </div>
+{{- else -}}
+  <blockquote>
+    {{ .Text }}
+  </blockquote>
+{{- end -}}

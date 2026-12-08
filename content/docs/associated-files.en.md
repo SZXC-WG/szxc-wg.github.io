@@ -1,42 +1,73 @@
 ---
-title: "Maps and other files"
-description: "Find your map folder, convert older formats, and check what v6 can read and save."
-weight: 60
-doc_group: play
+title: "Map Formats & Associated Files"
+nav_title: "Map Formats & Files"
+description: "Technical specification for .lgmp v6 binary maps, legacy .lg files, official generals.io .json tile codes, runtime directories, and planned formats."
+doc_group: "play"
+weight: 50
 ---
 
-Use **`.lgmp`** when creating or sharing a new map. It is the native v6 format, keeps both terrain and map information, and works directly in Local Game and the simulator.
+This reference catalogs the map file formats implemented in `src/core/map.hpp`, runtime asset directories used by `LocalGen-new`, and planned/legacy file conventions.
 
-## Supported files
+## Supported map formats {#map-formats}
 
-| File | Purpose | Current v6 support |
+| Extension | Format | Status in v6 | Metadata | Supported By |
+| :---: | --- | --- | :---: | --- |
+| `.lgmp` | LocalGen v6 Map | **Current standard** | Yes (`title`, `author`, `created`, `description`) | Local Game, Map Creator (open & save), Bot Simulator (`--map`) |
+| `.lg` | LocalGen v5 Map | Legacy compatibility | No | Map Creator (open directly without a v5 `.ini` file, or save; convert to `.lgmp` to play in v6) |
+| `.json` | Official `generals.io` Map | Import supported | Yes (`title`, `username`, `created_at`, `description`) | Map Creator (open local file or import by title from `generals.io`, save as `.lgmp`) |
+
+## `.lgmp` binary format specification {#lgmp-spec}
+
+`.lgmp` is a compact binary container serialized via Qt's `QDataStream` (`QDataStream::Qt_6_7`, big-endian byte order):
+
+1. **Magic number:** `0x4C47364D` (ASCII `"LG6M"`).
+2. **Metadata fields:** `QString title`, `QString author`, `QDateTime creationDateTime` (must be valid or loading fails), and `QString description`.
+3. **Dimensions:** `quint16 width`, `quint16 height`.
+4. **Compressed tile payload:** `QByteArray` compressed with `qCompress` at level `9` (4-byte big-endian uncompressed length prefix + zlib stream) over `ceil(width * height * 19 / 8)` raw bytes.
+
+Each tile is bit-packed **LSB-first** into **19 bits** in row-major order (`1..height` × `1..width`):
+
+| Bit Range | Width | Meaning |
+| --- | :---: | --- |
+| `18..16` | 3 bits | `tile_type_e` (`0..7`) |
+| `15` | 1 bit | `lit` flag (permanently visible to all players) |
+| `14..0` | 15 bits | Unsigned bias-encoded value `val + 16384` — stores `spawnTeam` for `TILE_SPAWN`, or signed `army` in `[-16384, 16383]` for other tiles |
+
+## Official `.json` tile codes {#json-codes}
+
+When loading a `generals.io` `.json` map, the JSON object must provide valid `width`, `height`, `map`, a non-empty `title`, and an ISO-8601 `created_at` timestamp (`username` and `description` are optional). The comma-separated `map` string supports:
+
+| Token | Decoded Tile |
+| --- | --- |
+| `L_<token>` | Prefix on any token below to enable the **Lit** flag |
+| *(empty)* | Blank plain tile |
+| Integer (e.g., `40`, `-1`) | **City** with that starting army |
+| `g` or `gA`–`gZ` | **Spawn** tile (unlabeled or labeled team group `A`–`Z`) |
+| `m` | **Mountain** |
+| `l` | **Lookout** |
+| `o` | **Observatory** |
+| `d` | **Desert** |
+| `s` | **Swamp** |
+| `n<army>` | **Neutral army** tile with `<army>` troops |
+
+Unrecognized tile tokens are marked as red `ERR` tiles with a warning dialog inside the Map Creator so authors can inspect and fix them before saving.
+
+## Runtime asset directories {#runtime-dirs}
+
+CMake post-build rules copy two directories next to the `LocalGen-new` executable (directly inside `build/Release/` on Windows/Linux, or inside `LocalGen-new.app/Contents/MacOS/` on macOS):
+
+| Directory | Contents | Runtime Behavior |
 | --- | --- | --- |
-| `.lgmp` | Native v6 map | Editor reads and writes; Local Game and simulator read |
-| `.lg` | v5 map | Editor reads and writes; not listed directly in Local Game |
-| Official `.json` | generals.io map exchange | Editor imports; cannot export or start a match directly |
-| `.lgr` | Standard replay | Reserved format name; loading and saving are not implemented |
-| `.lgra` | Advanced replay | Reserved format name; loading and saving are not implemented |
-| `settings.lgsts` | v5 settings | Historical reference |
-| `settings.json` | v6 settings filename | Documented name; the app does not yet persist settings |
+| `maps/` | 46 bundled `.lgmp` arenas plus user maps | Rescanned each time **Local Game** opens (ignoring symlinks; empty titles fall back to filenames and duplicates append `(<filename>)`). |
+| `fonts/` | `Quicksand-Regular.ttf`, `Quicksand-Medium.ttf`, `Quicksand-Bold.ttf` | Loaded at startup in `src/main.cpp`; missing fonts show a startup warning. Licensed separately under SIL OFL 1.1. |
 
-## Where maps go
+## Planned & legacy file types {#planned-legacy}
 
-Place valid `.lgmp` files in `maps/` beside the `LocalGen-new` executable, then reopen the Local Game dialog. The app scans this folder and displays map titles, falling back to filenames for empty titles and adding filenames for duplicates.
+The following formats are reserved in the design or retained from v5 for historical reference and are **not yet implemented** in LocalGen v6 (`6.0.0-dev`):
 
-Windows and Linux portable folders usually contain the executable and `maps/` together. On macOS, the location is inside the application bundle: `LocalGen-new.app/Contents/MacOS/maps/`.
-
-The simulator's `--map PATH` can read a `.lgmp` from the location you specify; it does not need to be in this folder.
-
-## Convert an older map
-
-Open a `.lg` or official map `.json` in the [map editor]({{< relref "docs/map-creator" >}}). Check the terrain, add a title and author, and save as `.lgmp`.
-
-Legacy `.lg` stores only board encoding. The editor generates a title and creation time when opening it, and saving back to `.lg` discards v6 metadata. Official JSON needs valid `width`, `height`, `map`, `title`, and ISO-8601 `created_at` fields; author and description are optional. The editor can also fetch public maps with this structure by name while online.
-
-## Inside a `.lgmp`
-
-The format uses a Qt binary data stream, so it cannot be edited as JSON. It contains a format identifier, title, author, creation date and time, description, dimensions, and compressed tile records. Each tile includes its type, globally visible “lit” flag, and an army value or spawn-team label.
-
-The editor supports width and height from 1–100. A map that opens successfully may still be too small for your chosen player count: starting a match also requires enough spawn tiles or zero-army blank plains.
-
-The project's [associated-file reference](https://github.com/SZXC-WG/LocalGen-new/blob/master/docs/associated-files.md) also documents planned replay and settings filenames. Map files are currently usable; the **Load Replay** menu entry still displays a message that it is not implemented.
+| File / Extension | Category | Status / Notes |
+| :---: | --- | --- |
+| `.lgr` | Replay *(planned)* | Standard replay storing the seed/map and move stream needed to re-simulate a match. |
+| `.lgra` | Advanced Replay *(planned)* | Extended replay format recording extra per-turn telemetry such as move queues. |
+| `settings.json` | Configuration *(planned)* | Persistent v6 user preferences file. |
+| `settings.lgsts` | Configuration *(legacy v5)* | Legacy v5 settings file; no longer read in v6. |

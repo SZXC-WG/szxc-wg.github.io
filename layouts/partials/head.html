@@ -1,44 +1,31 @@
-{{ $title := cond .IsHome .Title (printf "%s · %s" .Title .Site.Title) }}
-{{ $description := .Description | default (.Summary | plainify) | default .Site.Params.description }}
-{{ $style := resources.Get "css/main.css" | minify | fingerprint }}
-{{ $script := resources.Get "js/site.js" | minify | fingerprint }}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="{{ $description }}">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff">
-<script>
-  (() => {
-    let theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    try {
-      const stored = localStorage.getItem("localgen-theme");
-      if (stored === "light" || stored === "dark") theme = stored;
-    } catch {}
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
-    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#14171e" : "#ffffff";
-  })();
-</script>
-<title>{{ $title }}</title>
+{{- $pageTitle := cond .IsHome (printf "%s — %s" .Site.Title (i18n "site_tagline")) (printf "%s | %s" .Title .Site.Title) -}}
+{{- $pageDesc := .Description | default .Site.Params.description -}}
+<title>{{ $pageTitle }}</title>
+<meta name="description" content="{{ $pageDesc }}">
+<meta name="theme-color" content="#007a78">
 <link rel="canonical" href="{{ .Permalink }}">
-{{ $defaultURL := .Site.Home.Permalink }}
-{{ range .AllTranslations }}
+{{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
-{{ if eq .Language.Lang "en" }}{{ $defaultURL = .Permalink }}{{ end }}
-{{ end }}
-<link rel="alternate" hreflang="x-default" href="{{ $defaultURL }}">
+{{- end }}
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{{ "favicon.png" | relURL }}">
+<link rel="icon" href="{{ "favicon.png" | relURL }}" type="image/png">
 <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
-<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
-<meta property="og:title" content="{{ $title }}">
-<meta property="og:description" content="{{ $description }}">
-<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:type" content="{{ cond .IsHome "website" "article" }}">
+<meta property="og:title" content="{{ $pageTitle }}">
+<meta property="og:description" content="{{ $pageDesc }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:locale" content="{{ replace .Site.Language.Locale "-" "_" }}">
-<meta name="twitter:card" content="summary">
-<noscript><style>
-.theme-toggle,.nav-toggle{display:none!important}
-@media(max-width:800px){.site-header{height:auto;position:static}.header-inner{flex-wrap:wrap;padding-top:20px;gap:0}.header-actions{display:block;position:static;padding:8px 0 20px;box-shadow:none;border:0;max-height:none;width:100%;flex-basis:100%}.main-nav{flex-direction:row;flex-wrap:wrap;gap:22px}.utility-cluster{margin-top:0}}
-</style></noscript>
-<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem("localgen-theme");
+    const preferDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const theme = saved || (preferDark ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (_) {}
+})();
+</script>
+{{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

@@ -1,48 +1,56 @@
 ---
-title: "Community guidelines"
-description: "Make room for everyone to ask questions, discuss ideas, and contribute with confidence."
-weight: 100
-doc_group: develop
+title: "Code of Conduct"
+nav_title: "Code of Conduct"
+description: "Contributor Covenant Code of Conduct (v2.0) governing participation across LocalGen repositories and community spaces."
+doc_group: "develop"
+weight: 120
 ---
 
-Whether this is your first question or you have maintained LocalGen for years, you should be treated with respect. This page explains the project's community standards. The complete policy is the [Code of Conduct on GitHub](https://github.com/SZXC-WG/LocalGen-new/blob/master/CODE_OF_CONDUCT.md).
+LocalGen adopts the **Contributor Covenant Code of Conduct (version 2.0)** across all SZXC-WG community spaces, issue trackers, pull requests, and discussions.
 
-## Our commitment
+## Our pledge {#pledge}
 
-Members, contributors, and maintainers commit to a harassment-free community for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, experience, education, socio-economic background, nationality, appearance, race, religion, or sexual identity and orientation.
+We as members, contributors, and leaders pledge to make participation in our community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.
 
-We want this community to remain open, welcoming, diverse, inclusive, and healthy.
+We pledge to act and interact in ways that contribute to an open, welcoming, diverse, inclusive, and healthy community.
 
-## How we work together
+## Our standards {#standards}
 
-- Treat others with empathy and kindness, and respect different viewpoints and experiences.
-- Offer constructive feedback and give others' suggestions fair consideration.
-- Take responsibility for mistakes, apologize to those affected, and learn from the experience.
-- Consider the interests of the wider community when discussing decisions.
+Examples of behavior that contributes to a positive environment for our community include:
 
-Sexualized language or imagery and unwanted sexual attention are unacceptable, as are trolling, insults, personal or political attacks, and public or private harassment. Do not disclose private information, including addresses or email addresses, without explicit permission. Other behavior reasonably considered inappropriate in a professional setting is also covered.
+- Demonstrating empathy and kindness toward other people
+- Being respectful of differing opinions, viewpoints, and experiences
+- Giving and gracefully accepting constructive feedback
+- Accepting responsibility and apologizing to those affected by our mistakes, and learning from the experience
+- Focusing on what is best not just for us as individuals, but for the overall community
 
-## Scope and moderation
+Examples of unacceptable behavior include:
 
-The policy applies in all project community spaces and when officially representing the community in public. Examples include using an official email address or social account, or attending an online or offline event as an appointed representative.
+- The use of sexualized language or imagery, and sexual attention or advances of any kind
+- Trolling, insulting or derogatory comments, and personal or political attacks
+- Public or private harassment
+- Publishing others' private information, such as a physical or email address, without their explicit permission
+- Other conduct which could reasonably be considered inappropriate in a professional setting
 
-Community leaders explain and enforce these standards. They may remove, edit, or reject comments, code, commits, issues, wiki edits, and other contributions that conflict with the policy, and communicate their reasons when appropriate.
+## Enforcement responsibilities & scope {#scope}
 
-## Report a concern
+Community leaders are responsible for clarifying and enforcing our standards of acceptable behavior and will take appropriate and fair corrective action in response to any behavior that they deem inappropriate, threatening, offensive, or harmful.
 
-Report harassment, abuse, or other unacceptable behavior to **`lzhang0903@outlook.com`**. Community leaders will review and investigate complaints promptly and fairly, and must respect the reporter's privacy and security.
+Community leaders have the right and responsibility to remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that are not aligned to this Code of Conduct, and will communicate reasons for moderation decisions when appropriate.
 
-## How violations are handled
+This Code of Conduct applies within all community spaces, and also applies when an individual is officially representing the community in public spaces.
 
-Leaders consider the impact of the behavior when deciding on a response:
+## Reporting & enforcement {#enforcement}
 
-| Level | Situation | Response |
-| --- | --- | --- |
-| Correction | Unprofessional or unwelcome language or behavior | A private written warning explaining the concern; a public apology may be requested |
-| Warning | A violation through one incident or a series of actions | A formal warning and a specified period without interaction with those involved, including outside channels; further violations may lead to a ban |
-| Temporary ban | Serious or sustained misconduct | No public or private interaction with the community or those involved for a specified period; further violations may lead to a permanent ban |
-| Permanent ban | A pattern of serious violations, harassment, or hostility toward groups | Permanent exclusion from public community interaction |
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at **`lzhang0903@outlook.com`**. All complaints will be reviewed and investigated promptly and fairly, and community leaders are obligated to respect the privacy and security of the reporter.
 
-## Attribution
+Community leaders follow a four-step **Community Impact Guideline** escalation ladder:
 
-The project adopts **Contributor Covenant 2.0**, with enforcement levels informed by Mozilla's enforcement ladder. The complete project policy links to the original text, FAQs, and translations.
+1. **Correction** — Private written warning explaining why inappropriate or unwelcome behavior was out of bounds; a public apology may be requested.
+2. **Warning** — Formal warning for a single violation or series of actions, with temporary restrictions on interacting with involved individuals.
+3. **Temporary Ban** — Temporary prohibition from all public and private community interaction following serious or sustained violations.
+4. **Permanent Ban** — Permanent removal from all public community interaction for patterns of harassment, sustained violations, or aggression toward individuals or groups.
+
+## Attribution {#attribution}
+
+Adapted from the [Contributor Covenant](https://www.contributor-covenant.org/version/2/0/code_of_conduct.html), version 2.0, with Community Impact Guidelines inspired by Mozilla's code of conduct enforcement ladder.

@@ -1,130 +1,161 @@
 {
   "synced_from": "LocalGen-new/src/bots/README.md",
-  "synced_note": "Curated from the upstream built-in bot README, CMake source list, and current bot registrations.",
-  "types": [
-    {
-      "key": "built-in",
-      "title": "Built-in bots",
-      "summary": "Built-in bots run directly in LocalGen for fast, seamless matches."
-    }
-  ],
+  "source_commit": "d0af643",
+  "synced_note": "Verified against src/bots/README.md and CMakeLists.txt LOCALGEN_BOT_SOURCES in LocalGen-new.",
   "items": [
     {
-      "name": "DummyBot",
-      "author": "AppOfficer",
-      "enabled": false,
-      "complexity": "Low",
-      "complexity_score": 1,
-      "time_complexity": "O(n)",
-      "summary": "Example heuristic greedy"
-    },
-    {
       "name": "SmartRandomBot",
+      "source_file": "smartRandomBot.cpp",
       "author": "AppOfficer / GoodCoder666",
       "enabled": true,
       "complexity": "Low",
       "complexity_score": 1,
       "time_complexity": "O(n)",
-      "summary": "Largest-stack greedy baseline"
+      "summary": "Largest-stack greedy",
+      "summary_zh": "最大兵力格贪心基准"
     },
     {
       "name": "KtqBot",
+      "source_file": "ktqBot.cpp",
       "author": "ktq1124298818 / GoodCoder666",
       "enabled": true,
       "complexity": "Low",
       "complexity_score": 1,
       "time_complexity": "O(n)",
-      "summary": "Single-focus local greedy"
-    },
-    {
-      "name": "XrzBot",
-      "author": "xiaruize0911",
-      "enabled": false,
-      "complexity": "Low",
-      "complexity_score": 1,
-      "time_complexity": "O(n)",
-      "summary": "Focused random greedy"
+      "summary": "Single-focus local greedy",
+      "summary_zh": "单焦点局部贪心"
     },
     {
       "name": "ZlyBot",
+      "source_file": "zlyBot.cpp",
       "author": "AppOfficer",
       "enabled": true,
       "complexity": "Medium",
       "complexity_score": 2,
       "time_complexity": "O(n)",
-      "summary": "Single-focus BFS heuristic"
+      "summary": "Single-focus BFS heuristic",
+      "summary_zh": "单焦点 BFS 启发式"
     },
     {
       "name": "ZlyBot v2",
+      "source_file": "zlyBot_v2.cpp",
       "author": "AppOfficer",
       "enabled": true,
       "complexity": "Medium",
       "complexity_score": 2,
       "time_complexity": "O(n log n)",
-      "summary": "Memory-aware weighted search"
+      "summary": "Memory-aware weighted search",
+      "summary_zh": "带记忆的加权搜索"
     },
     {
       "name": "ZlyBot v2.1",
+      "source_file": "zlyBot_v2.1.cpp",
       "author": "AppOfficer",
       "enabled": true,
       "complexity": "Medium",
       "complexity_score": 2,
       "time_complexity": "O(n log n)",
-      "summary": "Dual-focus defensive search"
+      "summary": "Dual-focus defensive search",
+      "summary_zh": "双焦点攻防搜索"
     },
     {
       "name": "SzlyBot",
+      "source_file": "szlyBot.cpp",
       "author": "GoodCoder666",
       "enabled": true,
       "complexity": "Medium",
       "complexity_score": 2,
       "time_complexity": "O(n)",
-      "summary": "Terrain-weighted BFS heuristic"
+      "summary": "Terrain-weighted BFS heuristic",
+      "summary_zh": "地形加权 BFS 启发式"
     },
     {
       "name": "GcBot",
+      "source_file": "gcBot.cpp",
       "author": "GoodCoder666",
       "enabled": true,
       "complexity": "Medium",
       "complexity_score": 2,
       "time_complexity": "O(n)",
-      "summary": "Adaptive heuristic BFS"
+      "summary": "Adaptive heuristic BFS",
+      "summary_zh": "自适应启发式 BFS"
     },
     {
       "name": "XiaruizeBot",
+      "source_file": "xiaruizeBot.cpp",
       "author": "xiaruize0911",
       "enabled": true,
       "complexity": "High",
       "complexity_score": 3,
       "time_complexity": "O(kn^2)",
-      "summary": "Multi-source strategic search"
+      "summary": "Multi-source strategic search",
+      "summary_zh": "多源战略搜索规划器"
     },
     {
       "name": "KutuBot",
+      "source_file": "KutuBot.cpp",
       "author": "pinkHC",
       "enabled": true,
       "complexity": "High",
       "complexity_score": 3,
       "time_complexity": "O(n log n)",
-      "summary": "Unified strategic objective planner"
+      "summary": "Unified strategic objective planner",
+      "summary_zh": "统一战略目标规划器"
+    },
+    {
+      "name": "oimbot",
+      "source_file": "oimBot.cpp",
+      "author": "oimasterkafuu and contributors",
+      "enabled": true,
+      "complexity": "High",
+      "complexity_score": 3,
+      "time_complexity": "O(n^2)",
+      "summary": "Memory-aware threat/objective planner",
+      "summary_zh": "带记忆的威胁与目标规划器"
+    },
+    {
+      "name": "DummyBot",
+      "source_file": "DummyBot.cpp",
+      "author": "AppOfficer",
+      "enabled": false,
+      "complexity": "Low",
+      "complexity_score": 1,
+      "time_complexity": "O(n)",
+      "summary": "Minimal reference implementation",
+      "summary_zh": "最小化参考示例实现"
+    },
+    {
+      "name": "XrzBot",
+      "source_file": "xrzBot.cpp",
+      "author": "xiaruize0911",
+      "enabled": false,
+      "complexity": "Low",
+      "complexity_score": 1,
+      "time_complexity": "O(n)",
+      "summary": "Focused random greedy",
+      "summary_zh": "聚焦随机贪心"
     },
     {
       "name": "LyBot",
+      "source_file": "LyBot.cpp",
       "author": "pinkHC",
       "enabled": false,
       "complexity": "High",
       "complexity_score": 3,
       "time_complexity": "O(n^2)",
-      "summary": "Multiplayer objective planner"
+      "summary": "Multiplayer objective planner",
+      "summary_zh": "多人局目标规划器"
     },
     {
-      "name": "oimbot",
-      "author": "oimasterkafuu",
-      "enabled": true,
+      "name": "ZlyBot v3-alpha.1",
+      "source_file": "zlyBot_v3.cpp",
+      "author": "AppOfficer",
+      "enabled": false,
       "complexity": "High",
       "complexity_score": 3,
       "time_complexity": "O(n^2)",
-      "summary": "Memory-aware threat and objective planner"
+      "summary": "Experimental accessibility & route-DP planner (WIP)",
+      "summary_zh": "实验性可达性与路径 DP 规划器（开发中）"
     }
   ]
 }

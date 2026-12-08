@@ -1,13 +1,6 @@
 ---
 title: "Contributors"
-description: "GitHub contributors to LocalGen's engine, desktop UI, maps, bots, simulator, documentation, and release work."
-date: 2026-04-06T17:54:17+08:00
-draft: false
-weight: 40
+description: "The people who build, test, document, and maintain LocalGen."
 ---
 
-LocalGen is developed in public by the SZXC-WG community. Meet contributors whose commits span the core game, Qt desktop UI, map tools, built-in Bots, simulator, documentation, and packaging.
-
-GitHub's contributor data is commit-based: it may omit non-code work, co-authorship that was not recorded in Git metadata, issue triage, testing, translation, map authorship, and community support. Treat this list as one view of contribution, not a complete ranking.
-
-For the latest contributor list, visit the [GitHub contributor graph](https://github.com/SZXC-WG/LocalGen-new/graphs/contributors), or read [Contribute]({{< relref "contribute" >}}) to take part.
+Thank you to everyone who has contributed engine improvements, Qt 6 UI work, AI bots, custom maps, and documentation to `SZXC-WG/LocalGen-new`. Commit counts are synced periodically from GitHub.

@@ -1,13 +1,14 @@
 ---
-title: "写好提交信息"
-description: "用简洁的提交说明记录改了什么、为什么改，让审查和回溯更轻松。"
-weight: 80
-doc_group: develop
+title: "提交信息规范"
+nav_title: "提交信息规范"
+description: "LocalGen v6 的 Commit 信息格式、提交类型定义、正反示例以及 Git 历史整洁规范。"
+doc_group: "develop"
+weight: 110
 ---
 
-好的提交信息，让没有参与讨论的人也能理解这次改动。LocalGen 使用带类型的简短主题；需要更多背景时，再补充正文和相关 Issue。
+规范统一的提交信息能够让 **LocalGen v6** 的 Git 历史清晰易读、便于检索和代码审查。
 
-## 基本格式
+## Commit 信息格式 {#format}
 
 ```text
 <type>(<scope>): <subject>
@@ -17,40 +18,39 @@ doc_group: develop
 <footer>
 ```
 
-`scope` 是可选的，例如 `ui`、`core` 或 `bots`。主题保持在 72 个字符以内，用命令式动词说明具体变化。正文解释原因与做法，每行控制在 72 个字符以内。页脚可以关联 Issue，例如 `Closes #42`，或用 `BREAKING CHANGE:` 说明不兼容变更。
+- **`type`** *（必填）* — 描述本次提交意图的类别（见下方 [提交类型](#types)）。
+- **`scope`** *（可选）* — 受影响的模块或范围（如 `core`、`ui`、`vision`、`mapgen`、`modifiers`、`bots`、`simulator`、`docs`、`ci`）；无明确范围时可省略括号。
+- **`subject`** *（必填）* — 简明扼要的变更摘要（不超过 **72 字符**）：
+  - 使用 **英文祈使句现在时**（如 `add`、`fix`、`remove`、`simplify`，而非 `added` 或 `adding`）。
+  - 除专有名词与缩写外，首字母小写。
+  - 结尾不加句号。
+- **`body`** *（可选）* — 解释本次改动的 **原因** 及非显而易见的实现细节，每行控制在 72 字符以内。
+- **`footer`** *（可选）* — 关联 Issue 或破坏性变更说明（例如 `Closes #42`、`BREAKING CHANGE: ...`）。
 
-## 选择合适的类型
+## 提交类型 {#types}
 
-| 类型 | 适用改动 |
-| --- | --- |
-| `feat` | 新功能 |
-| `upd` | 更新已有功能 |
-| `fix` | 修复问题 |
-| `docs` | 文档 |
-| `style` | 格式或样式调整 |
-| `refactor` | 不改变功能的内部重构 |
-| `chore` | 构建、依赖或维护工作 |
-| `test` | 添加或调整测试 |
-| `ci` | 持续集成 |
+| 类型 | 用途 | 示例 |
+| --- | --- | --- |
+| `feat` | 新增功能 | `feat(localGame): add modifier selector` |
+| `upd` | 优化或改进现有功能 | `upd(vision): reveal desert tile types at any time` |
+| `fix` | 修复缺陷 | `fix(vision): correct observatory vision range` |
+| `refactor` | 不改变行为的代码重构 | `refactor(core): decouple Board into BasicBoard and Vision` |
+| `docs` | 更新文档或注释 | `docs(readme): update macOS DMG packaging steps` |
+| `style` | 纯格式、空白或 Lint 调整 | `style(ui): format headers with clang-format` |
+| `chore` | 构建脚本、版本号、依赖或日常维护 | `chore: bump version to 6.0.0-dev` |
+| `test` | 添加或更新测试与基准 | `test(core): verify move priority under Slippery` |
+| `ci` | 持续集成或打包流程变更 | `ci: add ARM64 Windows MSVC build target` |
 
-## 写得具体一点
+### 正反示例 {#examples}
 
-主题以 `add`、`fix`、`remove`、`update` 等动词开头，除专有名词和缩写外使用小写。例如：
+- **推荐：** `feat(core): support Fading Smog modifier`
+- **推荐：** `fix(mapgen): correct city state starting army`
+- **不推荐：** `Adding new modifier` *（缺少类型、未使用祈使句）*
+- **不推荐：** `fix stuff` *（描述过于模糊）*
 
-```text
-fix(core): handle maps with too few spawn tiles
+## 提交历史卫生 {#hygiene}
 
-Explain why the previous behavior failed and how this change handles it.
-
-Closes #42
-```
-
-这里的 Issue 编号仅为示例，实际提交时使用相关编号。避免 `fix stuff` 或 `changes made` 这类无法说明内容的主题。
-
-## 让每次提交容易审查
-
-尽量让一个提交只完成一件相关的事，并且能够独立检查或回退。大功能可以分成几个清晰的步骤持续提交，无需等到全部完成；合并前再整理可以归为一体的碎片提交。
-
-根据协作需要进行 rebase 或 squash，让最终历史保持清楚。当前 v6 开发面向 `master`，提交目标应与所参与版本保持一致。
-
-完整约定见项目的[提交规范](https://github.com/SZXC-WG/LocalGen-new/blob/master/docs/commit-regulations.md)。
+- **保持原子化与聚焦：** 每次提交应对应一个独立、完整且可编译的逻辑变更，便于审查与单独回滚。
+- **分步迭代提交：** 将大型功能或重构拆分为多个可审查的步骤，不要把无关改动混入同一提交。
+- **减少噪音提交：** 轻微拼写或格式修正应合并进对应提交，避免产生无意义的零碎提交。
+- **合并前 Rebase 与 Squash：** 发起或合并 PR 前，请将特性分支变基至 `master` 并压缩中间调试提交，保持主分支历史线性整洁。

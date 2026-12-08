@@ -1,4 +1,4 @@
 ---
-title: "LocalGen — A little map. Endless strategy."
-description: "An open-source desktop strategy game inspired by generals.io. Play offline against bots, make your own maps, and put strategies to the test. For Windows, macOS, and Linux."
+title: "LocalGen"
+description: "An unofficial, cross-platform, offline clone of generals.io built with C++20 and Qt 6.7+."
 ---

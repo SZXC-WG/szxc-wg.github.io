@@ -1,16 +1,17 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="{{ .Site.Language.Locale | default .Site.Language.Lang }}">
-  <head>
-    {{ partial "head.html" . }}
-  </head>
-  <body id="top" data-copy-label="{{ i18n "copy_code" }}" data-copied-label="{{ i18n "copied" }}" data-copy-failed-label="{{ i18n "copy_failed" }}">
-    <a class="skip-link" href="#main">{{ i18n "skip_to_content" }}</a>
-    <div class="site-shell">
-      {{ partial "header.html" . }}
-      <main id="main" class="main-content">
-        {{ block "main" . }}{{ end }}
-      </main>
-      {{ partial "footer.html" . }}
-    </div>
-  </body>
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body data-copy-label="{{ i18n "copy_code" }}" data-copied-label="{{ i18n "copied_code" }}">
+  <a class="skip-link" href="#main-content">{{ i18n "skip_to_content" }}</a>
+  {{ partial "header.html" . }}
+  <main id="main-content">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{ partial "search-modal.html" . }}
+  {{- $js := resources.Get "js/site.js" | minify | fingerprint -}}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+</body>
 </html>

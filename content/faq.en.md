@@ -1,58 +1,59 @@
 ---
-title: "Frequently asked questions"
-description: "Common questions about installation, offline play, maps, and bots."
-draft: false
-weight: 90
+title: "Frequently Asked Questions"
+description: "Quick answers about installing LocalGen v6, planned features, custom maps, Qt 6 builds, and bot development."
+eyebrow: "Support & FAQ"
 ---
 
-These answers cover the v6 development branch. If you use an older release, also check the notes on its download page.
+## Playing & Features {#playing}
 
-## Where should I start?
+### Is LocalGen affiliated with generals.io? {#affiliation}
 
-Choose a package for your computer on the [download page]({{< relref "downloads" >}}), then extract or install it completely. Launch the app, choose **Local Game**, keep the first slot set to `Human`, and choose your bot opponents. The [local game guide]({{< relref "docs/local-game" >}}) explains the controls.
+No. LocalGen is an independent, unofficial open-source project maintained by **SZXC Work Group** for offline play, custom map authoring, and AI/bot research. Please send all bug reports and questions to [LocalGen-new Issues](https://github.com/SZXC-WG/LocalGen-new/issues), never to official `generals.io` support. See the [Disclaimer]({{< relref "disclaimer" >}}) for full details.
 
-## Do I need an internet connection?
+### Why do Web Game, Load Replay, Sounds, or Defection show as unavailable? {#planned-features}
 
-Local matches, editing maps on your computer, and the simulator all work offline. Map Creator's optional **Import from Generals.io** feature fetches a map from the public map API, so that operation needs a connection.
+LocalGen v6 (`6.0.0-dev`) is a ground-up C++20 + Qt 6 rewrite. Offline **Local Game** (2–16 players, 9 active modifiers, 10 enabled bots, live analysis charts), **Map Creator**, and the headless **Bot Simulator** are fully functional. **Web Game**, **Load Replay**, **Audio effects**, and the **Defection** modifier are planned for future v6 releases.
 
-## Can I play with friends over a network or on one computer?
+### How do I watch an all-bot match without playing myself? {#spectator-mode}
 
-Current v6 does not have LAN or Web Game support. Local matches have 2–16 player slots, with only P1 offering a human player; the other slots use bots. You can also fill all slots with bots. Matches currently use free-for-all rules.
+In the **Local Game** setup dialog, change **P1** from `Human` to any registered built-in bot. The match immediately launches in full-map spectator mode, where you can adjust speed up to `1000x` and follow live Army/Land charts.
 
-## Why do Web Game and Load Replay not work?
+### How do I make my custom map appear in Local Game? {#custom-maps}
 
-Both features are still in development. Their buttons currently show a message explaining that they are not implemented. The app cannot load `.lgr` or `.lgra` replays yet.
+Save your map in `.lgmp` format into the `maps/` folder next to the `LocalGen-new` executable (or inside `LocalGen-new.app/Contents/MacOS/maps/` on macOS). The **Local Game** dialog rescans `maps/` every time it opens, so no restart is needed. Legacy `.lg` and official `.json` maps can be opened in the **Map Creator** and saved as `.lgmp`.
 
-## How do I play a map I made?
+## Installation & Building {#installation}
 
-Save it as `.lgmp` in Map Creator, place it in the `maps/` directory beside the executable, and reopen Local Game setup. It needs enough spawn points or empty plain tiles for the selected players.
+### Linux AppImage fails to launch with an OpenGL error {#linux-opengl}
 
-Map Creator can also read legacy `.lg` files and generals.io map JSON, but it saves only `.lg` or `.lgmp`. Choose `.lgmp` for current local matches. See [Map Creator]({{< relref "docs/map-creator" >}}) and [file formats]({{< relref "docs/associated-files" >}}).
+Install `libopengl0` on Debian/Ubuntu-based systems:
 
-## What if the app reports missing fonts?
+```bash
+sudo apt install libopengl0
+```
 
-Check that you extracted the whole package and kept `fonts/` beside the executable. The app reads three Quicksand font files from that folder. Keep `maps/` too. For a DMG or AppImage, preserve the application bundle's internal structure.
+### CMake fails to find `Qt6::Charts` when building from source {#qt-charts}
 
-## What if the Linux AppImage reports a missing OpenGL runtime?
+`Qt Charts` (`qtcharts`) is an optional Qt 6 add-on module and is not selected by default in the Qt Online Installer. Make sure you install Qt 6.7+ with `Widgets`, `Svg`, `Network`, and **`Charts`** enabled.
 
-On Debian or Ubuntu, install `libopengl0`. For other distributions, use the equivalent OpenGL runtime package. If the error continues, include the full message, distribution, and processor architecture in your report.
+### Why shouldn't I use `macdeployqt ... -dmg` on macOS? {#macos-dmg}
 
-## Can I write a bot in Python?
+Recent Qt and macOS combinations can leave disallowed extended metadata on copied Qt frameworks, invalidating the app signature inside the resulting DMG. Use the bundled helper script instead:
 
-Current bots use C++20 and compile with the app. There is no Python client or external bot process interface yet. Start with [Meet the bots]({{< relref "bots" >}}) and the [bot contribution guide]({{< relref "docs/bot-contributions" >}}).
+```bash
+bash scripts/package-macos-dmg.sh build/Release/LocalGen-new.app LocalGen-new.dmg
+```
 
-## Will two simulator runs produce the same results?
+## Bots & Simulator {#bots-faq}
 
-Usually not. The current CLI has no option for choosing a random seed, and random map seeds come from system randomness. Recording your source version, full command, map, and environment—and running more games—helps comparison, but does not guarantee match-by-match reproduction.
+### Why did my bot crash or behave erratically in `LocalGen-bot-simulator`? {#bot-thread-safety}
 
-## Are settings saved? Does the sound option work?
+`LocalGen-bot-simulator` executes multiple independent matches concurrently across CPU worker threads. **Never use mutable `static` or global variables** in your bot — store all per-game caches, state, and RNG instances as non-static class members.
 
-Current v6 does not persist settings between launches. You will need to configure them again after restarting. The **Enable sounds** option is visible, but sound playback is not connected yet.
+### Why are my bot's moves on Turn 0 ignored? {#turn-zero}
 
-## Is LocalGen an official generals.io project?
+The first `requestMove(...)` call occurs at the end of half-turn 0 before full turn 1 army growth, when every General still has `army == 1`. Generals reach `2` army at the end of half-turn 1, making half-turn 2 the first legal `MOVE_ARMY`. See the [Bot Development & C++20 API Reference]({{< relref "docs/bot-development#game-loop-lifecycle" >}}).
 
-No. It is an independent community open-source project with no official affiliation to generals.io or its developers. Read the [disclaimer]({{< relref "disclaimer" >}}) for details.
+### Does `LocalGen-bot-simulator` support Game Modifiers? {#sim-modifiers}
 
-## Where can I ask for help?
-
-Report bugs or ideas in [GitHub Issues](https://github.com/SZXC-WG/LocalGen-new/issues). Include your app version, operating system, reproduction steps, and screenshots when useful. To help improve the project yourself, see [Contribute]({{< relref "contribute" >}}).
+Currently, `LocalGen-bot-simulator` runs all matches with the default `Modifiers{}` configuration (no modifiers active). To test modifier-aware bot strategies, run all-bot spectator games in the desktop **Local Game** window.

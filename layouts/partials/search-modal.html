@@ -1,0 +1,21 @@
+{{- $indexUrl := "index.json" | relLangURL -}}
+<div class="search-modal" data-search-modal data-open="false" data-search-index="{{ $indexUrl }}" data-empty-text="{{ i18n "search_empty" }}" data-no-results-text="{{ i18n "search_no_results" }}" role="dialog" aria-modal="true" aria-label="{{ i18n "search_label" }}">
+  <div class="search-dialog">
+    <div class="search-input-wrap">
+      {{ partial "icon.html" "search" }}
+      <input type="search" class="search-input" data-search-input placeholder="{{ i18n "search_placeholder" }}" autocomplete="off" spellcheck="false">
+      <button type="button" class="btn btn-ghost btn-sm" data-search-close aria-label="{{ i18n "search_close" }}">Esc</button>
+    </div>
+    <div class="search-results" data-search-results>
+      <div class="search-status">{{ i18n "search_empty" }}</div>
+    </div>
+    <div class="search-footer">
+      <div class="search-hints">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> {{ i18n "search_hint_nav" }}</span>
+        <span><kbd>↵</kbd> {{ i18n "search_hint_open" }}</span>
+        <span><kbd>Esc</kbd> {{ i18n "search_hint_close" }}</span>
+      </div>
+      <span>LocalGen v6</span>
+    </div>
+  </div>
+</div>

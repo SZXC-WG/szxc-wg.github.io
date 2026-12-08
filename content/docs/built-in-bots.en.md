@@ -1,53 +1,60 @@
 ---
-title: "Meet the bots"
-description: "Choose an offline opponent and learn how each built-in bot approaches the game."
-weight: 40
-doc_group: play
+title: "Built-in Bots"
+nav_title: "Built-in Bots"
+description: "Complete directory of all 14 built-in C++20 bots in LocalGen v6, their authors, complexity ratings, time complexities, and submission checklist."
+doc_group: "bots"
+weight: 60
 ---
 
-LocalGen includes ten enabled bots, ready to select in Local Game. You can play against them or watch them compete to see how their strategies unfold.
+All built-in bots live under `src/bots/` in `LocalGen-new` as single-file **C++20** modules compiled directly into both `LocalGen-new` and `LocalGen-bot-simulator`. You can also browse and filter this roster interactively on the [Bots overview page]({{< relref "bots" >}}).
 
-## Available opponents
+## Built-in bot directory {#directory}
 
-These names work in both Local Game and the simulator. Strategy descriptions and complexity estimates come from the project's [bot overview](https://github.com/SZXC-WG/LocalGen-new/blob/master/src/bots/README.md). They describe implementation approaches, not a strength ranking.
+Enabled bots are compiled via `LOCALGEN_BOT_SOURCES` in `CMakeLists.txt`. Time complexities are rough **per-half-turn strict worst-case** estimates, where `n` is the number of map tiles and `k` is the number of candidate source stacks evaluated by a multi-source planner. Most advanced bots run significantly faster in practice on typical maps.
 
-| Bot | Author | Strategy | Estimated per-turn complexity |
-| --- | --- | --- | --- |
-| `SmartRandomBot` | AppOfficer / GoodCoder666 | Greedy moves from the largest army stack | O(n) |
-| `KtqBot` | ktq1124298818 / GoodCoder666 | Local greedy moves around one target | O(n) |
-| `ZlyBot` | AppOfficer | Single-focus BFS heuristic | O(n) |
-| `ZlyBot v2` | AppOfficer | Weighted search with memory | O(n log n) |
-| `ZlyBot v2.1` | AppOfficer | Defensive search with two focal points | O(n log n) |
-| `SzlyBot` | GoodCoder666 | BFS with terrain weights | O(n) |
-| `GcBot` | GoodCoder666 | Adaptive heuristic BFS | O(n) |
-| `XiaruizeBot` | xiaruize0911 | Strategic search from multiple sources | O(kn²) |
-| `KutuBot` | pinkHC | Unified strategic objective planning | O(n log n) |
-| `oimbot` | oimasterkafuu | Threat and objective planning with memory | O(n²) |
+| Registered Name | Source File | Enabled | Author(s) | Impl Complexity | Time Complexity | Algorithm Summary |
+| --- | --- | :---: | --- | --- | --- | --- |
+| `SmartRandomBot` | `smartRandomBot.cpp` | Yes | AppOfficer / GoodCoder666 | Low | `O(n)` | Largest-stack greedy |
+| `KtqBot` | `ktqBot.cpp` | Yes | ktq1124298818 / GoodCoder666 | Low | `O(n)` | Single-focus local greedy |
+| `ZlyBot` | `zlyBot.cpp` | Yes | AppOfficer | Medium | `O(n)` | Single-focus BFS heuristic |
+| `ZlyBot v2` | `zlyBot_v2.cpp` | Yes | AppOfficer | Medium | `O(n log n)` | Memory-aware weighted search |
+| `ZlyBot v2.1` | `zlyBot_v2.1.cpp` | Yes | AppOfficer | Medium | `O(n log n)` | Dual-focus defensive search |
+| `SzlyBot` | `szlyBot.cpp` | Yes | GoodCoder666 | Medium | `O(n)` | Terrain-weighted BFS heuristic |
+| `GcBot` | `gcBot.cpp` | Yes | GoodCoder666 | Medium | `O(n)` | Adaptive heuristic BFS |
+| `XiaruizeBot` | `xiaruizeBot.cpp` | Yes | xiaruize0911 | High | `O(kn^2)` | Multi-source strategic search |
+| `KutuBot` | `KutuBot.cpp` | Yes | pinkHC | High | `O(n log n)` | Unified strategic objective planner |
+| `oimbot` | `oimBot.cpp` | Yes | oimasterkafuu and contributors | High | `O(n^2)` | Memory-aware threat/objective planner |
+| `DummyBot` | `DummyBot.cpp` | No | AppOfficer | Low | `O(n)` | Minimal reference implementation |
+| `XrzBot` | `xrzBot.cpp` | No | xiaruize0911 | Low | `O(n)` | Focused random greedy |
+| `LyBot` | `LyBot.cpp` | No | pinkHC | High | `O(n^2)` | Multiplayer objective planner |
+| `ZlyBot v3-alpha.1` | `zlyBot_v3.cpp` | No | AppOfficer | High | `O(n^2)` | Experimental accessibility & route-DP planner (WIP) |
 
-Here, `n` is the number of map tiles and `k` is the number of candidate army stacks considered by a multi-source planner. These are rough worst-case estimates for one turn; typical maps may take less time.
+> [!TIP]
+> Registered bot names containing spaces — such as `"ZlyBot v2"` or `"ZlyBot v2.1"` — must be wrapped in quotes when passed to `LocalGen-bot-simulator --bots`.
 
-Three other implementations remain in the source tree but are not included in the current build:
+## Template & reference files {#templates}
 
-| Bot | Author | Strategy | Estimated per-turn complexity |
-| --- | --- | --- | --- |
-| DummyBot | AppOfficer | Example heuristic greedy | O(n) |
-| XrzBot | xiaruize0911 | Focused random greedy | O(n) |
-| LyBot | pinkHC | Multiplayer objective planning | O(n²) |
+- **`src/bots/template.cpp`** — Minimal skeleton showing the required includes, `BasicBot` overrides, and `BotRegistrar` registration line.
+- **`src/bots/DummyBot.cpp`** — Annotated minimal working example (disabled by default in `CMakeLists.txt`). For a modern starter that explicitly clears `moveQueue` and uses `forEachTile`, see the [Minimal Working Bot]({{< relref "docs/bot-development#minimal-working-bot" >}}).
 
-## Select a bot in the terminal
+## Requirements for submitting a new bot {#requirements}
 
-Names are case-sensitive and retain spaces. Put names containing spaces in quotes:
+Before opening a pull request to add a new built-in bot, verify all of the following:
 
-```bash
-./LocalGen-bot-simulator --games 20 --bots "ZlyBot v2.1" GcBot
-```
+1. **Standard C++20:** Compiles cleanly on GCC, Clang, and MSVC across `x86_64` and `ARM64`.
+2. **Single-file module:** Self-contained in `src/bots/<yourBot>.cpp`, with helper classes/functions inside your bot class or an anonymous `namespace` to prevent link-time collisions.
+3. **Core headers:** Includes `"core/bot.h"` and `"core/game.hpp"`.
+4. **Class interface:** Inherits from `BasicBot`, has no required constructor arguments, and overrides `init(index_t playerId, const GameConstantsPack& constants)` and `requestMove(const BoardView& boardView, const std::vector<RankItem>& rank)`.
+5. **Registration:** Registers with a unique name using `BotRegistrar`:
+   ```cpp
+   static BotRegistrar<MyBot> myBot_reg("MyBot");
+   ```
+6. **Thread safety:** Uses **zero** mutable `static` or global variables, since `LocalGen-bot-simulator` executes games concurrently across worker threads.
+7. **Style & license:** Formatted with `.clang-format` and includes `SPDX-License-Identifier: GPL-3.0-or-later`.
 
-The runtime name `oimbot` is entirely lowercase. If a name is unknown, the simulator prints the available names and exits. The [simulator guide]({{< relref "docs/simulator-guide" >}}) covers the full command-line interface.
+## Pull request submission checklist {#checklist}
 
-## How bots join the project
-
-Built-in bots inherit `BasicBot`, implement `init()` and `requestMove()`, and add actions to the inherited move queue. They can also receive events through `onWin`, `onCapture`, `onSurrender`, and `onText` hooks.
-
-Each bot registers its name with `BotRegistrar` and is enabled through `LOCALGEN_BOT_SOURCES` in the top-level `CMakeLists.txt`. The desktop app and simulator share this list, so placing a file in `src/bots/` alone does not make it appear in the menu.
-
-To add your own strategy, follow [build and contribute a bot]({{< relref "docs/bot-contributions" >}}).
+1. Add `src/bots/<yourBot>.cpp` and list it in `LOCALGEN_BOT_SOURCES` in `CMakeLists.txt`.
+2. Verify clean builds in both `Debug` and `Release`, then benchmark in [`LocalGen-bot-simulator`]({{< relref "docs/simulator-guide" >}}) with `--shuffle --latency`.
+3. Add a row for your bot in `src/bots/README.md`.
+4. Include an algorithm summary, worst-case time complexity estimate, and simulator benchmark tables (OpenSkill rating, win rate, and average `requestMove()` latency) in your pull request description.

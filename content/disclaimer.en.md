@@ -1,24 +1,25 @@
 ---
 title: "Disclaimer"
-description: "LocalGen's independence, intended use, and support channels."
-draft: false
-weight: 100
+description: "LocalGen's independence, offline scope, trademarks, and support channels."
+eyebrow: "Legal Notice"
 ---
 
-**Local Generals.io (LocalGen)** is an independent, fan-made, open-source project developed by the SZXC-WG community. It is not affiliated with, endorsed by, sponsored by, or officially connected to generals.io or its original developers.
+**Local Generals.io (LocalGen)** is an independent, unofficial open-source project developed by the **SZXC-WG** community. It is not affiliated with, endorsed by, sponsored by, or officially connected to `generals.io` or its creators.
 
-The `generals.io` name, logo, and related assets belong to their respective owners. References on this site explain the project's background and do not imply affiliation or endorsement.
+## Trademarks & ownership {#trademarks}
 
-## Intended use
+`generals.io`, along with its name, branding, and original assets, are the exclusive property of their respective owners, who reserve all rights to the official online game. References to `generals.io` on this website explain the project's inspiration and compatibility scope and do not imply endorsement or affiliation.
 
-LocalGen is intended for local gameplay, offline experimentation, education, and bot development. Using it does not grant access, privileges, or status on the official generals.io platform.
+## Purpose & offline scope {#scope}
 
-Local matches and the bot simulator do not depend on the official game backend. Map Creator offers an optional public-map import that requests the generals.io map API. This feature does not imply game-server integration or official cooperation. Follow the applicable terms when using the official platform or its public services.
+LocalGen is a fan-made desktop application built for offline play, custom map creation, education, and AI/bot experimentation. It does not connect to official `generals.io` match servers or attempt to replicate proprietary backend services.
 
-## Getting support
+The only optional network interaction in LocalGen v6 is user-initiated public map importing in the **Map Creator** via the public `generals.io` map endpoint. Users are solely responsible for complying with the `generals.io` Terms of Service when accessing the official platform or importing public maps.
 
-Report LocalGen bugs and feature requests to [LocalGen Issues](https://github.com/SZXC-WG/LocalGen-new/issues), where the project community can help. Official generals.io support does not handle LocalGen questions.
+## Support & bug reports {#support}
 
-## Licensing
+Please direct all LocalGen bug reports, questions, and feature requests exclusively to the [LocalGen-new Issue Tracker](https://github.com/SZXC-WG/LocalGen-new/issues) — do not contact the official `generals.io` support team.
 
-LocalGen is distributed without warranty under the license provided with its source. The application, fonts, and third-party assets have their respective licensing terms. See [Website license]({{< relref "website-license" >}}) for this site's materials.
+## Compliance & warranty {#warranty}
+
+Using LocalGen confers no rights or privileges on `generals.io`. Consistent with **GPL-3.0-or-later**, the LocalGen application is provided **"as is"**, without warranty of any kind, and the maintainers assume no liability for how it is used. See [Website License]({{< relref "website-license" >}}) for licensing notices covering this documentation site.

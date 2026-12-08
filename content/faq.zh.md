@@ -1,58 +1,59 @@
 ---
-title: "常见问题"
-description: "关于安装、离线游玩、地图和 Bot 的常见疑问。"
-draft: false
-weight: 90
+title: "常见问题（FAQ）"
+description: "关于 LocalGen v6 安装运行、规划功能、自定义地图、Qt 6 源码构建与 Bot 开发的常见问题解答。"
+eyebrow: "支持与解答"
 ---
 
-这里的回答针对 v6 开发分支。若你使用的是旧版，请同时查看下载页面附带的版本说明。
+## 游玩与功能 {#playing}
 
-## 第一次使用，应该从哪里开始？
+### LocalGen 与 generals.io 官方有关系吗？ {#affiliation}
 
-先在[下载页]({{< relref "downloads" >}})选择适合电脑的程序包，完整解压或安装。启动后点击 **Local Game**，保留第一个位置为 `Human`，选择 Bot 对手，再开始游戏。操作方法见[本地对局指南]({{< relref "docs/local-game" >}})。
+没有。LocalGen 是由 **SZXC Work Group** 维护的独立非官方开源项目，面向离线游玩、自定义地图创作和 AI/Bot 研究。所有缺陷反馈与问题请提交至 [LocalGen-new Issues](https://github.com/SZXC-WG/LocalGen-new/issues)，请勿联系 `generals.io` 官方支持。详情请参阅 [免责声明]({{< relref "disclaimer" >}})。
 
-## 需要连接互联网吗？
+### 为什么 Web Game、Load Replay、音效或 Defection 目前不可用？ {#planned-features}
 
-本地对局、编辑电脑上的地图和运行模拟器都可以离线完成。地图编辑器的 **Import from Generals.io** 是可选的联网功能：它通过公开地图 API 获取地图，因此导入时需要网络。
+LocalGen v6（`6.0.0-dev`）是基于 C++20 与 Qt 6 的全面重构版本。当前离线 **Local Game**（2–16 人、9 项游戏变体、10 个内置 Bot、实时局势分析图表）、**地图编辑器（Map Creator）** 与无界面 **Bot 模拟器** 均已完整可用；**网络联机（Web Game）**、**回放加载（Load Replay）**、**音效系统** 以及 **Defection** 变体仍在规划开发中。
 
-## 可以和朋友联机，或者在同一台电脑上一起玩吗？
+### 如何观看纯 Bot 混战而不亲自操作？ {#spectator-mode}
 
-当前 v6 还没有局域网或 Web Game 联机功能。本地对局有 2–16 个玩家位置，只有 P1 可以选择人类，其余位置由 Bot 控制；也可以将所有位置都设为 Bot。目前采用自由混战模式。
+在 **Local Game** 设置对话框中，将 **P1** 从 `Human` 改为任意已注册的内置 Bot 即可。对局会自动以全图观战模式启动，你可以随时调节高达 `1000x` 的倍速并观察兵力/领地趋势图。
 
-## 为什么 Web Game 和 Load Replay 按钮不能用？
+### 如何让我制作的地图出现在 Local Game 列表中？ {#custom-maps}
 
-这两个入口仍在开发。当前点击后会显示功能尚未实现的提示，也不能加载 `.lgr` 或 `.lgra` 回放。
+在地图编辑器中将地图保存为 `.lgmp` 格式，并放入 `LocalGen-new` 可执行文件同级的 `maps/` 文件夹（macOS 位于 `LocalGen-new.app/Contents/MacOS/maps/`）。**Local Game** 对话框每次打开都会重新扫描 `maps/` 目录，无需重启程序。旧版 `.lg` 或官方 `.json` 地图可在地图编辑器中打开后另存为 `.lgmp`。
 
-## 自己制作的地图怎么加入游戏？
+## 安装与构建 {#installation}
 
-使用地图编辑器保存为 `.lgmp`，将文件放在可执行文件旁的 `maps/` 目录，然后重新打开本地对局配置。地图需要有足够的出生点或空白平地，才能容纳所选玩家。
+### Linux AppImage 启动时报 OpenGL 库缺失 {#linux-opengl}
 
-地图编辑器还能读取旧版 `.lg` 和 generals.io 地图 JSON，但只能保存为 `.lg` 或 `.lgmp`。想用于当前本地对局时，选择 `.lgmp`。详见[地图编辑器]({{< relref "docs/map-creator" >}})和[文件格式]({{< relref "docs/associated-files" >}})。
+在 Debian/Ubuntu 系发行版中安装 `libopengl0` 即可：
 
-## 启动时提示找不到字体，怎么办？
+```bash
+sudo apt install libopengl0
+```
 
-先检查程序包是否完整解压，`fonts/` 是否仍和可执行文件放在一起。应用会从这里读取三个 Quicksand 字体文件。`maps/` 也请一起保留。对于 DMG 或 AppImage，保持应用包的内部结构即可。
+### 从源码编译时 CMake 提示找不到 `Qt6::Charts` {#qt-charts}
 
-## Linux AppImage 提示缺少 OpenGL 运行库，怎么办？
+`Qt Charts`（`qtcharts`）属于 Qt 6 的可选附加组件，在 Qt 在线安装器中默认不勾选。请确保安装 Qt 6.7+ 时同时勾选 `Widgets`、`Svg`、`Network` 与 **`Charts`** 模块。
 
-在 Debian 或 Ubuntu 上，可以安装 `libopengl0`。其他发行版请按系统的包管理方式安装对应 OpenGL 运行库。若问题仍然存在，反馈时附上完整报错、发行版和处理器架构。
+### 在 macOS 上为什么不建议直接使用 `macdeployqt ... -dmg`？ {#macos-dmg}
 
-## 可以用 Python 写 Bot 吗？
+较新的 Qt 与 macOS 组合下，直接拷贝的框架可能残留不合规的扩展属性元数据，导致生成 DMG 内的应用签名失效。请使用仓库内置的打包脚本：
 
-当前版本使用与应用一起编译的 C++20 Bot，还没有 Python 客户端或外部 Bot 进程接口。[Bot 介绍]({{< relref "bots" >}})和[贡献指南]({{< relref "docs/bot-contributions" >}})可以帮助你开始。
+```bash
+bash scripts/package-macos-dmg.sh build/Release/LocalGen-new.app LocalGen-new.dmg
+```
 
-## 两次模拟器实验会得到相同结果吗？
+## Bot 与模拟器 {#bots-faq}
 
-通常不会。当前命令行没有设置随机种子的选项，随机地图种子来自系统随机源。记录源码版本、完整命令、地图和运行环境，增加对局数量，有助于比较实验，但不能保证逐局复现。
+### 为什么我的 Bot 在 `LocalGen-bot-simulator` 中崩溃或行为异常？ {#bot-thread-safety}
 
-## 设置会在重启后保留吗？声音选项有效吗？
+`LocalGen-bot-simulator` 会跨 CPU 工作线程并发执行多场独立对局。**严禁在 Bot 中使用可变的 `static` 或全局变量**——所有单局状态、缓存与随机数生成器（RNG）都应声明为非静态类成员。
 
-当前 v6 尚未实现设置持久化，重新启动后需要再次配置。界面虽有 **Enable sounds** 选项，声音播放也尚未接入。
+### 为什么第 0 回合入队的移动指令没有生效？ {#turn-zero}
 
-## LocalGen 是 generals.io 官方项目吗？
+第一次 `requestMove(...)` 在第 0 个半回合末尾触发，此时尚未经历完整第 1 回合的产兵增长，王城兵力仍为 `1`，因此入队的 `MOVE_ARMY` 会在第 1 个半回合被判定非法并丢弃。王城在第 1 个半回合末尾增至 `2` 兵力，第 2 个半回合才是首次合法行军时机。详见 [Bot 开发与 C++20 API 参考]({{< relref "docs/bot-development#game-loop-lifecycle" >}})。
 
-不是。LocalGen 是独立的社区开源项目，与 generals.io 及其开发者没有官方关系。相关说明见[免责声明]({{< relref "disclaimer" >}})。
+### `LocalGen-bot-simulator` 支持启用游戏变体（Modifiers）吗？ {#sim-modifiers}
 
-## 还有问题，去哪里反馈？
-
-欢迎在 [GitHub Issues](https://github.com/SZXC-WG/LocalGen-new/issues)提交 Bug 或建议。带上应用版本、操作系统、复现步骤和截图，会让问题更容易得到帮助。想直接参与改进，可以阅读[参与贡献]({{< relref "contribute" >}})。
+目前 `LocalGen-bot-simulator` 固定以默认 `Modifiers{}` 规则运行（不启用任何变体）。如需测试适配游戏变体的 Bot 逻辑，请在桌面版 **Local Game** 中开启纯 Bot 观战模式进行验证。

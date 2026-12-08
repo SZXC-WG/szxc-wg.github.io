@@ -1,79 +1,95 @@
 ---
-title: "快速开始"
-description: "下载 LocalGen，开启第一局离线对战；想参与开发时，再从源码构建。"
+title: "安装与源码构建"
+nav_title: "安装与构建"
+description: "获取 LocalGen v6 预编译发行包，或使用 C++20、Qt 6.7+、CMake 与 Ninja 从源码编译主程序和 Bot 模拟器。"
+doc_group: "start"
 weight: 10
-doc_group: start
 ---
 
-想先玩一局，你只需要下载适合自己系统的发布包。Qt、CMake 和编译器是源码构建时才需要准备的工具。
+LocalGen v6（`master` 分支，版本号 `6.0.0-dev`）基于 **C++20** 与 **Qt 6.7+** 全新跨平台重构，支持 Windows、Linux 和 macOS 的 `x86_64` 与 `ARM64` 架构。
 
-## 下载并运行
+## 快速上手：下载预编译包 {#prebuilt}
 
-1. 打开 [GitHub Releases](https://github.com/SZXC-WG/LocalGen-new/releases)，阅读所选版本的说明，下载对应系统的文件。
-2. 按发布包的说明解压或安装。使用便携包时，请保留完整目录，尤其是随附的 `maps/`、`fonts/` 和运行库。
-3. 启动 LocalGen，在主菜单选择 **Local Game**。保留 `Standard` 地图、20×20 尺寸和速度 1，让 P1 使用 `Human`，再选择一个 Bot，就可以开始。
+如果仅需离线游玩或创作地图，可直接前往 [下载页]({{< relref "downloads" >}}) 或 [GitHub Releases](https://github.com/SZXC-WG/LocalGen-new/releases) 获取预编译包：
 
-接下来读[开始第一局]({{< relref "docs/local-game" >}})，了解如何移动兵力和调整视角。
+- **Windows（`ZIP`）** — 完整解压便携包后运行 `LocalGen-new.exe`，请保留同级目录中的 `maps/`、`fonts/` 与 Qt 运行时 DLL。
+- **macOS（`DMG`）** — 挂载磁盘映像后直接运行 `LocalGen-new.app` 或拖入「应用程序」。
+- **Linux（`AppImage`）** — 添加可执行权限（`chmod +x LocalGen-*.AppImage`）后启动。
 
-本文其余部分面向想从源码构建 Qt 版 v6 的用户。文档依据 `6.0.0-dev`，发行包的功能请以该版本说明为准。
+> [!IMPORTANT]
+> **Linux AppImage 用户提示：** 如果 AppImage 因缺少 OpenGL 运行时库而无法启动，请先安装 `libopengl0`：
+>
+> ```bash
+> sudo apt install libopengl0
+> ```
 
-## 准备构建环境 {#build}
+## 从源码构建 {#build}
 
-| 工具 | 要求 |
-| --- | --- |
-| Qt | 6.7 或更新版本，包含 Widgets、SVG、Network、Charts |
-| CMake | 3.19 或更新版本 |
-| Ninja | 1.10 或更新版本 |
-| C++ 编译器 | 支持 C++20，并与所选 Qt 工具链匹配 |
+从源码编译会同时构建 Qt 桌面主程序与无界面 `LocalGen-bot-simulator` 命令行评测工具。
 
-确保 `cmake`、`ninja` 和编译工具能在终端中找到。下载或克隆[项目源码](https://github.com/SZXC-WG/LocalGen-new)，然后找到 Qt 工具链文件，通常位于：
+### 环境依赖 {#prerequisites}
 
-```text
-$QT_ROOT_DIR/lib/cmake/Qt6/qt.toolchain.cmake
-```
+请确保以下工具已安装并位于系统 `PATH` 中：
 
-## 配置与构建
+- 支持 **C++20** 的编译器（GCC、Clang 或 MSVC）
+- **Qt 6.7+**，需包含 `Widgets`、`Svg`、`Network` 与 **`Charts`** 模块（注意 `Charts` / `qtcharts` 为可选附加组件，安装 Qt 时必须手动勾选；上游 CI 当前使用 Qt 6.8.3）
+- **CMake 3.19+**
+- **Ninja 1.10+**
 
-在源码根目录运行下面两条命令，把示例路径替换为你的实际 Qt 工具链路径：
+### 克隆、配置与编译 {#compile}
+
+将以下命令中的 `/path/to/qt.toolchain.cmake` 替换为本机实际的 Qt 6 工具链文件路径（通常位于 `$QT_ROOT_DIR/lib/cmake/Qt6/qt.toolchain.cmake`）：
 
 ```bash
+git clone https://github.com/SZXC-WG/LocalGen-new.git
+cd LocalGen-new
 cmake -B build -S . -G "Ninja Multi-Config" -DCMAKE_TOOLCHAIN_FILE=/path/to/qt.toolchain.cmake
 cmake --build build --config Release
 ```
 
-排查问题时可以改用 `--config Debug`。准备提交代码时，请检查 Debug 和 Release 两种配置；比较 Bot 性能时使用 Release。
-
-常规构建会生成两个程序：
-
-| 程序 | 用途 |
-| --- | --- |
-| `LocalGen-new` | 桌面应用，用于本地对局和地图编辑 |
-| `LocalGen-bot-simulator` | 命令行工具，用于批量评测内置 Bot |
-
-## 找到构建结果
-
-使用上面的构建命令时，Release 程序位于：
-
-```text
-Windows: build\Release\LocalGen-new.exe
-Linux:   build/Release/LocalGen-new
-macOS:   build/Release/LocalGen-new.app
-```
-
-构建会将 `maps/` 和 `fonts/` 复制到桌面可执行文件旁。macOS 上，这里的可执行文件位于 `.app/Contents/MacOS/` 内。应用从该位置查找地图，并加载三份随附的 Quicksand 字体；遇到字体缺失提示时，先检查这些文件是否完整。
-
-想确认模拟器也可运行，可以在 `build/Release` 中执行：
+本地开发调试（启用断言、越界检查与调试符号）可同时编译 `Debug` 配置：
 
 ```bash
-./LocalGen-bot-simulator --games 8 --bots XiaruizeBot GcBot
+cmake --build build --config Debug
 ```
 
-Windows PowerShell 中请使用 `./LocalGen-bot-simulator.exe`。更多参数见[模拟器指南]({{< relref "docs/simulator-guide" >}})。
+专注迭代 AI Bot 算法时，可以仅重新编译命令行模拟器以缩短编译耗时：
 
-## 打包与启动问题
+```bash
+cmake --build build --config Release --target LocalGen-bot-simulator
+```
 
-- **Windows：** 制作便携包时，在构建完成后使用 Qt 的 `windeployqt` 部署运行库，并保留地图和字体目录。
-- **macOS：** 项目提供打包脚本：`bash scripts/package-macos-dmg.sh build/Release/LocalGen-new.app LocalGen-new.dmg`。脚本处理框架部署、包内容清理和临时签名。项目 README 提醒避免直接使用 `macdeployqt ... -dmg`，以免生成签名无效的应用副本。
-- **Linux：** 在 Debian/Ubuntu 上，如果 AppImage 因缺少 OpenGL 运行时而无法启动，可安装 `libopengl0`：`sudo apt install libopengl0`。
+### 构建产物与运行时目录 {#outputs}
 
-v6 的 **Web Game** 和 **Load Replay** 按钮目前会显示尚未实现的提示。本地对局与地图编辑器已经可以使用。
+编译完成后，会在 `build/Release/`（或 `build/Debug/`）目录生成两个可执行文件，且 CMake 会自动将 `res/maps/` 与 `res/fonts/` 拷贝至 `LocalGen-new` 可执行文件同级目录（Windows/Linux 位于 `build/Release/`，macOS 位于 `LocalGen-new.app/Contents/MacOS/`）：
+
+| 目标名称 | 产物文件 | 用途 |
+| --- | --- | --- |
+| `LocalGen-new` | `LocalGen-new` / `LocalGen-new.exe` / `LocalGen-new.app` | Qt 6 桌面主程序（本地对战 + 地图编辑器） |
+| `LocalGen-bot-simulator` | `LocalGen-bot-simulator` / `LocalGen-bot-simulator.exe` | 多线程无界面 Bot 对战评测命令行工具 |
+
+## 平台打包说明 {#packaging}
+
+- **Windows：** 直接运行 `build/Release/` 或 `build/Debug/` 下的程序时，请确保 `$QT_ROOT_DIR/bin` 已加入 `PATH`（以便加载 `Qt6Core.dll` 等运行库）。如需制作独立绿色便携包，请将 `LocalGen-new.exe`、`maps/`、`fonts/` 与 `LICENSE` 复制至发布目录，再对 `LocalGen-new.exe` 执行 `windeployqt`。
+- **macOS：** 若需部署 Qt 框架、清理拷贝产生的扩展元数据、执行临时签名并封装为可在 Finder 中正常启动的 DMG 映像，请运行：
+
+```bash
+bash scripts/package-macos-dmg.sh build/Release/LocalGen-new.app LocalGen-new.dmg
+```
+
+> [!WARNING]
+> 请避免直接使用 `macdeployqt ... -dmg`：在较新的 Qt 与 macOS 组合下，该命令可能在拷贝的框架中残留不合规的扩展元数据，导致生成的 DMG 内应用签名失效。
+
+## VS Code 开发环境 {#vscode}
+
+如果你使用 VS Code（或兼容编辑器），推荐安装 **CMake Tools** 与 **C/C++** 扩展。仓库已内置 `.vscode/settings.json`，预配置了：
+
+- 输出至 `build/` 的 `Ninja Multi-Config` 生成器
+- `C++20` 标准以及基于仓库 `.clang-format` 的保存自动格式化
+
+## 当前 v6 功能状态 {#v6-status}
+
+> [!NOTE]
+> LocalGen v6（`6.0.0-dev`）现已完整支持离线 **Local Game**（2–16 人、9 项游戏变体、10 个启用 Bot、46 张内置地图）、**地图编辑器（Map Creator）** 与 **Bot 模拟器**。**网络/局域网联机（Web Game）**、**回放加载（Load Replay）**、**音效系统** 以及 **Defection** 变体仍在规划中，暂未开放。
+
+准备开局？接下来请阅读 [游戏玩法、规则与操作]({{< relref "docs/local-game" >}})。

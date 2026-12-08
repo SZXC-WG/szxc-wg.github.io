@@ -1,42 +1,40 @@
 ---
 title: "About LocalGen"
-description: "A strategy game on your own computer, with room to create maps and explore bot ideas."
-draft: false
-weight: 10
+description: "The story behind Local Generals.io (LocalGen), its evolution from a terminal prototype to C++20 & Qt 6, and the SZXC Work Group community."
+eyebrow: "Project Overview"
 ---
 
-**Local Generals.io**, or **LocalGen**, is an open-source desktop project maintained by the SZXC-WG community. It brings generals.io-style territory strategy to your computer: build your army, explore the map, protect your general, and find an opening in your opponent's defenses.
+## What is LocalGen? {#what-is-localgen}
 
-Play offline against built-in bots, create a map, or write your own bot to see how a strategy behaves in a real match.
+**Local Generals.io (LocalGen)** is an independent, unofficial, open-source desktop implementation of [generals.io](https://generals.io), developed by **SZXC Work Group (SZXC-WG)**. It focuses on offline matches against built-in AI bots, custom map creation, and reproducible C++20 bot experimentation.
 
-## Three ways to start
+LocalGen v6 (`master` branch) is a ground-up cross-platform rewrite in **C++20** and **Qt 6.7+**, targeting Windows, macOS, and Linux across both `x86_64` and `ARM64` architectures.
 
-### Play a match
+## Evolution & branch history {#evolution}
 
-Choose a map and opponents in **Local Game**. Take a player slot yourself, or fill every slot with a bot and watch them play. The leaderboard and optional analysis charts help you follow changes in army size and territory.
+LocalGen has grown through several major generations of UI frameworks and build systems:
 
-[Learn about local matches]({{< relref "docs/local-game" >}})
+| Version(s) | UI Framework | Build System | Repository / Branch | Status |
+| --- | --- | --- | --- | --- |
+| Legacy | Terminal | MinGW Makefiles | `Local-Generals.io` / `main` | Archived |
+| v1 | Terminal | MinGW Makefiles | `LocalGen-new` (historical commits) | Unmaintained |
+| v2–v4 | EGE 20.08 | MinGW Makefiles | `LocalGen-new` (historical commits) | Unmaintained |
+| v5 | EGE 24.04 | CMake / Makefiles | `LocalGen-new` / `v5.0` | Security & critical bug fixes only |
+| **v6** | **Qt 6.7+** | **CMake / Ninja** | `LocalGen-new` / **`master`** | **Active development (`6.0.0-dev`)** |
 
-### Make a map
+## What's next in v6 {#roadmap}
 
-**Map Creator** lets you edit, import, and save maps. Start with an empty board or change an existing map, then place the saved `.lgmp` file in the app's map directory to play it.
+LocalGen v6 (`6.0.0-dev`) already delivers full offline gameplay, 9 active modifiers, 10 playable built-in bots, 46 bundled `.lgmp` maps, the Map Creator, and the headless OpenSkill Bot Simulator. The following features are planned for upcoming milestones:
 
-[Start creating maps]({{< relref "docs/map-creator" >}})
+- **Web Game** — LAN / online multiplayer support
+- **Load Replay** — Saving and re-simulating matches (`.lgr` / `.lgra`)
+- **Audio Effects** — Wiring up sound feedback in Local Game
+- **Defection** — Completing the reserved 10th modifier
+- **Persistent Settings** — Saving preferences to `settings.json`
 
-### Try a strategy
+## Links & governance {#links}
 
-Built-in bots compile with the game. The companion command-line simulator runs batches of matches and reports win rates, rankings, and optional decision timings, giving you a way to test ideas and improve algorithms.
-
-[Meet the bots]({{< relref "bots" >}}) · [Use the simulator]({{< relref "simulator" >}})
-
-## What is available
-
-This site's documentation covers the v6 development version on the source repository's `master` branch. Local matches, Map Creator, and the bot simulator are available. **LAN play, Web Game, and replay loading are not implemented yet.** Local matches have 2–16 player slots, with at most one human player, and use free-for-all rules.
-
-Published releases can differ from the development branch. Read the relevant [release notes]({{< relref "releases" >}}) before downloading, or visit the [FAQ]({{< relref "faq" >}}) for common questions.
-
-## Open source, built by a community
-
-LocalGen uses C++20, Qt 6, CMake, and Ninja, with continuous integration for Windows, macOS, and Linux. The application source uses GPL-3.0-or-later; the bundled Quicksand fonts have a separate SIL Open Font License 1.1.
-
-The project is independent of generals.io and its developers. Read the [disclaimer]({{< relref "disclaimer" >}}), or visit the [GitHub repository](https://github.com/SZXC-WG/LocalGen-new) to explore the code, report a problem, or contribute.
+- **Application source:** [SZXC-WG/LocalGen-new](https://github.com/SZXC-WG/LocalGen-new) (`GPL-3.0-or-later`)
+- **Documentation website:** [SZXC-WG/szxc-wg.github.io](https://github.com/SZXC-WG/szxc-wg.github.io)
+- **Community & people:** [Contributors]({{< relref "contributors" >}}), [Contributing]({{< relref "contribute" >}}), and [Code of Conduct]({{< relref "docs/code-of-conduct" >}})
+- **Legal notices:** [Disclaimer]({{< relref "disclaimer" >}}) and [Website License]({{< relref "website-license" >}})

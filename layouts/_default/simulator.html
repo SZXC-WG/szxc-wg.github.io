@@ -1,0 +1,90 @@
+{{ define "main" }}
+{{- $bots := where (hugo.Data.bots.items | default (slice)) "enabled" true -}}
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">{{ i18n "sim_eyebrow" }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="lead">{{ . }}</p>
+    {{- end }}
+    <div class="page-hero-meta">
+      <a class="btn btn-primary btn-sm" href="{{ "docs/simulator-guide/" | relLangURL }}">{{ i18n "sim_cta_guide" }}</a>
+      <a class="btn btn-secondary btn-sm" href="{{ "docs/bot-development/" | relLangURL }}">{{ i18n "bots_cta_dev" }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="container page-body">
+  <div class="sim-builder" data-sim-builder data-warn-min="{{ i18n "sim_builder_warn_min" }}">
+    <div class="sim-builder-head">
+      <h2>{{ i18n "sim_builder_title" }}</h2>
+      <p>{{ i18n "sim_builder_desc" }}</p>
+    </div>
+
+    <div class="sim-field">
+      <label>{{ i18n "sim_builder_bots" }}</label>
+      <div class="sim-bots-picker" role="group" aria-label="{{ i18n "sim_builder_bots" }}">
+        {{- range $bots }}
+        {{- $defaultOn := or (eq .name "XiaruizeBot") (eq .name "KutuBot") (eq .name "GcBot") (eq .name "ZlyBot v2.1") -}}
+        <button type="button" class="sim-bot-chip" data-sim-bot="{{ .name }}" aria-pressed="{{ cond $defaultOn "true" "false" }}">{{ .name }}</button>
+        {{- end }}
+      </div>
+    </div>
+
+    <div class="sim-fields">
+      <div class="sim-field">
+        <label for="sim-games">{{ i18n "sim_builder_games" }}</label>
+        <input id="sim-games" type="number" min="1" max="10000" value="40" data-sim-games>
+      </div>
+      <div class="sim-field">
+        <label for="sim-steps">{{ i18n "sim_builder_steps" }}</label>
+        <input id="sim-steps" type="number" min="1" max="50000" value="1000" data-sim-steps>
+      </div>
+      <div class="sim-field">
+        <label for="sim-threads">{{ i18n "sim_builder_threads" }}</label>
+        <input id="sim-threads" type="number" min="0" max="128" value="0" data-sim-threads>
+      </div>
+      <div class="sim-field">
+        <label for="sim-width">{{ i18n "sim_builder_width" }}</label>
+        <input id="sim-width" type="number" min="1" max="100" value="20" data-sim-width>
+      </div>
+      <div class="sim-field">
+        <label for="sim-height">{{ i18n "sim_builder_height" }}</label>
+        <input id="sim-height" type="number" min="1" max="100" value="20" data-sim-height>
+      </div>
+      <div class="sim-field">
+        <label for="sim-map">{{ i18n "sim_builder_map" }}</label>
+        <input id="sim-map" type="text" placeholder="{{ i18n "sim_builder_map_placeholder" }}" data-sim-map>
+      </div>
+    </div>
+
+    <div class="sim-flags">
+      <label class="sim-check"><input type="checkbox" checked data-sim-shuffle> {{ i18n "sim_builder_opt_shuffle" }}</label>
+      <label class="sim-check"><input type="checkbox" checked data-sim-latency> {{ i18n "sim_builder_opt_latency" }}</label>
+      <label class="sim-check"><input type="checkbox" data-sim-silent> {{ i18n "sim_builder_opt_silent" }}</label>
+    </div>
+
+    <div class="sim-output-box">
+      <div class="sim-output-bar">
+        <span>{{ i18n "sim_builder_output" }}</span>
+        <button type="button" class="copy-btn" data-sim-copy>{{ i18n "copy_code" }}</button>
+      </div>
+      <pre class="sim-output-code" data-sim-output>./build/Release/LocalGen-bot-simulator --games 40 --shuffle --latency --bots XiaruizeBot KutuBot GcBot "ZlyBot v2.1"</pre>
+    </div>
+  </div>
+
+  {{- $hasToc := strings.Contains .TableOfContents "<li" -}}
+  <div class="{{ if $hasToc }}general-shell{{ end }}">
+    <article class="prose">
+      {{ .Content }}
+    </article>
+    {{- if $hasToc }}
+    <aside class="docs-toc" aria-label="{{ i18n "on_this_page" }}">
+      <div class="docs-toc-title">{{ i18n "on_this_page" }}</div>
+      {{ .TableOfContents }}
+    </aside>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

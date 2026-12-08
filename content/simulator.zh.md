@@ -1,46 +1,42 @@
 ---
 title: "Bot 模拟器"
-description: "让 Bot 多打几局，用结果理解和改进你的策略。"
-draft: false
-weight: 70
+description: "使用 LocalGen-bot-simulator 开展多线程无界面 Bot 批量对战，获取 OpenSkill 评分、Wilson 95% 胜率置信区间与微秒级耗时统计。"
+layout: "simulator"
 ---
 
-一个 Bot 赢下一局之后，你也许会想：换一张地图呢？对手更多时呢？**LocalGen-bot-simulator** 可以批量运行 Bot 对局，把这些问题变成可以比较的结果。
+## 为什么使用 Bot 模拟器？ {#why-simulator}
 
-模拟器与桌面应用共用游戏核心、地图加载器和 Bot 注册表。它通过命令行运行，无需打开游戏界面，并能利用多个 CPU 工作线程同时进行独立对局。
+`LocalGen-bot-simulator` 直接复用与桌面端完全一致的纯头文件 C++20 核心引擎（`BasicGame`、`Vision`、`generateMap`、`openMap_v6`）和 `BotFactory` 注册表，但无需启动任何 Qt 图形窗口。
 
-## 先跑一组对局
+- **多线程并行仿真** — 自动跨 CPU 硬件线程并行执行多场对局（也可通过 `--threads N` 手动指定）。
+- **严谨的统计评分** — 基于 **Plackett-Luce FFA OpenSkill**（初始 `mu = 25.00`、`sigma = 25 / 3`，按局号顺序确定性回放更新）计算 95% 高斯置信区间，同时报告胜率的 **Wilson 95% 置信区间**。
+- **单次调用耗时剖析** — 传入 `--latency` 后会以单调时钟包裹每个 Bot 的 `requestMove()`，输出微秒级（`us`）平均耗时。
+- **随机地图与 `.lgmp` 地图支持** — 既可测试任意尺寸的随机棋盘，也能通过 `--map res/maps/arena01.lgmp` 在自定义地图上跑分。
 
-按照[安装与构建指南]({{< relref "docs/getting-started" >}})完成 Release 构建后，在 `build/Release` 中运行：
+> [!NOTE]
+> `LocalGen-bot-simulator` 当前固定使用默认规则集（`Modifiers{}`，不启用游戏变体）。若你的 Bot 针对特定游戏变体做了逻辑适配，请同时在 **Local Game** 纯 Bot 观战模式中验证表现。
 
-```bash
-./LocalGen-bot-simulator --games 10 --width 20 --height 20 --steps 1000 --bots XiaruizeBot GcBot
+## 输出示例 {#sample-output}
+
+使用 `--shuffle --latency` 运行 8 局 4 Bot 混战的典型汇总表：
+
+```text
++-------------+-----------+----------------+------+----------+--------------------+----------+----------+----------+----------+----------+-------------+
+| Bot         | OpenSkill | OS 95% CI      | Wins | Win Rate | Win 95% CI         | Avg Rank | Avg Kill | Survived | Avg Army | Avg Land | Avg Latency |
++-------------+-----------+----------------+------+----------+--------------------+----------+----------+----------+----------+----------+-------------+
+| XiaruizeBot |     37.45 | [23.02, 51.87] |    4 |   50.00% | [ 21.52%,  78.48%] |     1.50 |     1.25 |        4 |   647.25 |    89.50 |   492.98 us |
+| GcBot       |     27.48 | [13.53, 41.43] |    3 |   37.50% | [ 13.68%,  69.43%] |     2.12 |     1.12 |        3 |   254.00 |    74.75 |    40.19 us |
+| KutuBot     |     23.99 | [10.38, 37.61] |    1 |   12.50% | [  2.24%,  47.09%] |     2.75 |     0.50 |        2 |   279.62 |    37.62 |   718.19 us |
+| ZlyBot v2.1 |     11.65 | [-2.12, 25.43] |    0 |    0.00% | [  0.00%,  32.44%] |     3.62 |     0.00 |        0 |     0.00 |     0.00 |   207.78 us |
++-------------+-----------+----------------+------+----------+--------------------+----------+----------+----------+----------+----------+-------------+
 ```
 
-Windows PowerShell 使用 `./LocalGen-bot-simulator.exe`，后面的参数相同。这个例子让两个 Bot 在随机地图上交手 10 局，每局最多运行 1000 个半回合。
+## 编译与完整参考 {#next-steps}
 
-想换成自己的地图，或只看最后的汇总，可以这样运行：
+迭代调试 Bot 算法时，可以仅重新编译命令行模拟器以加快构建速度：
 
 ```bash
-./LocalGen-bot-simulator --games 20 --map maps/arena01.lgmp --bots XiaruizeBot GcBot
-./LocalGen-bot-simulator --games 50 --silent --latency --bots XiaruizeBot GcBot
+cmake --build build --config Release --target LocalGen-bot-simulator
 ```
 
-macOS 的随附地图位于应用包内。从 `build/Release` 运行时，示例路径应改为 `LocalGen-new.app/Contents/MacOS/maps/arena01.lgmp`；也可以使用自己地图的绝对路径。
-
-`--map` 接受 v6 `.lgmp` 文件；使用它时，随机地图的宽高参数会被忽略。地图路径相对于当前命令行工作目录。Bot 名称区分大小写，带空格的名称需要加引号。
-
-## 结果能告诉你什么
-
-汇总表包含 OpenSkill 评分及其 95% 区间、胜场、胜率及其 95% 区间，以及平均排名、击杀、最终兵力、最终领地和存活次数。加上 `--latency` 后，还会显示每次 `requestMove()` 的平均耗时。
-
-这些结果用于比较本次实验中的表现。地图、参赛 Bot、对局数量与步数上限都会影响结论；较少的样本或单一地图，很难代表所有情境。
-
-## 比较结果前，记住这几件事
-
-- 默认运行 8 局，地图为 20×20，每局上限为 **1000 个半回合**，对手为 `XiaruizeBot GcBot`，线程数自动选择。
-- 对局均为自由混战。达到步数上限时，即使场上还有多个 Bot 存活，当前排名第一的 Bot 仍会计为本局胜者。
-- 每局完成后立即输出结果，因此屏幕上的完成顺序可能与局号不同。`--silent` 会只保留汇总表。
-- `--shuffle` 可以打乱玩家编号映射。当前没有命令行随机种子选项，不能保证两次调用逐局复现。
-
-准备分享评测时，请记录源码版本、完整命令、地图和运行环境。更多参数与统计口径见[模拟器完整指南]({{< relref "docs/simulator-guide" >}})；准备贡献新策略时，可以继续阅读[Bot 贡献流程]({{< relref "docs/bot-contributions" >}})。
+请参阅完整的 [Bot 模拟器命令行指南]({{< relref "docs/simulator-guide" >}}) 了解所有参数、指标定义与退出码（`0`–`4`）。

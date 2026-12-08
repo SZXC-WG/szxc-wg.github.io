@@ -1,42 +1,73 @@
 ---
-title: "地图与其他文件"
-description: "找到地图目录，转换旧格式，了解 v6 能实际读取和保存哪些文件。"
-weight: 60
-doc_group: play
+title: "地图格式与关联文件"
+nav_title: "地图格式与文件"
+description: "详述 LocalGen v6 的 .lgmp 二进制地图结构、旧版 .lg 兼容性、generals.io 官方 .json 编码、运行时目录及规划中的文件类型。"
+doc_group: "play"
+weight: 50
 ---
 
-制作或分享新地图时，使用 **`.lgmp`** 即可。它是 v6 的原生地图格式，能保留地形和地图信息，并直接用于本地对局与模拟器。
+本文档梳理 `src/core/map.hpp` 实现的全部地图文件格式、`LocalGen-new` 运行时资源目录，以及规划中与旧版 v5 的文件约定。
 
-## 文件支持一览
+## 支持的地图格式 {#map-formats}
 
-| 文件 | 用途 | 当前 v6 支持 |
+| 扩展名 | 格式名称 | v6 状态 | 元数据 | 支持模块 |
+| :---: | --- | --- | :---: | --- |
+| `.lgmp` | LocalGen v6 地图 | **当前标准** | 支持（`title`、`author`、`created`、`description`） | Local Game、地图编辑器（打开与保存）、Bot 模拟器（`--map`） |
+| `.lg` | LocalGen v5 地图 | 旧版兼容 | 无 | 地图编辑器（无需旧版 `.ini` 即可直接打开或保存；转为 `.lgmp` 后即可在 v6 游玩） |
+| `.json` | 官方 `generals.io` 地图 | 支持导入 | 支持（`title`、`username`、`created_at`、`description`） | 地图编辑器（打开本地文件或按名称从 `generals.io` 在线导入，保存为 `.lgmp`） |
+
+## `.lgmp` 二进制格式规范 {#lgmp-spec}
+
+`.lgmp` 是基于 Qt `QDataStream`（`QDataStream::Qt_6_7`、大端字节序）序列化的紧凑二进制格式：
+
+1. **魔数（Magic Number）：** `0x4C47364D`（ASCII `"LG6M"`）。
+2. **元数据字段：** `QString title`、`QString author`、`QDateTime creationDateTime`（必须有效，否则加载失败）与 `QString description`。
+3. **地图尺寸：** `quint16 width`、`quint16 height`。
+4. **压缩格子载荷：** 对 `ceil(width * height * 19 / 8)` 字节的原始位流执行 `qCompress` 9 级压缩（4 字节大端未压缩长度前缀 + zlib 流）得到的 `QByteArray`。
+
+每个格子按行优先顺序（`1..height` × `1..width`）以 **LSB 优先** 位打包为 **19 位**：
+
+| 位范围 | 位宽 | 含义 |
+| --- | :---: | --- |
+| `18..16` | 3 位 | `tile_type_e`（`0..7`） |
+| `15` | 1 位 | `lit` 标志位（永久照明格） |
+| `14..0` | 15 位 | 无符号偏移编码 `val + 16384`：`TILE_SPAWN` 存储 `spawnTeam`，其他地形存储范围 `[-16384, 16383]` 的有符号兵力 `army` |
+
+## 官方 `.json` 地图格子编码 {#json-codes}
+
+导入 `generals.io` `.json` 地图时，JSON 对象必须包含有效的 `width`、`height`、`map`、非空 `title` 与 ISO-8601 格式的 `created_at`（`username` 与 `description` 可选）。逗号分隔的 `map` 字符串支持以下编码：
+
+| 编码 | 对应格子 |
+| --- | --- |
+| `L_<编码>` | 附加在任意编码前，开启 **永久照明（Lit）** 标记 |
+| *（空字符串）* | 空白平地 |
+| 整数（如 `40`、`-1`） | 指定初始兵力的 **城市（City）** |
+| `g` 或 `gA`–`gZ` | **出生点（Spawn）**（无标签或 `A`–`Z` 队伍分组） |
+| `m` | **山脉（Mountain）** |
+| `l` | **瞭望塔（Lookout）** |
+| `o` | **天文台（Observatory）** |
+| `d` | **沙漠（Desert）** |
+| `s` | **沼泽（Swamp）** |
+| `n<army>` | 带 `<army>` 驻军的 **中立兵力（Neutral Army）** 格 |
+
+无法识别的编码会在地图编辑器中标红为 `ERR` 并提示警告，便于在保存前修正。
+
+## 运行时资源目录 {#runtime-dirs}
+
+CMake 构建后会自动将以下两个目录复制到 `LocalGen-new` 可执行文件同级目录（Windows/Linux 位于 `build/Release/`，macOS 位于 `LocalGen-new.app/Contents/MacOS/`）：
+
+| 目录 | 内容 | 运行时行为 |
 | --- | --- | --- |
-| `.lgmp` | v6 原生地图 | 编辑器可读写；本地对局和模拟器可读取 |
-| `.lg` | v5 地图 | 编辑器可读写；本地对局不直接列出 |
-| 官方 `.json` | generals.io 地图交换 | 编辑器可导入，不能导出或直接开局 |
-| `.lgr` | 普通回放 | 格式名称已预留，尚不能加载或保存 |
-| `.lgra` | 高级回放 | 格式名称已预留，尚不能加载或保存 |
-| `settings.lgsts` | v5 设置 | 旧版本参考 |
-| `settings.json` | v6 设置文件名 | 文档中已约定，当前应用尚不保存设置 |
+| `maps/` | 46 张内置 `.lgmp` 地图及用户自定义地图 | 每次打开 **Local Game** 时自动重新扫描（跳过符号链接；空标题回退为文件名，重名时追加 `(<文件名>)`）。 |
+| `fonts/` | `Quicksand-Regular.ttf`、`Quicksand-Medium.ttf`、`Quicksand-Bold.ttf` | 在 `src/main.cpp` 启动时加载；缺失将弹出警告。字体遵循 SIL OFL 1.1 独立许可。 |
 
-## 地图应该放在哪里
+## 规划中与旧版文件类型 {#planned-legacy}
 
-将有效 `.lgmp` 放进 `LocalGen-new` 可执行文件旁的 `maps/` 目录，再重新打开本地对局窗口。程序会扫描这个目录，优先显示地图标题；标题为空时使用文件名，重名时附上文件名。
+以下文件格式已在架构设计中预留或沿自 v5 历史记录，在 LocalGen v6（`6.0.0-dev`）中 **尚未实现**：
 
-Windows 和 Linux 便携目录通常直接包含可执行文件与 `maps/`。macOS 的对应位置在应用包内：`LocalGen-new.app/Contents/MacOS/maps/`。
-
-模拟器的 `--map PATH` 可以读取你指定位置的 `.lgmp`，不要求放入这个目录。
-
-## 转换旧地图
-
-在[地图编辑器]({{< relref "docs/map-creator" >}})中打开 `.lg` 或官方地图 `.json`，检查地形，补充标题与作者，再另存为 `.lgmp`。
-
-旧版 `.lg` 只保存棋盘编码。编辑器打开它时会生成标题和创建时间；再次保存为 `.lg` 会丢弃 v6 元数据。官方 JSON 需要有效的 `width`、`height`、`map`、`title` 和 ISO-8601 `created_at`，作者与描述可选。编辑器也能联网按名称导入同类公开地图。
-
-## `.lgmp` 里有什么
-
-`.lgmp` 使用 Qt 数据流二进制格式，不能当作 JSON 编辑。文件包含格式标识、标题、作者、创建日期时间、描述、宽高，以及压缩后的格子记录。每个格子记录包括类型、全局可见的“点亮”状态，以及兵力或出生队伍标记。
-
-编辑器支持宽高各为 1–100 的地图。地图能被打开，并不一定能容纳任意数量的玩家：开局时还要有足够的出生点或零兵力空白平地。
-
-项目中的[关联文件参考](https://github.com/SZXC-WG/LocalGen-new/blob/master/docs/associated-files.md)也列出了回放与设置文件的约定名称。当前可实际使用的是地图文件；菜单中的 **Load Replay** 仍显示尚未实现。
+| 文件 / 扩展名 | 类别 | 状态说明 |
+| :---: | --- | --- |
+| `.lgr` | 回放 *（规划中）* | 标准回放文件，记录重演对局所需的地图/种子与操作序列。 |
+| `.lgra` | 高级回放 *（规划中）* | 扩展回放格式，额外保存每回合移动队列等分析元数据。 |
+| `settings.json` | 配置文件 *（规划中）* | v6 持久化用户偏好设置文件。 |
+| `settings.lgsts` | 配置文件 *（旧版 v5）* | 旧版 v5 配置文件，v6 不再读取。 |

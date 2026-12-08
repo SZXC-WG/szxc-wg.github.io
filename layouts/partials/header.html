@@ -1,16 +1,67 @@
+{{- $current := . -}}
+{{- $otherLang := false -}}
+{{- range .Translations -}}
+  {{- $otherLang = . -}}
+{{- end -}}
 <header class="site-header">
-<div class="container header-inner">
-<a class="brand" href="{{ .Site.Home.RelPermalink }}">
-<span class="brand-symbol">{{ partial "icon.html" "crown" }}</span>
-<strong>LocalGen</strong>
-</a>
-<button class="nav-toggle icon-button" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-navigation" aria-label="{{ i18n "menu_label" }}">{{ partial "icon.html" "menu" }}</button>
-<div class="header-actions" id="site-navigation" data-site-navigation>
-<nav class="main-nav" aria-label="{{ i18n "main_navigation" }}">
-{{ range .Site.Menus.main }}{{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}<a href="{{ with .Page }}{{ .RelPermalink }}{{ else }}{{ .URL }}{{ end }}" {{ if $active }}class="is-active" aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
-</nav>
-<div class="utility-cluster">{{ partial "language-switcher.html" . }}{{ partial "theme-toggle.html" . }}<a class="button button-small button-primary" href="{{ "downloads/" | relLangURL }}">{{ i18n "download_short" }} {{ partial "icon.html" "arrow-down" }}</a>
-</div>
-</div>
-</div>
+  <div class="container header-inner">
+    <a class="brand" href="{{ .Site.Home.RelPermalink }}">
+      <span class="brand-mark">
+        <img src="{{ "favicon.svg" | relURL }}" alt="" width="32" height="32">
+      </span>
+      <span>LocalGen</span>
+      <span class="brand-version">v6</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      {{- range .Site.Menus.main }}
+        {{- $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) -}}
+        <a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+
+    <div class="header-tools">
+      <button type="button" class="search-trigger" data-search-open aria-label="{{ i18n "search_label" }}">
+        {{ partial "icon.html" "search" }}
+        <span class="search-text">{{ i18n "search_label" }}</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      {{- with $otherLang }}
+      <a class="lang-switch" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" aria-label="{{ i18n "switch_language" }}: {{ .Language.Label }}">
+        {{ .Site.Params.shortLabel | default (upper .Language.Lang) }}
+      </a>
+      {{- end }}
+
+      <button type="button" class="icon-btn" data-theme-toggle data-label-light="{{ i18n "theme_light" }}" data-label-dark="{{ i18n "theme_dark" }}" aria-label="{{ i18n "toggle_theme" }}">
+        {{ partial "icon.html" "sun" }}
+        {{ partial "icon.html" "moon" }}
+      </button>
+
+      <a class="icon-btn header-github" href="{{ .Site.Params.sourceRepo }}" target="_blank" rel="noopener noreferrer" aria-label="{{ i18n "github_repo" }}">
+        {{ partial "icon.html" "github" }}
+      </a>
+
+      <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-label="{{ i18n "toggle_menu" }}">
+        {{ partial "icon.html" "menu" }}
+      </button>
+    </div>
+  </div>
 </header>
+
+<div class="mobile-drawer" data-mobile-drawer data-open="false">
+  <nav class="mobile-nav-list" aria-label="Mobile">
+    {{- range .Site.Menus.main }}
+      {{- $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) -}}
+      <a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+  </nav>
+  <div class="mobile-drawer-footer">
+    {{- with $otherLang }}
+    <a class="btn btn-secondary btn-sm" href="{{ .RelPermalink }}">{{ .Language.Label }}</a>
+    {{- end }}
+    <a class="btn btn-secondary btn-sm" href="{{ .Site.Params.sourceRepo }}" target="_blank" rel="noopener noreferrer">
+      {{ partial "icon.html" "github" }} GitHub
+    </a>
+  </div>
+</div>

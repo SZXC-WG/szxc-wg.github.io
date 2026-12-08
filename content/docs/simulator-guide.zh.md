@@ -1,100 +1,96 @@
 ---
-title: "用模拟器评测 Bot"
-description: "批量运行 Bot 对局，用胜率、OpenSkill 和延迟理解策略表现。"
-weight: 50
-doc_group: play
+title: "Bot 模拟器命令行指南"
+nav_title: "Bot 模拟器指南"
+description: "详述 LocalGen-bot-simulator 全部命令行参数、Plackett-Luce OpenSkill 评分、Wilson 95% 置信区间、耗时剖析与退出码。"
+doc_group: "bots"
+weight: 80
 ---
 
-模拟器让你在不打开图形界面的情况下，连续运行多场 Bot 对战。它使用与桌面应用相同的核心棋盘和游戏逻辑，适合比较策略、检查性能，以及验证地图。
+`LocalGen-bot-simulator` 是 LocalGen v6 提供的轻量级多线程无界面命令行工具，用于在不启动 Qt 图形界面的情况下对内置 C++20 Bot 开展大规模对战评测。你也可以在 [Bot 模拟器页]({{< relref "simulator" >}}) 使用交互式命令生成器组装参数。
 
-## 先运行一组对战
+## 编译模拟器 {#building}
 
-按[快速开始]({{< relref "docs/getting-started" >}})构建项目后，在 `build/Release` 中运行：
-
-```bash
-./LocalGen-bot-simulator --games 10 --bots XiaruizeBot GcBot
-```
-
-Windows PowerShell 中使用 `./LocalGen-bot-simulator.exe`。如果只需要重新构建模拟器，可在源码根目录运行：
+编译项目时会自动构建 `LocalGen-bot-simulator`，开发 Bot 时也可单独编译此目标：
 
 ```bash
+cmake -B build -S . -G "Ninja Multi-Config" -DCMAKE_TOOLCHAIN_FILE=/path/to/qt.toolchain.cmake
 cmake --build build --config Release --target LocalGen-bot-simulator
 ```
 
-默认对局使用 20×20 随机地图，每局最多推进 1000 个半回合。程序会输出逐局结果，以及最终统计表。
+产物位于 `build/Release/LocalGen-bot-simulator`（Windows 为 `build/Release/LocalGen-bot-simulator.exe`，运行时请确保 `$QT_ROOT_DIR/bin` 已加入 `PATH` 以便加载 `Qt6Core.dll`）。
 
-## 常用示例
+## 命令行选项 {#options}
 
-在独立生成的随机地图上运行十局，并显式设置时长：
-
-```bash
-./LocalGen-bot-simulator --games 10 --width 20 --height 20 --steps 1000 --bots XiaruizeBot GcBot
+```text
+Usage: LocalGen-bot-simulator [options]
 ```
 
-重复使用一张自定义地图。请把示例路径替换为自己的 `.lgmp`：
-
-```bash
-./LocalGen-bot-simulator --games 10 --map maps/arena01.lgmp --steps 1000 --bots XiaruizeBot GcBot
-```
-
-macOS 的随附地图位于应用包内。从 `build/Release` 运行时，示例路径应改为 `LocalGen-new.app/Contents/MacOS/maps/arena01.lgmp`；也可以使用自己地图的绝对路径。
-
-运行多人混战，使用四个工作线程并记录 Bot 思考耗时：
-
-```bash
-./LocalGen-bot-simulator --games 100 --threads 4 --shuffle --latency --bots SmartRandomBot KtqBot "ZlyBot v2.1" GcBot
-```
-
-只保留最终统计表：
-
-```bash
-./LocalGen-bot-simulator --games 50 --silent --bots XiaruizeBot GcBot
-```
-
-## 参数参考
-
-| 参数 | 含义 | 默认值 |
+| 选项 | 默认值 | 说明 |
 | --- | --- | --- |
-| `--games N` | 独立对局数量 | `8` |
-| `--width N` | 随机地图宽度 | `20` |
-| `--height N` | 随机地图高度 | `20` |
-| `--map PATH` | 使用指定 v6 `.lgmp` 地图 | 未设置 |
-| `--threads N` | 工作线程数 | 自动选择，不超过对局数 |
-| `--steps N` | 每局最多推进的半回合数 | `1000` |
-| `--silent` | 只输出最终表格 | 关闭 |
-| `--shuffle` | 随机调整 Bot 与玩家编号的映射 | 关闭 |
-| `--latency` | 测量 `requestMove()` 平均延迟 | 关闭 |
-| `--bots A B ...` | 两个或更多已注册 Bot 名称 | `XiaruizeBot GcBot` |
-| `--help` / `-h` | 显示用法 | — |
+| `--games N` | `8` | 模拟对局总数（正整数）。 |
+| `--width N` | `20` | 随机地图宽度；指定 `--map` 时忽略。 |
+| `--height N` | `20` | 随机地图高度；指定 `--map` 时忽略。 |
+| `--map PATH` | *（无）* | 指定所有对局使用的自定义 v6 `.lgmp` 地图，取代随机生成。 |
+| `--threads N` | `auto` | CPU 工作线程数（默认取硬件并发数并限制在 `[1, games]`）。 |
+| `--steps N` | `1000` | 单局最大 **半回合数**；若到达上限时仍有多人存活，则当前排名第一者获胜。 |
+| `--silent` | `false` | 隐藏启动横幅和单局进度日志，仅打印最终汇总表。 |
+| `--shuffle` | `false` | 每局随机打乱玩家编号与出生顺序，消除席位顺序偏差。 |
+| `--latency` | `false` | 以单调时钟统计每个 Bot 的平均 `requestMove()` 耗时（微秒 `us`）。 |
+| `--bots A B ...` | `XiaruizeBot GcBot` | 以空格分隔的 **2 至 16 个** 已注册 Bot 名称（允许重复以进行镜像对局）。含空格的名称必须加引号（如 `"ZlyBot v2.1"`）。 |
+| `--help`, `-h` | — | 输出命令行帮助信息。 |
 
-数值参数应为正数。Bot 名称区分大小写，带空格的名称需要引号。`--map` 只接受 `.lgmp`，不接受旧版 `.lg` 或官方 JSON；指定地图后会忽略 `--width` 和 `--height`。地图需为所有参与者提供足够的出生点或零兵力空白平地。
+> [!NOTE]
+> 当前模拟器固定采用默认规则（`Modifiers{}`，不启用游戏变体）。
 
-## 理解执行过程
+## 常用示例 {#examples}
 
-每个 Bot 都有独立队伍编号，因此模拟器运行自由混战。`--shuffle` 改变编号映射，不会创建盟友队伍。
+在 `20×20` 随机地图上运行 50 局单挑，开启席位随机化与耗时统计：
 
-独立对局会并行运行。未指定 `--threads` 时，程序根据 CPU 并发数自动选择线程数量，至少一个，最多等于比赛数。逐局结果按完成顺序输出；评分则按局号顺序汇总更新，不受完成先后影响。
+```bash
+./build/Release/LocalGen-bot-simulator --games 50 --shuffle --latency --bots XiaruizeBot KutuBot
+```
 
-## 读懂统计表
+在内置 `.lgmp` 地图上评测 4 个 Bot 的混战阵容，仅输出最终汇总表：
 
-| 列 | 表示什么 |
+```bash
+./build/Release/LocalGen-bot-simulator --games 40 --map res/maps/arena01.lgmp --steps 600 --shuffle --silent --bots XiaruizeBot KutuBot GcBot "ZlyBot v2.1"
+```
+
+查看当前二进制内已注册的全部 Bot 名称（故意传入一个不存在的名称即可触发列表输出）：
+
+```bash
+./build/Release/LocalGen-bot-simulator --bots __list__ GcBot
+```
+
+## 汇总表字段定义 {#metrics}
+
+| 列名 | 含义 |
 | --- | --- |
-| OpenSkill / OS 95% CI | 本次自由混战评分均值及其 95% 区间 |
-| Wins / Win Rate / Win 95% CI | 胜场、胜率及胜率的 95% 区间 |
-| Avg Rank | 平均最终排名，越小越靠前 |
-| Avg Kill | 平均击杀数 |
-| Survived | 结束时仍存活的对局数 |
-| Avg Army / Avg Land | 结束时的平均兵力和领地 |
-| Avg Latency | 启用 `--latency` 后，每次 `requestMove()` 的平均微秒数 |
+| `Bot` | 注册 Bot 名称（行按 `OpenSkill` 降序排列，其次按 `Wins` 降序）。 |
+| `OpenSkill` | Plackett-Luce FFA 实力均值 `mu`（初始 `25.00`，`sigma = 25 / 3`）。评分更新严格按局号顺序确定性回放，不受多线程完成先后影响。 |
+| `OS 95% CI` | 95% 高斯置信区间 `[mu - 1.96 * sigma, mu + 1.96 * sigma]`。 |
+| `Wins` | 夺冠次数（含达到 `--steps` 上限时位居榜首）。 |
+| `Win Rate` | 胜率百分比（`Wins / games`）。 |
+| `Win 95% CI` | 胜率的 95% Wilson 得分区间。 |
+| `Avg Rank` | 平均完赛名次（`1.00` 为最优）。 |
+| `Avg Kill` | 场均王城击杀数。 |
+| `Survived` | 终局时依然存活的对局数。 |
+| `Avg Army` | 终局平均兵力。 |
+| `Avg Land` | 终局平均领地格数。 |
+| `Avg Latency` | *（仅开启 `--latency` 时显示）* 每次 `requestMove()` 调用的平均耗时（微秒 `us`）。 |
 
-表格先按 OpenSkill 均值排序，再按胜场排序。评分使用每局完整排名，胜率区间使用 Wilson 方法；OpenSkill 区间按 `mu ± 1.96 × sigma` 展示。
+## 退出码 {#exit-codes}
 
-**达到半回合上限时，当前排名第一的 Bot 也会计为胜者，即使场上仍有多个存活 Bot。** 逐局日志会将这种情况写为 `leads at step limit`。因此，比较结果时请同时记录 `--steps`。
+| 退出码 | 含义 |
+| :---: | --- |
+| `0` | 正常完成 |
+| `1` | 命令行参数无效（或指定了 `--help`） |
+| `2` | `--map` 加载或校验失败（必须为合法的 v6 `.lgmp` 文件） |
+| `3` | `--bots` 中包含未注册的 Bot 名称（可用列表会打印至 `stderr`） |
+| `4` | 运行时仿真错误（例如地图出生点与空地不足以容纳指定玩家数） |
 
-## 让评测更有参考价值
+## 并发与镜像对局说明 {#notes}
 
-当前没有可指定的随机种子参数。重复使用同一张地图可以减少地形差异，但出生分配仍可能变化，无法保证每次运行完全复现。
-
-比较策略时，尝试不同地图尺寸、地图类型、对手组合和玩家数量，运行足够多的比赛。区间能帮助理解样本的不确定性，但不能消除地图与对手选择的影响。发布结果时，请一并记录完整命令、源码版本、平台和 Release 构建信息。
-
-模拟器目前输出文本日志与表格，不提供 CSV、回放或训练资产导出。更多实现说明可查看[模拟器源码与 README](https://github.com/SZXC-WG/LocalGen-new/tree/master/simulator)。
+- 单局结果会在工作线程结束时立即打印，因此未指定 `--silent` 或 `--threads 1` 时局号可能乱序输出。
+- 在 `--bots` 中多次传入同一 Bot 名称可运行镜像赛，每个席位都会在汇总表中独立占一行。
+- 由于多场独立对局并发执行，所有参与模拟器的 Bot 必须严格保证 **线程安全**（禁止可变 `static` 或全局状态）。

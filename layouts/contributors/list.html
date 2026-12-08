@@ -1,22 +1,37 @@
 {{ define "main" }}
+{{- $contributors := hugo.Data.contributors.items | default (slice) -}}
+
 <section class="page-hero">
-<div class="container">
-<p class="eyebrow">{{ i18n "community" }}</p>
-<h1>{{ .Title }}</h1>
-<p class="lead">{{ .Description }}</p>
-</div>
+  <div class="container">
+    <p class="eyebrow">{{ i18n "contributors_eyebrow" }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="lead">{{ . }}</p>
+    {{- end }}
+    <div class="page-hero-meta">
+      <a class="btn btn-primary btn-sm" href="{{ "contribute/" | relLangURL }}">{{ i18n "community_cta_contribute" }}</a>
+      <a class="btn btn-secondary btn-sm" href="{{ .Site.Params.sourceRepo }}/graphs/contributors" target="_blank" rel="noopener noreferrer">
+        {{ i18n "contributors_cta_repo" }} {{ partial "icon.html" "external" }}
+      </a>
+    </div>
+  </div>
 </section>
-<section class="page-section">
-<div class="container">
-<div class="prose prose-panel">{{ .Content }}</div>
-<div class="contributor-grid">{{ range hugo.Data.contributors.items }}<a class="contributor-card" href="{{ .html_url }}">
-<img src="{{ .avatar_url }}" alt="" width="56" height="56" loading="lazy">
-<div>
-<h2>{{ .login }}</h2>
-<p>{{ .contributions }} {{ i18n "contributions_label" }}</p>
-</div>
-<span aria-hidden="true">↗</span>
-</a>{{ else }}
-<p>{{ i18n "contributors_empty" }}</p>{{ end }}</div>
-</div>
-</section>{{ end }}
+
+<section class="container page-body">
+  {{- with .Content }}
+  <article class="prose">{{ . }}</article>
+  {{- end }}
+
+  <div class="contributors-grid">
+    {{- range $contributors }}
+    <a class="contributor-card" href="{{ .html_url }}" target="_blank" rel="noopener noreferrer">
+      <img src="{{ .avatar_url }}" alt="{{ .login }}" width="48" height="48" loading="lazy">
+      <div>
+        <strong>{{ .login }}</strong>
+        <span>{{ .contributions }} {{ i18n "contributors_commits" }}</span>
+      </div>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

@@ -1,39 +1,32 @@
 ---
-title: "Download LocalGen"
-description: "Find the right build for your computer and start your first local match."
-draft: false
-layout: downloads
-weight: 20
+title: "Downloads"
+description: "Download prebuilt LocalGen v6 packages for Windows, macOS, and Linux (x86_64 and ARM64), or compile from source."
+layout: "downloads"
 ---
 
-Release notes and downloads live on [GitHub Releases](https://github.com/SZXC-WG/LocalGen-new/releases). Choose a release, then find the file for your operating system and processor under **Assets**.
+## Platform launch notes {#platform-notes}
 
-**Check the version if you want the features described here.** This site covers the v6 development branch; older releases can have different interfaces and file formats. Versions marked `-dev` or labeled as prereleases are still in development. You can also browse this site's [release history]({{< relref "releases" >}}).
+- **Windows (`ZIP`)** — Extract the entire archive into a folder and run `LocalGen-new.exe`. Keep the bundled `maps/`, `fonts/`, and Qt runtime DLLs alongside the executable.
+- **macOS (`DMG`)** — Open the disk image and drag `LocalGen-new.app` to Applications (or run it directly). Release DMGs are packaged via `scripts/package-macos-dmg.sh` with sanitized framework metadata and ad-hoc signing.
+- **Linux (`AppImage`)** — Mark the file executable (`chmod +x LocalGen-*.AppImage`) and run it.
 
-## Choose a file
+> [!IMPORTANT]
+> **Linux AppImage users:** If the AppImage fails to launch due to a missing OpenGL runtime library, install `libopengl0`:
+>
+> ```bash
+> sudo apt install libopengl0
+> ```
 
-| System | Processor | File type |
-| --- | --- | --- |
-| Windows | x86_64 for most Intel / AMD PCs; ARM64 for ARM PCs | `.zip` |
-| macOS | x86_64 for Intel; ARM64 for Apple silicon | `.dmg` |
-| Linux | x86_64 or ARM64, matching your system | `.AppImage` |
+## Bundled runtime folders {#runtime-folders}
 
-These are the current continuous-integration packaging targets; **individual releases may offer only some of them**. Windows builds may also distinguish MSVC, MinGW, and LLVM-MinGW. Follow the asset names and release notes.
+Every packaged release includes two directories next to the `LocalGen-new` executable (or inside `LocalGen-new.app/Contents/MacOS/` on macOS):
 
-To play the game, choose an application package. GitHub's automatic **Source code** archives require you to compile the project yourself.
+- `maps/` — Contains **46 bundled `.lgmp` arenas**. Drop your own `.lgmp` maps here and reopen **Local Game** to play them without restarting.
+- `fonts/` — Contains the bundled **Quicksand** fonts (`Regular`, `Medium`, `Bold`), licensed under SIL OFL 1.1.
 
-## Open the app
+## Current v6 development status {#status}
 
-- **Windows:** Extract the whole ZIP and run `LocalGen-new.exe`. Keep its dependency files and the `maps/` and `fonts/` folders together.
-- **macOS:** Open the DMG, copy the application to your computer as indicated, and launch it.
-- **Linux:** Give the AppImage execute permission, then run it. If Debian or Ubuntu reports a missing OpenGL runtime, install `libopengl0`.
-
-In v6, choose **Local Game** to set up an offline match. [Your first local game]({{< relref "docs/local-game" >}}) introduces the maps, players, and controls.
-
-## Use a development build
-
-The source repository's [Qt Build workflow](https://github.com/SZXC-WG/LocalGen-new/actions/workflows/qt-build.yml) builds the development branch and uploads packages after successful runs. These artifacts reflect a particular commit and are managed separately from published releases.
-
-To build locally, prepare a C++20 compiler, Qt 6.7+, CMake 3.19+, and Ninja 1.10+, then follow [Installation and building]({{< relref "docs/getting-started" >}}). **Build from source for the bot simulator too:** the current CI desktop packages do not include its executable.
-
-For launch or version problems, check the [FAQ]({{< relref "faq" >}}). If you need help, report your operating system, app version, and error details in [GitHub Issues](https://github.com/SZXC-WG/LocalGen-new/issues).
+> [!NOTE]
+> LocalGen v6 is under active development (`6.0.0-dev`). Prebuilt releases include full offline **Local Game** (with 9 active modifiers and 10 enabled bots) and the built-in **Map Creator**. **Web Game**, **Load Replay**, **Audio effects**, and the **Defection** modifier are planned and not yet enabled.
+>
+> Need the headless **Bot Simulator** (`LocalGen-bot-simulator`)? Follow the [Installation & Building from Source]({{< relref "docs/getting-started#build" >}}) guide to compile it directly from source.

@@ -1,21 +1,52 @@
 {{ define "main" }}
-<div class="container docs-layout">{{ partial "docs-sidebar.html" . }}
-<article class="docs-article">{{ partial "article-header.html" . }}
-<div class="prose">{{ .Content }}</div>
-<div class="article-meta">
-<a href="{{ .Site.Params.websiteRepo }}/edit/main/content/{{ .File.Path }}">{{ i18n "edit_page" }} ↗</a>
-<span>{{ printf (i18n "reading_time") .ReadingTime }}</span>
-</div>
-<nav class="docs-pagination" aria-label="{{ i18n "docs_pagination" }}">{{ with .NextInSection }}<a href="{{ .RelPermalink }}" rel="prev">
-<small>{{ i18n "previous_doc" }}</small>
-<strong>← {{ .Title }}</strong>
-</a>{{ end }}{{ with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="next">
-<small>{{ i18n "next_doc" }}</small>
-<strong>{{ .Title }} →</strong>
-</a>{{ end }}</nav>
-</article>
-<aside class="docs-toc">
-<p>{{ i18n "on_this_page" }}</p>{{ .TableOfContents }}<a class="toc-top" href="#top">{{ i18n "back_to_top" }} ↑</a>
-</aside>
+{{- $groupKey := .Params.doc_group | default "start" -}}
+{{- $groupLabel := i18n (printf "docs_group_%s" $groupKey) -}}
+{{- $hasToc := strings.Contains .TableOfContents "<li" -}}
+
+<div class="container docs-shell">
+  <div>
+    <div class="docs-mobile-bar">
+      <button type="button" class="btn btn-secondary btn-sm" data-docs-toggle aria-expanded="false">
+        {{ partial "icon.html" "menu" }}
+        {{ i18n "docs_menu" }}
+      </button>
+    </div>
+    {{ partial "docs-sidebar.html" . }}
+  </div>
+
+  <article class="docs-main">
+    <header class="docs-header">
+      <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ "docs/" | relLangURL }}">{{ i18n "docs_eyebrow" }}</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ $groupLabel }}</span>
+      </nav>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}
+      <p class="lead">{{ . }}</p>
+      {{- end }}
+    </header>
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+
+    <footer class="docs-footer">
+      <div class="docs-source-meta">
+        <span>{{ i18n "docs_verified_against" }} <code>{{ hugo.Data.project.source_commit | default .Site.Params.sourceCommit }}</code></span>
+        <a class="text-link" href="{{ .Site.Params.sourceRepo }}" target="_blank" rel="noopener noreferrer">
+          {{ i18n "edit_on_github" }} {{ partial "icon.html" "external" }}
+        </a>
+      </div>
+      {{ partial "docs-pager.html" . }}
+    </footer>
+  </article>
+
+  {{- if $hasToc }}
+  <aside class="docs-toc" aria-label="{{ i18n "on_this_page" }}">
+    <div class="docs-toc-title">{{ i18n "on_this_page" }}</div>
+    {{ .TableOfContents }}
+  </aside>
+  {{- end }}
 </div>
 {{ end }}

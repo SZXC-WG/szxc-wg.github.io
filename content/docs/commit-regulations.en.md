@@ -1,13 +1,14 @@
 ---
-title: "Write clear commits"
-description: "Explain what changed and why, so reviewing and revisiting your work is easier."
-weight: 80
-doc_group: develop
+title: "Commit Guidelines"
+nav_title: "Commit Guidelines"
+description: "Structured commit message format, commit types, examples, and git history hygiene used in LocalGen v6."
+doc_group: "develop"
+weight: 110
 ---
 
-A good commit message helps someone understand a change without having followed the discussion. LocalGen uses a short subject with a type prefix. Add a body and related issue references when more context is useful.
+Consistent commit messages keep git history in **LocalGen v6** clear, searchable, and easy to review.
 
-## Basic format
+## Commit message format {#format}
 
 ```text
 <type>(<scope>): <subject>
@@ -17,40 +18,39 @@ A good commit message helps someone understand a change without having followed 
 <footer>
 ```
 
-The `scope` is optional, such as `ui`, `core`, or `bots`. Keep the subject under 72 characters and use an imperative verb to describe the change. Explain why and how in the body, wrapping lines at 72 characters. The footer can link an issue with `Closes #42` or describe an incompatible change with `BREAKING CHANGE:`.
+- **`type`** *(required)* — Category describing the intent of the commit (see [Commit types](#types)).
+- **`scope`** *(optional)* — Affected module or area (e.g., `core`, `ui`, `vision`, `mapgen`, `modifiers`, `bots`, `simulator`, `docs`, `ci`). Omit parentheses if no specific scope applies.
+- **`subject`** *(required)* — Concise summary (at most **72 characters**):
+  - Use the **imperative present tense** (`add`, `fix`, `remove`, `simplify` — not `added` or `adding`).
+  - Start with a lowercase letter (except proper nouns or acronyms).
+  - Do not end with a trailing period.
+- **`body`** *(optional)* — Explains *why* the change is needed and summarizes non-obvious implementation details. Wrap lines at 72 characters.
+- **`footer`** *(optional)* — Issue references or breaking-change notes (e.g., `Closes #42`, `BREAKING CHANGE: ...`).
 
-## Choose a type
+## Commit types {#types}
 
-| Type | Use it for |
-| --- | --- |
-| `feat` | New features |
-| `upd` | Updates to existing features |
-| `fix` | Bug fixes |
-| `docs` | Documentation |
-| `style` | Formatting or style changes |
-| `refactor` | Internal restructuring without behavior changes |
-| `chore` | Build, dependency, or maintenance work |
-| `test` | New or updated tests |
-| `ci` | Continuous integration |
+| Type | Purpose | Example |
+| --- | --- | --- |
+| `feat` | Add a new feature | `feat(localGame): add modifier selector` |
+| `upd` | Update or enhance an existing feature | `upd(vision): reveal desert tile types at any time` |
+| `fix` | Fix a bug | `fix(vision): correct observatory vision range` |
+| `refactor` | Restructure code without changing behavior | `refactor(core): decouple Board into BasicBoard and Vision` |
+| `docs` | Update documentation or comments | `docs(readme): update macOS DMG packaging steps` |
+| `style` | Formatting, whitespace, or lint-only edits | `style(ui): format headers with clang-format` |
+| `chore` | Build scripts, versioning, dependencies, or maintenance | `chore: bump version to 6.0.0-dev` |
+| `test` | Add or update tests / benchmarks | `test(core): verify move priority under Slippery` |
+| `ci` | Continuous integration or packaging workflow changes | `ci: add ARM64 Windows MSVC build target` |
 
-## Be specific
+### Good vs. bad examples {#examples}
 
-Start the subject with a verb such as `add`, `fix`, `remove`, or `update`. Use lowercase except for proper nouns and acronyms. For example:
+- **Good:** `feat(core): support Fading Smog modifier`
+- **Good:** `fix(mapgen): correct city state starting army`
+- **Bad:** `Adding new modifier` *(missing type, non-imperative)*
+- **Bad:** `fix stuff` *(too vague)*
 
-```text
-fix(core): handle maps with too few spawn tiles
+## Commit hygiene {#hygiene}
 
-Explain why the previous behavior failed and how this change handles it.
-
-Closes #42
-```
-
-The issue number here is an example; use a relevant issue in your actual commit. Avoid subjects such as `fix stuff` or `changes made` that do not identify the change.
-
-## Keep changes easy to review
-
-Aim for one related change per commit, with a result that can be checked or reverted independently. Break large features into clear steps and commit as you go. Before merging, combine fragments that belong together.
-
-Use rebase or squash as appropriate for the collaboration to keep the final history understandable. Current v6 development targets `master`; choose a destination that matches the version you are working on.
-
-See the project's [commit conventions](https://github.com/SZXC-WG/LocalGen-new/blob/master/docs/commit-regulations.md) for the full guidance.
+- **Keep commits atomic and focused:** Each commit should capture one coherent logical change that builds cleanly and can be reviewed or reverted independently.
+- **Commit iteratively:** Split large features or refactors into reviewable steps rather than bundling unrelated changes.
+- **Avoid noise commits:** Fold trivial typo fixes or accidental formatting churn into the relevant commit instead of creating standalone noise commits.
+- **Rebase and squash before merging:** Rebase feature branches onto `master` and squash work-in-progress fixup commits so repository history remains clean and linear.

@@ -2,15 +2,23 @@
   name = 'Docs'
   pageRef = '/docs'
   weight = 10
+
 [[main]]
-  name = 'Bot'
-  pageRef = '/bots'
+  name = 'Downloads'
+  pageRef = '/downloads'
   weight = 20
+
+[[main]]
+  name = 'Bots'
+  pageRef = '/bots'
+  weight = 30
+
 [[main]]
   name = 'Simulator'
   pageRef = '/simulator'
-  weight = 30
+  weight = 40
+
 [[main]]
   name = 'About'
   pageRef = '/about'
-  weight = 40
+  weight = 50

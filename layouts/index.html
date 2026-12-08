@@ -1,77 +1,241 @@
 {{ define "main" }}
-<section class="hero container">
-<div class="hero-copy">
-<p class="eyebrow">
-<span class="status-dot">
-</span> {{ i18n "hero_kicker" }}</p>
-<h1>{{ i18n "hero_line_one" }}<br>
-<span>{{ i18n "hero_line_two" }}</span>
-</h1>
-<p class="hero-description">{{ i18n "hero_summary" }}</p>
-<div class="hero-actions">
-<a class="button button-primary" href="{{ "downloads/" | relLangURL }}">{{ i18n "download_now" }} {{ partial "icon.html" "download" }}</a>
-<a class="button button-text" href="{{ "docs/" | relLangURL }}">{{ i18n "explore_docs" }} <span aria-hidden="true">↗</span>
-</a>
-</div>
-<p class="platform-note">Windows <span>·</span> macOS <span>·</span> Linux</p>
-</div>
-  {{ partial "game-board.html" . }}
-</section>
-<div class="container">
-<div class="project-strip">
-<span>{{ i18n "project_identity" }}</span>
-<span>C++20 <i>/</i> Qt 6 <i>/</i> {{ i18n "open_source" }}</span>
-<a href="{{ .Site.Params.sourceRepo }}">GitHub {{ partial "icon.html" "arrow-up-right" }}</a>
-</div>
-</div>
-<section class="container home-features">
-<div class="section-heading">
-<div>
-<p class="eyebrow">{{ i18n "possibilities" }}</p>
-<h2>{{ i18n "possibilities_title" }}</h2>
-</div>
-<p>{{ i18n "possibilities_summary" }}</p>
-</div>
-<div class="feature-grid">
-    {{ range slice (dict "number" "01" "icon" "flag" "title" "feature_play_title" "summary" "feature_play_summary" "link" "feature_play_link" "href" "docs/local-game/") (dict "number" "02" "icon" "grid" "title" "feature_map_title" "summary" "feature_map_summary" "link" "feature_map_link" "href" "docs/map-creator/") (dict "number" "03" "icon" "terminal" "title" "feature_bot_title" "summary" "feature_bot_summary" "link" "feature_bot_link" "href" "simulator/") }}
-    <a class="feature-card" href="{{ .href | relLangURL }}">
-<div class="feature-top">{{ partial "icon.html" .icon }}<span>{{ .number }}</span>
-</div>
-<h3>{{ i18n .title }}</h3>
-<p>{{ i18n .summary }}</p>
-<span class="text-link">{{ i18n .link }} <span aria-hidden="true">→</span>
-</span>
-</a>
-    {{ end }}
+{{- $releases := hugo.Data.releases.items | default (slice) -}}
+{{- $latest := dict -}}
+{{- range first 1 $releases }}{{ $latest = . }}{{ end -}}
+{{- range where $releases "is_latest" true }}{{ $latest = . }}{{ end -}}
+{{- $contributors := hugo.Data.contributors.items | default (slice) -}}
+{{- $project := hugo.Data.project -}}
+
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-badges">
+        <span class="badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          {{ i18n "hero_badge_prefix" }}
+        </span>
+        {{- with $latest.tag_name }}
+        <a class="badge badge-muted" href="{{ "releases/" | relLangURL }}">{{ . }}</a>
+        {{- end }}
+      </div>
+
+      <h1 class="hero-title">
+        {{ i18n "hero_title_1" }}<br>
+        <span class="hero-title-accent">{{ i18n "hero_title_2" }}</span>
+      </h1>
+
+      <p class="hero-subtitle">{{ i18n "hero_subtitle" }}</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ "downloads/" | relLangURL }}">
+          {{ partial "icon.html" "download" }}
+          {{ i18n "hero_cta_download" }}
+        </a>
+        <a class="btn btn-secondary" href="{{ "docs/" | relLangURL }}">
+          {{ partial "icon.html" "book" }}
+          {{ i18n "hero_cta_docs" }}
+        </a>
+      </div>
+
+      <p class="hero-meta">{{ i18n "hero_platforms" }}</p>
+    </div>
+
+    <div class="board-card" data-vision-sandbox>
+      <div class="board-card-header">
+        <span class="board-card-title">
+          <span class="status-dot" aria-hidden="true"></span>
+          {{ i18n "board_title" }}
+        </span>
+        <span class="board-card-stats">
+          <span>{{ i18n "board_stat_turn" }}</span>
+          <span>·</span>
+          <span>{{ i18n "board_stat_visible" }}: <strong data-visible-count>—</strong></span>
+        </span>
+      </div>
+
+      <div class="board-modes" role="group" aria-label="{{ i18n "board_eyebrow" }}">
+        <button type="button" class="board-mode-btn" data-board-mode="standard" aria-pressed="true">{{ i18n "board_mode_standard" }}</button>
+        <button type="button" class="board-mode-btn" data-board-mode="watchtower" aria-pressed="false">{{ i18n "board_mode_watchtower" }}</button>
+        <button type="button" class="board-mode-btn" data-board-mode="misty" aria-pressed="false">{{ i18n "board_mode_misty" }}</button>
+        <button type="button" class="board-mode-btn" data-board-mode="crystal" aria-pressed="false">{{ i18n "board_mode_crystal" }}</button>
+        <button type="button" class="board-mode-btn" data-board-mode="smog" aria-pressed="false">{{ i18n "board_mode_smog" }}</button>
+      </div>
+
+      <div class="board-viewport">
+        <div class="tactical-grid" data-tactical-grid></div>
+      </div>
+
+      <div class="board-inspector">
+        <p class="board-hint" data-board-hint>{{ i18n "board_hint_default" }}</p>
+        <div class="board-legend">
+          <span><i class="legend-swatch p1"></i>{{ i18n "board_legend_you" }}</span>
+          <span><i class="legend-swatch p2"></i>{{ i18n "board_legend_bot" }}</span>
+          <span><i class="legend-swatch fog"></i>{{ i18n "board_legend_fog" }}</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
-<section class="guide-band">
-<div class="container guide-band-inner">
-<div>
-<p class="eyebrow">{{ i18n "start_here" }}</p>
-<h2>{{ i18n "guide_band_title" }}</h2>
-<p>{{ i18n "guide_band_summary" }}</p>
-</div>
-<div class="guide-steps">{{ range slice (dict "n" "1" "title" "step_download" "href" "downloads/") (dict "n" "2" "title" "step_play" "href" "docs/local-game/") (dict "n" "3" "title" "step_explore" "href" "docs/") }}<a href="{{ .href | relLangURL }}">
-<span>{{ .n }}</span>
-<strong>{{ i18n .title }}</strong>{{ partial "icon.html" "arrow-right" }}</a>{{ end }}</div>
-</div>
+
+<section class="metrics-strip" aria-label="Project highlights">
+  <div class="container metrics-grid">
+    <div class="metric-item">
+      <span class="metric-label">{{ i18n "metric_stack_label" }}</span>
+      <span class="metric-value">{{ i18n "metric_stack_val" }}</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-label">{{ i18n "metric_modifiers_label" }}</span>
+      <span class="metric-value">{{ i18n "metric_modifiers_val" }}</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-label">{{ i18n "metric_bots_label" }}</span>
+      <span class="metric-value">{{ i18n "metric_bots_val" }}</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-label">{{ i18n "metric_maps_label" }}</span>
+      <span class="metric-value">{{ i18n "metric_maps_val" }}</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-label">{{ i18n "metric_license_label" }}</span>
+      <span class="metric-value">{{ i18n "metric_license_val" }}</span>
+    </div>
+  </div>
 </section>
-<section class="container home-community">
-<div>
-<p class="eyebrow">{{ i18n "community" }}</p>
-<h2>{{ i18n "community_title" }}</h2>
-<p>{{ i18n "community_summary" }}</p>
-<div class="hero-actions">
-<a class="text-link" href="{{ "contribute/" | relLangURL }}">{{ i18n "join_project" }} <span aria-hidden="true">→</span>
-</a>
-<a class="subtle-link" href="{{ "contributors/" | relLangURL }}">{{ i18n "all_contributors" }}</a>
-</div>
-</div>
-<div class="community-note">
-<span class="note-mark" aria-hidden="true">{ }</span>
-<p>{{ i18n "community_note" }}</p>
-<a class="text-link" href="{{ .Site.Params.sourceRepo }}">SZXC-WG / LocalGen-new {{ partial "icon.html" "arrow-up-right" }}</a>
-</div>
+
+<section class="home-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-main">
+        <p class="eyebrow">{{ i18n "pillars_eyebrow" }}</p>
+        <h2>{{ i18n "pillars_title" }}</h2>
+        <p>{{ i18n "pillars_summary" }}</p>
+      </div>
+    </div>
+
+    <div class="pillars-grid">
+      {{- $pillars := slice
+        (dict "idx" "01" "icon" "swords" "title" "pillar_1_title" "desc" "pillar_1_desc" "link" "pillar_1_link" "href" "docs/local-game/")
+        (dict "idx" "02" "icon" "eye" "title" "pillar_2_title" "desc" "pillar_2_desc" "link" "pillar_2_link" "href" "docs/terrain-and-modifiers/")
+        (dict "idx" "03" "icon" "map" "title" "pillar_3_title" "desc" "pillar_3_desc" "link" "pillar_3_link" "href" "docs/map-creator/")
+        (dict "idx" "04" "icon" "terminal" "title" "pillar_4_title" "desc" "pillar_4_desc" "link" "pillar_4_link" "href" "simulator/")
+      -}}
+      {{- range $pillars }}
+      <a class="pillar-card" href="{{ .href | relLangURL }}">
+        <div class="pillar-top">
+          <span class="pillar-icon">{{ partial "icon.html" .icon }}</span>
+          <span class="pillar-index">{{ .idx }}</span>
+        </div>
+        <h3>{{ i18n .title }}</h3>
+        <p>{{ i18n .desc }}</p>
+        <span class="text-link">
+          {{ i18n .link }}
+          {{ partial "icon.html" "arrow-right" }}
+        </span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="home-section home-section-tinted">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-main">
+        <p class="eyebrow">{{ i18n "workflow_eyebrow" }}</p>
+        <h2>{{ i18n "workflow_title" }}</h2>
+      </div>
+    </div>
+
+    <div class="workflow-grid">
+      <a class="workflow-card" href="{{ "docs/getting-started/" | relLangURL }}">
+        <span class="workflow-num">01</span>
+        <h3>{{ i18n "workflow_step_1_title" }}</h3>
+        <p>{{ i18n "workflow_step_1_desc" }}</p>
+      </a>
+      <a class="workflow-card" href="{{ "docs/terrain-and-modifiers/" | relLangURL }}">
+        <span class="workflow-num">02</span>
+        <h3>{{ i18n "workflow_step_2_title" }}</h3>
+        <p>{{ i18n "workflow_step_2_desc" }}</p>
+      </a>
+      <a class="workflow-card" href="{{ "docs/bot-development/" | relLangURL }}">
+        <span class="workflow-num">03</span>
+        <h3>{{ i18n "workflow_step_3_title" }}</h3>
+        <p>{{ i18n "workflow_step_3_desc" }}</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+{{- with $latest.tag_name }}
+<section class="home-section">
+  <div class="container">
+    <div class="release-spotlight">
+      <div>
+        <div class="release-spotlight-head">
+          <span class="eyebrow">{{ i18n "release_band_eyebrow" }}</span>
+          <span class="badge">{{ $latest.tag_name }}</span>
+          {{- if partial "is-preview.html" $latest }}
+          <span class="badge badge-preview">{{ i18n "downloads_preview_badge" }}</span>
+          {{- end }}
+          {{- with $latest.published_at }}
+          <time datetime="{{ . }}">{{ time.Format "2006-01-02" (time.AsTime .) }}</time>
+          {{- end }}
+        </div>
+        <h2>LocalGen {{ $latest.name }}</h2>
+        <p>{{ $latest.body | default $latest.summary | replaceRE `(?m)^#{1,6}\s+.*$` "" | markdownify | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 240 }}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-sm" href="{{ "downloads/" | relLangURL }}">
+            {{ partial "icon.html" "download" }}
+            {{ i18n "release_band_cta" }}
+          </a>
+          <a class="btn btn-secondary btn-sm" href="{{ "releases/" | relLangURL }}">{{ i18n "release_band_all" }}</a>
+          <a class="btn btn-ghost btn-sm" href="{{ $latest.html_url }}" target="_blank" rel="noopener noreferrer">
+            {{ i18n "release_band_notes" }} {{ partial "icon.html" "external" }}
+          </a>
+        </div>
+      </div>
+
+      <div class="release-spotlight-chips">
+        {{- range (hugo.Data.modifiers.items | default (slice)) }}
+          {{- if .active }}
+          <span class="release-chip">{{ if eq $.Site.Language.Lang "zh" }}{{ .name_zh }}{{ else }}{{ .name }}{{ end }}</span>
+          {{- end }}
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+<section class="home-section home-section-tinted">
+  <div class="container community-box">
+    <div>
+      <p class="eyebrow">{{ i18n "community_eyebrow" }}</p>
+      <h2>{{ i18n "community_title" }}</h2>
+      <p>{{ i18n "community_desc" }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-sm" href="{{ "contribute/" | relLangURL }}">{{ i18n "community_cta_contribute" }}</a>
+        <a class="btn btn-secondary btn-sm" href="{{ "contributors/" | relLangURL }}">{{ i18n "community_cta_contributors" }}</a>
+        <a class="btn btn-ghost btn-sm" href="{{ .Site.Params.sourceRepo }}" target="_blank" rel="noopener noreferrer">
+          {{ partial "icon.html" "github" }} {{ i18n "community_cta_github" }}
+        </a>
+      </div>
+    </div>
+
+    <div class="contributor-cluster">
+      <div class="avatar-stack">
+        {{- range first 8 $contributors }}
+        <a class="avatar-pill" href="{{ .html_url }}" target="_blank" rel="noopener noreferrer">
+          <img src="{{ .avatar_url }}" alt="{{ .login }}" width="24" height="24" loading="lazy">
+          <span>{{ .login }}</span>
+        </a>
+        {{- end }}
+      </div>
+      <a class="text-link" href="{{ .Site.Params.sourceRepo }}" target="_blank" rel="noopener noreferrer">
+        {{ $project.full_name | default "SZXC-WG/LocalGen-new" }}
+        {{ partial "icon.html" "external" }}
+      </a>
+    </div>
+  </div>
 </section>
 {{ end }}

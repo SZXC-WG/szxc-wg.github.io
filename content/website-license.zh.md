@@ -1,24 +1,23 @@
 ---
-title: "网站许可证"
-description: "查阅本站、应用源码和随附资源各自的许可说明。"
-draft: false
-weight: 110
+title: "网站许可说明"
+description: "本文档网站、LocalGen 应用程序以及随附字体与资源的许可声明。"
+eyebrow: "许可信息"
 ---
 
-本站与 LocalGen 应用是两个独立的仓库。应用的开源许可证不会自动适用于本站的全部代码、文字或图片。
+本文档网站（`SZXC-WG/szxc-wg.github.io`）与 LocalGen 应用程序（`SZXC-WG/LocalGen-new`）分别维护于独立仓库。应用程序的开源许可协议不会自动适用于本网站的模板、文字或视觉资源。
 
-## 各类材料的许可
+## 各类材料与许可说明 {#materials}
 
-| 材料 | 许可或来源说明 |
+| 材料类别 | 许可协议或来源 |
 | --- | --- |
-| LocalGen 应用源码 | GPL-3.0-or-later，见[应用源码仓库](https://github.com/SZXC-WG/LocalGen-new)及文件中的声明 |
-| 随附 Quicksand 字体 | SIL Open Font License 1.1，许可文本随字体提供 |
-| 本站的布局、样式、脚本与文档 | 网站仓库目前未声明统一的仓库级许可证 |
-| 项目版本与贡献者信息 | 来自 LocalGen 的 GitHub 项目；链接指向相应来源 |
-| `generals.io` 名称、标志及相关资产 | 归各自权利人所有 |
+| **LocalGen 应用程序源码** | **GNU General Public License v3.0 or later**（`GPL-3.0-or-later`），详见 [`SZXC-WG/LocalGen-new`](https://github.com/SZXC-WG/LocalGen-new/blob/master/LICENSE)。 |
+| **随附 Quicksand 字体** | **SIL Open Font License 1.1**（`OFL-1.1`），完整协议随字体存放于 `static/fonts/OFL.txt`，不受 GPL-3.0-or-later 约束。 |
+| **本网站主题、布局、脚本与文档文案** | [`SZXC-WG/szxc-wg.github.io`](https://github.com/SZXC-WG/szxc-wg.github.io) 目前未声明仓库级开源协议。 |
+| **版本与贡献者元数据** | 同步自 GitHub 上 `SZXC-WG/LocalGen-new` 的公开记录，并附有原出处链接。 |
+| **`generals.io` 名称、标识与资产** | 归其各自合法所有者专有。 |
 
-## 想复用本站材料？
+## 复用本网站内容 {#reuse}
 
-请先检查[网站仓库](https://github.com/SZXC-WG/szxc-wg.github.io)和具体文件是否附有许可声明。未提供统一许可证时，请联系仓库维护者确认相应材料的使用许可，不要直接套用应用源码的 GPL 许可。
+如需复用本网站仓库中的模板、样式、脚本或文档文案，请查阅 [`SZXC-WG/szxc-wg.github.io`](https://github.com/SZXC-WG/szxc-wg.github.io) 内对应文件的许可声明；若未声明许可协议，请联系仓库维护者获取授权，切勿默认套用主程序的 GPL-3.0-or-later 协议。
 
-字体、第三方素材和从其他来源引入的内容，请保留并遵循它们各自的声明。项目与 generals.io 的关系见[免责声明]({{< relref "disclaimer" >}})。
+字体与第三方资源保留其各自的许可条款。项目与 `generals.io` 的独立关系请参阅 [免责声明]({{< relref "disclaimer" >}})。

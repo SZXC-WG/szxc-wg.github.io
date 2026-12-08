@@ -1,46 +1,42 @@
 ---
-title: "Bot simulator"
-description: "Run more matches and use the results to understand and improve your strategy."
-draft: false
-weight: 70
+title: "Bot Simulator"
+description: "Benchmark C++20 bots at scale with LocalGen-bot-simulator — multi-threaded FFA matches, OpenSkill ratings, Wilson 95% CIs, and microsecond latency profiling."
+layout: "simulator"
 ---
 
-After a bot wins one match, you might wonder: what about another map, or more opponents? **LocalGen-bot-simulator** runs batches of matches to help you explore those questions.
+## Why use the simulator? {#why-simulator}
 
-It shares the desktop app's game core, map loader, and bot registry. Run it from the command line without opening the game interface; multiple CPU worker threads can run independent matches at the same time.
+`LocalGen-bot-simulator` links directly against the exact same header-only C++20 engine (`BasicGame`, `Vision`, `generateMap`, `openMap_v6`) and `BotFactory` registry as the desktop application, without spawning Qt GUI windows.
 
-## Run your first batch
+- **Multi-threaded execution** — Distributes matches across all available hardware threads (or `--threads N`).
+- **Statistical rigor** — Computes **Plackett-Luce FFA OpenSkill** ratings (starting at `mu = 25.00`, `sigma = 25 / 3`, replayed in deterministic game-number order) with 95% Gaussian confidence intervals alongside **Wilson 95% win-rate confidence intervals**.
+- **Per-call latency profiling** — Pass `--latency` to wrap each bot in a steady-clock timer and report average `requestMove()` runtime in microseconds (`us`).
+- **Standard & custom `.lgmp` boards** — Evaluate bots across random maps of any size or pass `--map res/maps/arena01.lgmp`.
 
-Complete a Release build using [Installation and building]({{< relref "docs/getting-started" >}}), then run this from `build/Release`:
+> [!NOTE]
+> `LocalGen-bot-simulator` currently runs every match with default rules (`Modifiers{}` — no modifiers enabled). If your bot implements modifier-aware logic, test those rulesets in **Local Game** spectator mode as well.
 
-```bash
-./LocalGen-bot-simulator --games 10 --width 20 --height 20 --steps 1000 --bots XiaruizeBot GcBot
+## Sample benchmark output {#sample-output}
+
+From an 8-game 4-bot FFA run with `--shuffle --latency`:
+
+```text
++-------------+-----------+----------------+------+----------+--------------------+----------+----------+----------+----------+----------+-------------+
+| Bot         | OpenSkill | OS 95% CI      | Wins | Win Rate | Win 95% CI         | Avg Rank | Avg Kill | Survived | Avg Army | Avg Land | Avg Latency |
++-------------+-----------+----------------+------+----------+--------------------+----------+----------+----------+----------+----------+-------------+
+| XiaruizeBot |     37.45 | [23.02, 51.87] |    4 |   50.00% | [ 21.52%,  78.48%] |     1.50 |     1.25 |        4 |   647.25 |    89.50 |   492.98 us |
+| GcBot       |     27.48 | [13.53, 41.43] |    3 |   37.50% | [ 13.68%,  69.43%] |     2.12 |     1.12 |        3 |   254.00 |    74.75 |    40.19 us |
+| KutuBot     |     23.99 | [10.38, 37.61] |    1 |   12.50% | [  2.24%,  47.09%] |     2.75 |     0.50 |        2 |   279.62 |    37.62 |   718.19 us |
+| ZlyBot v2.1 |     11.65 | [-2.12, 25.43] |    0 |    0.00% | [  0.00%,  32.44%] |     3.62 |     0.00 |        0 |     0.00 |     0.00 |   207.78 us |
++-------------+-----------+----------------+------+----------+--------------------+----------+----------+----------+----------+----------+-------------+
 ```
 
-In Windows PowerShell, use `./LocalGen-bot-simulator.exe` with the same arguments. This example plays 10 matches between two bots on random maps, with a limit of 1000 half-turns per match.
+## Build & full reference {#next-steps}
 
-To use your own map or show only the final summary:
+To compile only the CLI tool while iterating on a bot:
 
 ```bash
-./LocalGen-bot-simulator --games 20 --map maps/arena01.lgmp --bots XiaruizeBot GcBot
-./LocalGen-bot-simulator --games 50 --silent --latency --bots XiaruizeBot GcBot
+cmake --build build --config Release --target LocalGen-bot-simulator
 ```
 
-On macOS, bundled maps live inside the app. From `build/Release`, use `LocalGen-new.app/Contents/MacOS/maps/arena01.lgmp` for this example, or supply an absolute path to your own map.
-
-`--map` accepts v6 `.lgmp` files and overrides the random-map width and height options. Map paths are relative to the command's working directory. Bot names are case-sensitive; quote names containing spaces.
-
-## Read the results
-
-The summary reports OpenSkill ratings and their 95% intervals, wins, win rates and their 95% intervals, average rank, kills, final army, final land, and survival counts. Add `--latency` to measure the average duration of each `requestMove()` call.
-
-Use these results to compare performance within your experiment. Maps, opponents, game count, and the step limit all affect the conclusion; a small sample or a single map tells only part of the story.
-
-## Before comparing runs
-
-- Defaults are 8 games on 20×20 maps, a limit of **1000 half-turns** per match, `XiaruizeBot GcBot` as opponents, and an automatic worker count.
-- Matches use free-for-all rules. At the step limit, the bot ranked first is counted as the winner even if several bots are still alive.
-- Each match prints when it finishes, so completion order may differ from game number order. `--silent` leaves only the final summary.
-- `--shuffle` randomizes player index mapping. There is no command-line seed option, so separate calls cannot guarantee match-by-match reproduction.
-
-When sharing results, record your source version, full command, map, and environment. See the [complete simulator guide]({{< relref "docs/simulator-guide" >}}) for flags and statistical details, or the [bot contribution guide]({{< relref "docs/bot-contributions" >}}) when you are ready to share a new strategy.
+Read the complete [Bot Simulator CLI Guide]({{< relref "docs/simulator-guide" >}}) for every flag, metric formula, and exit code (`0`–`4`).

@@ -1,100 +1,96 @@
 ---
-title: "Evaluate bots"
-description: "Run repeated matches and use win rates, OpenSkill, and latency to understand a strategy."
-weight: 50
-doc_group: play
+title: "Bot Simulator CLI Guide"
+nav_title: "Bot Simulator CLI"
+description: "Complete reference for LocalGen-bot-simulator — CLI options, Plackett-Luce FFA OpenSkill ratings, Wilson 95% confidence intervals, latency profiling, and exit codes."
+doc_group: "bots"
+weight: 80
 ---
 
-The simulator runs repeated bot matches without opening the graphical interface. It uses the same core board and game logic as the desktop app, making it useful for comparing strategies, checking performance, and testing maps.
+`LocalGen-bot-simulator` is LocalGen v6's multi-threaded headless CLI for benchmarking and evaluating built-in C++20 bots without launching the Qt GUI. You can also assemble commands interactively on the [Bot Simulator page]({{< relref "simulator" >}}).
 
-## Run your first evaluation
+## Building the simulator {#building}
 
-Build the project using [getting started]({{< relref "docs/getting-started" >}}), then run this from `build/Release`:
-
-```bash
-./LocalGen-bot-simulator --games 10 --bots XiaruizeBot GcBot
-```
-
-In Windows PowerShell, use `./LocalGen-bot-simulator.exe`. To rebuild only the simulator, run this from the source root:
+`LocalGen-bot-simulator` is built automatically alongside `LocalGen-new`, or can be built on its own while iterating on bots:
 
 ```bash
+cmake -B build -S . -G "Ninja Multi-Config" -DCMAKE_TOOLCHAIN_FILE=/path/to/qt.toolchain.cmake
 cmake --build build --config Release --target LocalGen-bot-simulator
 ```
 
-By default, matches use random 20×20 maps and stop after at most 1000 half-turns each. The program prints individual outcomes followed by a summary table.
+The executable is placed at `build/Release/LocalGen-bot-simulator` (`build/Release/LocalGen-bot-simulator.exe` on Windows — ensure `$QT_ROOT_DIR/bin` is in `PATH` on Windows so `Qt6Core.dll` can be loaded).
 
-## Useful examples
+## CLI options {#options}
 
-Run ten matches on independently generated maps, with an explicit duration:
-
-```bash
-./LocalGen-bot-simulator --games 10 --width 20 --height 20 --steps 1000 --bots XiaruizeBot GcBot
+```text
+Usage: LocalGen-bot-simulator [options]
 ```
 
-Reuse one custom map. Replace this example path with your own `.lgmp`:
-
-```bash
-./LocalGen-bot-simulator --games 10 --map maps/arena01.lgmp --steps 1000 --bots XiaruizeBot GcBot
-```
-
-On macOS, bundled maps live inside the app. From `build/Release`, use `LocalGen-new.app/Contents/MacOS/maps/arena01.lgmp` for this example, or supply an absolute path to your own map.
-
-Run a multiplayer free-for-all with four workers and measure bot execution time:
-
-```bash
-./LocalGen-bot-simulator --games 100 --threads 4 --shuffle --latency --bots SmartRandomBot KtqBot "ZlyBot v2.1" GcBot
-```
-
-Print only the final summary:
-
-```bash
-./LocalGen-bot-simulator --games 50 --silent --bots XiaruizeBot GcBot
-```
-
-## Option reference
-
-| Option | Meaning | Default |
+| Option | Default | Description |
 | --- | --- | --- |
-| `--games N` | Number of independent matches | `8` |
-| `--width N` | Random-map width | `20` |
-| `--height N` | Random-map height | `20` |
-| `--map PATH` | Use a custom v6 `.lgmp` map | unset |
-| `--threads N` | Worker thread count | automatic, capped at match count |
-| `--steps N` | Maximum half-turns per match | `1000` |
-| `--silent` | Print only the final table | off |
-| `--shuffle` | Randomize the bot-to-player-index mapping | off |
-| `--latency` | Measure average `requestMove()` latency | off |
-| `--bots A B ...` | Two or more registered bot names | `XiaruizeBot GcBot` |
-| `--help` / `-h` | Display usage | — |
+| `--games N` | `8` | Total number of matches to simulate (positive integer). |
+| `--width N` | `20` | Random map width. Ignored when `--map` is set. |
+| `--height N` | `20` | Random map height. Ignored when `--map` is set. |
+| `--map PATH` | *(none)* | Load a custom v6 `.lgmp` map for every match instead of generating random boards. |
+| `--threads N` | `auto` | Number of CPU worker threads (defaults to hardware concurrency, clamped to `[1, games]`). |
+| `--steps N` | `1000` | Maximum number of **half-turns** per match. If reached with multiple survivors, the top-ranked player wins. |
+| `--silent` | `false` | Suppress startup banner and per-game logs, printing only the final summary table. |
+| `--shuffle` | `false` | Randomize player index assignments on every match to eliminate spawn/seat-order bias. |
+| `--latency` | `false` | Wrap each bot in a steady-clock timer and report average `requestMove()` latency in microseconds (`us`). |
+| `--bots A B ...` | `XiaruizeBot GcBot` | Space-separated list of **2 to 16** registered bot names (repeats allowed for mirror matches). Quote names containing spaces (e.g., `"ZlyBot v2.1"`). |
+| `--help`, `-h` | — | Print usage information. |
 
-Numeric values must be positive. Bot names are case-sensitive; quote names that contain spaces. `--map` accepts `.lgmp` only, not legacy `.lg` or official JSON. With a custom map, `--width` and `--height` are ignored. The map needs enough spawn tiles or zero-army blank plains for every participant.
+> [!NOTE]
+> `LocalGen-bot-simulator` currently runs all matches with the default ruleset (`Modifiers{}` — no modifiers enabled).
 
-## How matches run
+## Practical examples {#examples}
 
-Each bot receives its own team ID, so every match is free-for-all. `--shuffle` changes player-index assignment; it does not create allied teams.
+Run 50 head-to-head matches on `20×20` random boards with shuffled seating and latency profiling:
 
-Independent matches run in parallel. Without `--threads`, the program chooses a worker count based on available CPU concurrency, using at least one worker and no more workers than matches. Per-game lines appear in completion order. Rating updates are then accumulated in game-number order, regardless of which match finished first.
+```bash
+./build/Release/LocalGen-bot-simulator --games 50 --shuffle --latency --bots XiaruizeBot KutuBot
+```
 
-## Read the summary
+Evaluate a 4-bot FFA lineup on a bundled `.lgmp` map, printing only the final summary table:
 
-| Column | What it means |
+```bash
+./build/Release/LocalGen-bot-simulator --games 40 --map res/maps/arena01.lgmp --steps 600 --shuffle --silent --bots XiaruizeBot KutuBot GcBot "ZlyBot v2.1"
+```
+
+List every registered bot compiled into the binary (by intentionally passing an unknown name):
+
+```bash
+./build/Release/LocalGen-bot-simulator --bots __list__ GcBot
+```
+
+## Summary table metrics {#metrics}
+
+| Column | Meaning |
 | --- | --- |
-| OpenSkill / OS 95% CI | Mean rating for this free-for-all evaluation and its 95% interval |
-| Wins / Win Rate / Win 95% CI | Win count, win rate, and its 95% interval |
-| Avg Rank | Average final rank; lower places closer to first |
-| Avg Kill | Average kills per match |
-| Survived | Matches in which the bot remained alive at the end |
-| Avg Army / Avg Land | Average final army and land |
-| Avg Latency | Average microseconds per `requestMove()` call, when `--latency` is enabled |
+| `Bot` | Registered bot name (rows are sorted by descending `OpenSkill`, then `Wins`). |
+| `OpenSkill` | Plackett-Luce FFA mean skill rating `mu` (initialized at `25.00`, `sigma = 25 / 3`). Rating updates are replayed in game-number order so final ratings remain deterministic regardless of worker thread finish order. |
+| `OS 95% CI` | 95% Gaussian confidence interval `[mu - 1.96 * sigma, mu + 1.96 * sigma]`. |
+| `Wins` | Number of 1st-place finishes (including leading when `--steps` is reached). |
+| `Win Rate` | `Wins / games` expressed as a percentage. |
+| `Win 95% CI` | 95% Wilson score confidence interval for win rate. |
+| `Avg Rank` | Mean finishing position (`1.00` is best). |
+| `Avg Kill` | Mean General captures per match. |
+| `Survived` | Number of matches in which the bot remained alive at match end. |
+| `Avg Army` | Mean army total at match end. |
+| `Avg Land` | Mean tile count at match end. |
+| `Avg Latency` | *(Only with `--latency`)* Mean `requestMove()` execution time in microseconds (`us`). |
 
-The table sorts by OpenSkill mean, then wins. Ratings use the full ranking from each match. Win-rate intervals use the Wilson method; OpenSkill intervals are displayed as `mu ± 1.96 × sigma`.
+## Exit codes {#exit-codes}
 
-**At the half-turn limit, the bot ranked first is counted as the winner even if several bots remain alive.** The individual result says `leads at step limit` in that case. Include `--steps` when sharing comparisons so readers know how wins were determined.
+| Code | Meaning |
+| :---: | --- |
+| `0` | Success |
+| `1` | Invalid CLI arguments (or `--help` requested) |
+| `2` | Failed to load or validate `--map` (must be a valid v6 `.lgmp` file) |
+| `3` | Unknown bot name passed to `--bots` (available bot names are printed to `stderr`) |
+| `4` | Runtime simulation error (for example, map lacks enough spawn/blank tiles for the requested player count) |
 
-## Make comparisons useful
+## Concurrency & mirror matches {#notes}
 
-There is currently no command-line seed option. Reusing a custom map reduces terrain variation, but spawn assignments may still change, so repeated runs are not guaranteed to reproduce exactly.
-
-Try several map sizes, map types, opponent combinations, and player counts, with enough matches to see variation. Intervals help describe uncertainty in a sample; they do not remove the influence of your map and opponent choices. Publish the exact command, source revision, platform, and Release build details alongside results.
-
-The simulator currently produces text logs and tables, with no CSV, replay, or training-asset export. See the [simulator source and README](https://github.com/SZXC-WG/LocalGen-new/tree/master/simulator) for implementation details.
+- Per-game logs print immediately as each worker finishes, so game numbers can appear out of order unless `--silent` or `--threads 1` is passed.
+- Passing the same bot name multiple times in `--bots` runs a mirror match; each seat is tracked and reported on its own row in the final table.
+- Because matches run concurrently across threads, every bot tested in the simulator must be strictly **thread-safe** (no mutable `static` or global state).

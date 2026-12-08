@@ -1,0 +1,9 @@
+{{- $lang := .Type | default "text" -}}
+{{- $result := transform.HighlightCodeBlock . -}}
+<div class="code-block">
+  <div class="code-block-bar">
+    <span class="code-lang">{{ $lang }}</span>
+    <button type="button" class="copy-btn" data-copy-code>{{ i18n "copy_code" }}</button>
+  </div>
+  {{ $result.Wrapped }}
+</div>

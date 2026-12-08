@@ -1,49 +1,29 @@
 ---
-title: "Contribute"
-description: "Start with a question, a map, or a few lines of code, and help make LocalGen better."
-draft: false
-weight: 80
+title: "Contribute to LocalGen"
+description: "Report bugs, design custom .lgmp maps, improve the Qt 6 interface, or submit a C++20 AI bot to LocalGen v6."
+eyebrow: "Get Involved"
 ---
 
-You are welcome to contribute to LocalGen. You do not need to understand the whole codebase first: clarifying a paragraph, documenting a reproducible problem, or sharing an interesting map is a useful place to start.
+LocalGen is built in the open by strategy players, map creators, and C++ developers. All new features, bots, refactors, and documentation updates target the **`master`** branch (LocalGen v6) of [`SZXC-WG/LocalGen-new`](https://github.com/SZXC-WG/LocalGen-new).
 
-## Find your starting point
+## Ways to contribute {#ways}
 
-- **Found a problem?** Open an [issue](https://github.com/SZXC-WG/LocalGen-new/issues) with your version, operating system, steps, and what happened. Screenshots, error messages, or a relevant map help others investigate.
-- **Have an idea?** Explain the problem you want to solve and how you would use the feature. Discuss the design and scope first for larger changes.
-- **Enjoy maps or writing?** Improve a map, add an example, or refine documentation and translations to make the next person's experience easier.
-- **Want to code?** The interface, game logic, bots, simulator, performance, builds, and packaging all offer opportunities to help.
+| Contribution | Where to start |
+| --- | --- |
+| **Report a bug or suggest a feature** | Open an issue in [LocalGen-new Issues](https://github.com/SZXC-WG/LocalGen-new/issues) using the v6 bug report template. |
+| **Write or upgrade an AI bot** | Follow the [Bot Development & C++20 API Reference]({{< relref "docs/bot-development" >}}), benchmark in the [Bot Simulator]({{< relref "docs/simulator-guide" >}}), and open a pull request. |
+| **Design custom maps** | Build balanced arenas in the [Map Creator]({{< relref "docs/map-creator" >}}), save them as `.lgmp` files with full metadata, and submit them under `res/maps/`. |
+| **Improve core engine or Qt 6 UI** | Read [Project Architecture & Contribution Workflow]({{< relref "docs/architecture" >}}) and set up a local C++20 + Qt 6.7+ build. |
+| **Improve documentation** | Contribute to upstream docs in `LocalGen-new/docs/` or bilingual web guides in [`szxc-wg.github.io`](https://github.com/SZXC-WG/szxc-wg.github.io). |
 
-## Prepare your environment
+## Before opening a pull request {#checklist}
 
-New features and routine fixes target v6 on `master`. Versions 1–4 are retired; v5 only accepts security and critical bug fixes.
+1. Build and test both **`Debug`** and **`Release`** configurations (`LocalGen-new` and `LocalGen-bot-simulator`).
+2. Format modified C++ files with `clang-format` using the repository's `.clang-format` (Google base style, C++20, 4-space indentation, 80-column limit).
+3. Follow the [C++ Naming & Style Conventions]({{< relref "docs/naming-method" >}}) and include the `SPDX-License-Identifier: GPL-3.0-or-later` header in new source files.
+4. Write clean atomic commits matching the [Commit Guidelines]({{< relref "docs/commit-regulations" >}}) (`<type>(<scope>): <subject>`).
+5. For bot PRs, include an algorithm summary, worst-case per-half-turn time complexity estimate, simulator benchmark tables (`--shuffle --latency`), and an updated row in `src/bots/README.md`.
 
-The current build requires **C++20, Qt 6.7+, CMake 3.19+, and Ninja 1.10+**. Follow [Installation and building]({{< relref "docs/getting-started" >}}), then build both Debug and Release:
+## Community standards & license {#standards}
 
-```bash
-cmake -B build -S . -G "Ninja Multi-Config" -DCMAKE_TOOLCHAIN_FILE=/path/to/qt.toolchain.cmake
-cmake --build build --config Debug
-cmake --build build --config Release
-```
-
-Replace the toolchain path with your actual Qt installation path. Use Debug to investigate problems and Release to measure performance.
-
-## Make your change easy to review
-
-Give each pull request a clear purpose. Explain the problem, the resulting behavior, and how you checked it. Screenshots help with interface changes; simulator commands and results help with bot changes. Update documentation when behavior, file formats, or dependencies change.
-
-Follow the [naming conventions]({{< relref "docs/naming-method" >}}) and [commit guidelines]({{< relref "docs/commit-regulations" >}}). For example:
-
-```text
-fix(ui): preserve map selection when changing player count
-```
-
-## Contribute a bot
-
-The project currently accepts C++ bots compiled with the application. Along with a working implementation, include a short algorithm explanation and evaluation results across maps and player counts. Describe per-turn timing and stability during long games.
-
-The [bot contribution guide]({{< relref "docs/bot-contributions" >}}) covers integration; the [simulator documentation]({{< relref "docs/simulator-guide" >}}) helps you prepare an evaluation. Use the current `BasicBot`, `BotRegistrar`, and `CMakeLists.txt` source as the reference for interfaces.
-
-## Keep the conversation welcoming
-
-Contributors with different backgrounds and experience levels are welcome. Focus on the problem, respect each other, and offer specific, useful feedback. Read the [Code of Conduct]({{< relref "docs/code-of-conduct" >}}) and the repository's [CONTRIBUTING.md](https://github.com/SZXC-WG/LocalGen-new/blob/master/CONTRIBUTING.md) before participating.
+All participants agree to uphold our [Code of Conduct]({{< relref "docs/code-of-conduct" >}}). Code contributed to `LocalGen-new` is licensed under **GPL-3.0-or-later**.

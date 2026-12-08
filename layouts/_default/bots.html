@@ -1,0 +1,106 @@
+{{ define "main" }}
+{{- $bots := hugo.Data.bots.items | default (slice) -}}
+{{- $isZh := eq .Site.Language.Lang "zh" -}}
+{{- $repoTree := printf "%s/blob/master/src/bots" .Site.Params.sourceRepo -}}
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">{{ i18n "bots_eyebrow" }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="lead">{{ . }}</p>
+    {{- end }}
+    <div class="page-hero-meta">
+      <a class="btn btn-primary btn-sm" href="{{ "docs/bot-development/" | relLangURL }}">{{ i18n "bots_cta_dev" }}</a>
+      <a class="btn btn-secondary btn-sm" href="{{ "simulator/" | relLangURL }}">{{ i18n "bots_cta_sim" }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="container page-body" data-bots-filter-root>
+  <div class="bots-toolbar">
+    <div class="filter-group" role="group" aria-label="Status filter">
+      <button type="button" class="filter-pill" data-filter-status="all" aria-pressed="true">{{ i18n "bots_filter_all" }}</button>
+      <button type="button" class="filter-pill" data-filter-status="enabled" aria-pressed="false">{{ i18n "bots_filter_enabled" }}</button>
+      <button type="button" class="filter-pill" data-filter-status="disabled" aria-pressed="false">{{ i18n "bots_filter_disabled" }}</button>
+    </div>
+
+    <div class="filter-group" role="group" aria-label="Complexity filter">
+      <button type="button" class="filter-pill" data-filter-complexity="all" aria-pressed="true">{{ i18n "bots_complexity_all" }}</button>
+      <button type="button" class="filter-pill" data-filter-complexity="Low" aria-pressed="false">{{ i18n "bots_complexity_low" }}</button>
+      <button type="button" class="filter-pill" data-filter-complexity="Medium" aria-pressed="false">{{ i18n "bots_complexity_medium" }}</button>
+      <button type="button" class="filter-pill" data-filter-complexity="High" aria-pressed="false">{{ i18n "bots_complexity_high" }}</button>
+    </div>
+
+    <input type="search" class="filter-input" data-bot-search placeholder="{{ i18n "bots_search_placeholder" }}" aria-label="{{ i18n "bots_search_placeholder" }}">
+  </div>
+
+  <p class="bots-count">
+    {{ i18n "bots_count_showing" }} <strong data-bots-visible>{{ len $bots }}</strong> {{ i18n "bots_count_of" }} {{ len $bots }}
+  </p>
+
+  <div class="bots-table-wrap">
+    <table class="bots-table">
+      <thead>
+        <tr>
+          <th>{{ i18n "bots_col_name" }}</th>
+          <th>{{ i18n "bots_col_status" }}</th>
+          <th>{{ i18n "bots_col_author" }}</th>
+          <th>{{ i18n "bots_col_complexity" }}</th>
+          <th>{{ i18n "bots_col_time" }}</th>
+          <th>{{ i18n "bots_col_summary" }}</th>
+          <th>{{ i18n "bots_col_source" }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{- range $bots }}
+        {{- $summary := cond $isZh (.summary_zh | default .summary) .summary -}}
+        {{- $compLabel := i18n (printf "bots_complexity_%s" (lower .complexity)) -}}
+        <tr data-bot-row data-status="{{ cond .enabled "enabled" "disabled" }}" data-complexity="{{ .complexity }}" data-search="{{ .name }} {{ .author }} {{ .summary }} {{ .summary_zh }} {{ .source_file }}">
+          <td class="bot-name-cell">{{ .name }}</td>
+          <td>
+            {{- if .enabled }}
+            <span class="badge badge-success">{{ i18n "bots_status_enabled" }}</span>
+            {{- else }}
+            <span class="badge badge-muted">{{ i18n "bots_status_disabled" }}</span>
+            {{- end }}
+          </td>
+          <td>{{ .author }}</td>
+          <td>
+            <span class="complexity-meter">
+              <span class="complexity-bars" aria-hidden="true">
+                <i class="{{ if ge .complexity_score 1 }}is-filled{{ end }}"></i>
+                <i class="{{ if ge .complexity_score 2 }}is-filled{{ end }}"></i>
+                <i class="{{ if ge .complexity_score 3 }}is-filled{{ end }}"></i>
+              </span>
+              {{ $compLabel }}
+            </span>
+          </td>
+          <td><code>{{ .time_complexity }}</code></td>
+          <td>{{ $summary }}</td>
+          <td>
+            <a class="text-link" href="{{ $repoTree }}/{{ .source_file }}" target="_blank" rel="noopener noreferrer">
+              <code>{{ .source_file }}</code>
+            </a>
+          </td>
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+    <div class="bots-empty" data-bots-empty hidden>{{ i18n "bots_empty_filter" }}</div>
+  </div>
+
+  {{- $hasToc := strings.Contains .TableOfContents "<li" -}}
+  <div class="{{ if $hasToc }}general-shell{{ end }}">
+    <article class="prose">
+      {{ .Content }}
+    </article>
+    {{- if $hasToc }}
+    <aside class="docs-toc" aria-label="{{ i18n "on_this_page" }}">
+      <div class="docs-toc-title">{{ i18n "on_this_page" }}</div>
+      {{ .TableOfContents }}
+    </aside>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

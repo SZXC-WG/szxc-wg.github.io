@@ -1,42 +1,40 @@
 ---
 title: "关于 LocalGen"
-description: "在自己的电脑上玩一局策略游戏，也为地图和 Bot 留一点创造的空间。"
-draft: false
-weight: 10
+description: "了解 Local Generals.io（LocalGen）的项目定位、从终端原型到 C++20 与 Qt 6 架构的演进历程，以及 SZXC Work Group 开源社区。"
+eyebrow: "项目概览"
 ---
 
-Local Generals.io，简称 **LocalGen**，是一款由 SZXC-WG 社区维护的开源桌面项目。它把 generals.io 风格的领土策略玩法带到本地：发展兵力、探索地图、保护自己的将军，再寻找突破对手防线的机会。
+## 什么是 LocalGen？ {#what-is-localgen}
 
-你可以与内置 Bot 离线对战，也可以编辑一张地图，或编写自己的 Bot，看看一个策略在实际对局中会怎样表现。
+**Local Generals.io（LocalGen）** 是由 **SZXC Work Group（SZXC-WG）** 维护的独立、非官方开源桌面端 [generals.io](https://generals.io) 实现，专注于离线人机对战、自定义地图创作以及可复现的 C++20 Bot 算法研发与评测。
 
-## 三种开始方式
+LocalGen v6（`master` 分支）基于 **C++20** 与 **Qt 6.7+** 全新跨平台重构，原生覆盖 Windows、macOS 与 Linux 的 `x86_64` 与 `ARM64` 架构。
 
-### 玩一局
+## 演进历程与分支策略 {#evolution}
 
-在 **Local Game** 中选择地图和对手，就能开始本地对局。可以由你和 Bot 对战，也可以把所有位置都设为 Bot，观察它们如何行动。排行榜与可选分析图会帮助你回顾兵力和领地的变化。
+LocalGen 历经多代界面框架与构建系统的持续迭代：
 
-[了解本地对局]({{< relref "docs/local-game" >}})
+| 版本 | 界面框架 | 构建系统 | 仓库 / 分支 | 维护状态 |
+| --- | --- | --- | --- | --- |
+| Legacy | 终端字符界面 | MinGW Makefiles | `Local-Generals.io` / `main` | 已归档 |
+| v1 | 终端字符界面 | MinGW Makefiles | `LocalGen-new`（历史提交） | 停止维护 |
+| v2–v4 | EGE 20.08 | MinGW Makefiles | `LocalGen-new`（历史提交） | 停止维护 |
+| v5 | EGE 24.04 | CMake / Makefiles | `LocalGen-new` / `v5.0` | 仅接收安全与严重缺陷修复 |
+| **v6** | **Qt 6.7+** | **CMake / Ninja** | `LocalGen-new` / **`master`** | **活跃开发中（`6.0.0-dev`）** |
 
-### 做一张地图
+## v6 后续规划 {#roadmap}
 
-**Map Creator** 提供地图编辑、导入和保存功能。你可以从空白棋盘开始，也可以修改已有地图，再把保存的 `.lgmp` 文件放进应用的地图目录中游玩。
+当前 LocalGen v6（`6.0.0-dev`）已经提供完整的离线本地对战、9 项游戏变体、10 个启用内置 Bot、46 张内置 `.lgmp` 地图、可视化地图编辑器与 OpenSkill Bot 模拟器。以下功能仍在规划中：
 
-[开始编辑地图]({{< relref "docs/map-creator" >}})
+- **Web Game** — 局域网与在线联机模式
+- **Load Replay** — 对局回放录制与重放（`.lgr` / `.lgra`）
+- **音效系统** — 为本地对局接入音频反馈
+- **Defection** — 完善已预留的第 10 项游戏变体
+- **持久化配置** — 将用户偏好保存至 `settings.json`
 
-### 试一个策略
+## 相关链接与社区治理 {#links}
 
-内置 Bot 与游戏一起编译。配套的命令行模拟器可以批量运行 Bot 对局，比较胜率、排名和决策耗时，适合验证想法或改进已有算法。
-
-[认识 Bot]({{< relref "bots" >}}) · [使用模拟器]({{< relref "simulator" >}})
-
-## 当前版本的范围
-
-本站文档面向源码仓库 `master` 分支的 v6 开发版本。它已提供本地对局、地图编辑器和 Bot 模拟器；**局域网联机、Web Game 与回放加载尚未实现**。本地对局支持 2–16 个玩家位置，最多一名人类玩家，采用自由混战模式。
-
-发布版本可能与开发分支不同。下载前请读对应的[版本说明]({{< relref "releases" >}})，其他使用问题可以在[常见问题]({{< relref "faq" >}})中查找。
-
-## 开源，与社区一起成长
-
-LocalGen 使用 C++20、Qt 6、CMake 与 Ninja 构建，持续集成覆盖 Windows、macOS 和 Linux。应用源码采用 GPL-3.0-or-later 许可证，随附 Quicksand 字体使用独立的 SIL Open Font License 1.1。
-
-这个项目独立于 generals.io 及其开发者。你可以阅读[免责声明]({{< relref "disclaimer" >}})，或直接到 [GitHub 仓库](https://github.com/SZXC-WG/LocalGen-new)查看代码、报告问题和参与贡献。
+- **主程序源码：** [SZXC-WG/LocalGen-new](https://github.com/SZXC-WG/LocalGen-new)（`GPL-3.0-or-later`）
+- **文档站源码：** [SZXC-WG/szxc-wg.github.io](https://github.com/SZXC-WG/szxc-wg.github.io)
+- **社区与成员：** [贡献者名单]({{< relref "contributors" >}})、[参与贡献]({{< relref "contribute" >}}) 与 [行为准则]({{< relref "docs/code-of-conduct" >}})
+- **法律声明：** [免责声明]({{< relref "disclaimer" >}}) 与 [网站许可说明]({{< relref "website-license" >}})

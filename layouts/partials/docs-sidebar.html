@@ -1,5 +1,29 @@
-<aside class="docs-sidebar">
-<details class="docs-sidebar-disclosure" open>
-<summary>{{ i18n "docs_menu" }}<span aria-hidden="true">⌄</span>
-</summary>{{ partial "docs-nav.html" . }}</details>
+{{- $current := . -}}
+{{- $docsSection := .Site.GetPage "section" "docs" -}}
+{{- $pages := $docsSection.RegularPages.ByWeight -}}
+{{- $groups := slice
+  (dict "key" "start" "label" (i18n "docs_group_start"))
+  (dict "key" "play" "label" (i18n "docs_group_play"))
+  (dict "key" "bots" "label" (i18n "docs_group_bots"))
+  (dict "key" "develop" "label" (i18n "docs_group_develop"))
+-}}
+<aside class="docs-sidebar" data-docs-sidebar data-open="false" aria-label="{{ i18n "docs_menu" }}">
+  {{- range $groups }}
+    {{- $groupKey := .key -}}
+    {{- $groupPages := where $pages "Params.doc_group" $groupKey -}}
+    {{- if gt (len $groupPages) 0 }}
+    <div class="docs-group">
+      <div class="docs-group-title">{{ .label }}</div>
+      <ul>
+        {{- range $groupPages }}
+        <li>
+          <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $current.RelPermalink }} aria-current="page"{{ end }}>
+            {{- .Params.nav_title | default .Title -}}
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+  {{- end }}
 </aside>

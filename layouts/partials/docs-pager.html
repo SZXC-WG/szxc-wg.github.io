@@ -1,0 +1,35 @@
+{{- $current := . -}}
+{{- $docsSection := .Site.GetPage "section" "docs" -}}
+{{- $ordered := $docsSection.RegularPages.ByWeight -}}
+{{- $prev := false -}}
+{{- $next := false -}}
+{{- range $idx, $p := $ordered -}}
+  {{- if eq $p.RelPermalink $current.RelPermalink -}}
+    {{- if gt $idx 0 -}}
+      {{- $prev = index $ordered (sub $idx 1) -}}
+    {{- end -}}
+    {{- if lt (add $idx 1) (len $ordered) -}}
+      {{- $next = index $ordered (add $idx 1) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if or $prev $next }}
+<nav class="docs-pager" aria-label="Documentation pagination">
+  <div>
+    {{- with $prev }}
+    <a class="pager-link" href="{{ .RelPermalink }}">
+      <span class="pager-label">← {{ i18n "previous_page" }}</span>
+      <span class="pager-title">{{ .Params.nav_title | default .Title }}</span>
+    </a>
+    {{- end }}
+  </div>
+  <div>
+    {{- with $next }}
+    <a class="pager-link is-next" href="{{ .RelPermalink }}">
+      <span class="pager-label">{{ i18n "next_page" }} →</span>
+      <span class="pager-title">{{ .Params.nav_title | default .Title }}</span>
+    </a>
+    {{- end }}
+  </div>
+</nav>
+{{- end }}
