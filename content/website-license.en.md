@@ -11,7 +11,7 @@ This documentation website (`SZXC-WG/szxc-wg.github.io`) and the LocalGen deskto
 | Material | License or Source |
 | --- | --- |
 | **LocalGen application source** | **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`); see [`SZXC-WG/LocalGen-new`](https://github.com/SZXC-WG/LocalGen-new/blob/master/LICENSE). |
-| **Bundled Quicksand fonts** | **SIL Open Font License 1.1** (`OFL-1.1`); full license text is included alongside the font files in `static/fonts/OFL.txt` and is not covered by GPL-3.0-or-later. |
+| **Bundled fonts (Quicksand, Inter, JetBrains Mono)** | **SIL Open Font License 1.1** (`OFL-1.1`); full license texts are included in `static/fonts/` (`OFL.txt`, `OFL-Inter.txt`, `OFL-JetBrainsMono.txt`) and are not covered by GPL-3.0-or-later. |
 | **Website theme, layouts, scripts, and guides** | No repository-wide license is currently declared for [`SZXC-WG/szxc-wg.github.io`](https://github.com/SZXC-WG/szxc-wg.github.io). |
 | **Release & contributor metadata** | Synced from GitHub for `SZXC-WG/LocalGen-new`, linking back to upstream sources. |
 | **`generals.io` name, branding, and assets** | Exclusive property of their respective owners. |

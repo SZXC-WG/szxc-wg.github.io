@@ -12,6 +12,8 @@
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <link rel="icon" href="{{ "favicon.png" | relURL }}" type="image/png">
 <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+<link rel="preload" href="{{ "fonts/Inter-Variable-Latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/JetBrainsMono-Variable-Latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="{{ cond .IsHome "website" "article" }}">
 <meta property="og:title" content="{{ $pageTitle }}">
 <meta property="og:description" content="{{ $pageDesc }}">

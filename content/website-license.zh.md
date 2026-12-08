@@ -11,7 +11,7 @@ eyebrow: "许可信息"
 | 材料类别 | 许可协议或来源 |
 | --- | --- |
 | **LocalGen 应用程序源码** | **GNU General Public License v3.0 or later**（`GPL-3.0-or-later`），详见 [`SZXC-WG/LocalGen-new`](https://github.com/SZXC-WG/LocalGen-new/blob/master/LICENSE)。 |
-| **随附 Quicksand 字体** | **SIL Open Font License 1.1**（`OFL-1.1`），完整协议随字体存放于 `static/fonts/OFL.txt`，不受 GPL-3.0-or-later 约束。 |
+| **随附字体（Quicksand、Inter、JetBrains Mono）** | **SIL Open Font License 1.1**（`OFL-1.1`），完整协议存放于 `static/fonts/`（`OFL.txt`、`OFL-Inter.txt`、`OFL-JetBrainsMono.txt`），不受 GPL-3.0-or-later 约束。 |
 | **本网站主题、布局、脚本与文档文案** | [`SZXC-WG/szxc-wg.github.io`](https://github.com/SZXC-WG/szxc-wg.github.io) 目前未声明仓库级开源协议。 |
 | **版本与贡献者元数据** | 同步自 GitHub 上 `SZXC-WG/LocalGen-new` 的公开记录，并附有原出处链接。 |
 | **`generals.io` 名称、标识与资产** | 归其各自合法所有者专有。 |

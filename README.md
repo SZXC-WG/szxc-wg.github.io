@@ -35,7 +35,7 @@ python scripts/check_site.py public
 | `assets/js/site.js` | Theme toggle, `Ctrl+K` instant search modal, homepage vision-modifier sandbox, bot roster filter, simulator CLI command builder, scrollspy TOC, and code copy |
 | `i18n/` | English (`en.toml`) and Simplified Chinese (`zh.toml`) interface strings |
 | `data/` | `project.json`, `releases.json`, `contributors.json`, `bots.json`, and `modifiers.json` snapshots |
-| `static/` | Teal crown SVG/PNG icons, webmanifest, `.nojekyll`, and bundled Quicksand fonts (`SIL OFL 1.1`) |
+| `static/` | Teal crown SVG/PNG icons, webmanifest, `.nojekyll`, and self-hosted Quicksand, Inter, and JetBrains Mono fonts (`SIL OFL 1.1`) |
 
 ## Writing Documentation
 
@@ -72,4 +72,4 @@ Set `GITHUB_TOKEN` or `GH_TOKEN` for authenticated GitHub API requests. `.github
 
 ## Licensing
 
-This website repository does not currently declare a repository-wide license. The LocalGen application source is licensed under **GPL-3.0-or-later**, and the bundled **Quicksand** fonts are licensed separately under **SIL Open Font License 1.1** (`static/fonts/OFL.txt`).
+This website repository does not currently declare a repository-wide license. The LocalGen application source is licensed under **GPL-3.0-or-later**, and the bundled **Quicksand**, **Inter**, and **JetBrains Mono** fonts are licensed separately under **SIL Open Font License 1.1** (`static/fonts/OFL*.txt`).
